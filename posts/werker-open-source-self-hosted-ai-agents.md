@@ -69,8 +69,31 @@ self-host, so there are three options at the moment:
 - **Daytona**, hosted
 - **Docker Cloud Sandboxes**, hosted
 
-Each run gets its own sandbox, which is thrown away afterwards. Your
-provider keys stay out of it.
+Each run gets its own sandbox, which is thrown away afterwards.
+
+## Keys and secrets
+
+I didn't want setting it up to be `.env` config hell. If you're
+self-hosting, your provider keys don't go in a `.env` file. You add
+them in the app, under Admin > Connections, and the internal secrets
+are generated for you when you run the install script.
+
+When you save a key, the web app encrypts it and can't read it back.
+Only the worker can open it, and it's never shown again. Same goes for
+any other secret you add in there, like the key for Daytona.
+
+The sandbox doesn't get the key either. Say you've added an OpenAI
+key. The model calls are made by the worker, outside the sandbox. If
+code in the sandbox needs to call one of your services, with Docker
+and gVisor it's given a reference to the connection, and a gateway
+outside the sandbox adds the real key on the way out. On Daytona and
+Docker Cloud Sandboxes there's no gateway yet, so it doesn't get the
+key or a reference.
+
+There's also a GitHub App. You create it from the same Connections
+page, then pick which repos it can use, and that's what the sandboxes
+can get at. They only ever hold a stand-in for the token, which is
+swapped for the real one on the way to GitHub.
 
 ## Factories
 
