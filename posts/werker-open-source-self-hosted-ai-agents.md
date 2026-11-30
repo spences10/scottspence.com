@@ -221,9 +221,10 @@ and break one I'll know about it.
 ## Why give it away?
 
 I made Svortie live in February. One or two people used it and no one
-paid for anything, lol! It's a demo site for me now. I'll click into
-it and show people, but signups are closed and I guess it'll be
-decommissioned eventually.
+paid for anything 😅, lol! (See opening statement about ideas are
+cheap and execution is zero now!) It's a demo site for me now. I'll
+click into it and show people, but signups are closed and I guess
+it'll be decommissioned eventually.
 
 So, you know, this is why I open sourced Werker. The world can have
 it, and I'm going to have my own version.
@@ -231,6 +232,17 @@ it, and I'm going to have my own version.
 What I'm hoping is that if there's any traction, and people find a use
 for it, they'll be happy to support me by going through me to host it
 for them. I don't know, I'm still working it out!
+
+I'm going to be dogfooding it in the coming days and weeks to work out
+costs. I'll either use the GitHub App, or add a way to pass the `gh`
+CLI to the sandboxes, so I can make a job that assesses the issues on
+the Werker repo (85 at the time of writing) and decides what to work
+on next. It'll probably use Jev as the classifier there for that, and
+I'll be keeping an eye on the traces and correcting if not.
+
+Then I can have a team (a factory) work through the issues and submit
+PRs back to the project. That needs the `gh` CLI bit, which isn't
+finished. Whatever comes out of it gets fed back into Werker.
 
 ## Where it is now
 
@@ -240,9 +252,8 @@ and I've been working on it since. So it's about two weeks of actual
 work.
 
 I put my own version live on 30 November, on a server I run with
-Coolify. I'm dogfooding it, running stuff on there and working things
-out. I'll be using it for my own work, then using the analytics that
-come back from that to start working out what things cost.
+Coolify. I'm running stuff on there and working things out as I go
+along at the moment.
 
 It's MIT licensed, so you can self-host it, use it with your own team,
 and white label it. Further down the line I'll be letting people come
