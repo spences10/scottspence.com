@@ -20,7 +20,7 @@ Never send the newsletter unless Scott explicitly asks.
 
 1. Read recent newsletters in `newsletter/` to match structure and
    voice.
-2. Pull fresh production data when needed using `nopeek` for
+2. Pull fresh production data when needed using `nopeek run` for
    `INGEST_TOKEN`; never read `.env` directly.
 3. Update production rollups before downloading the DB when current
    stats matter: `update_posts`, `update_embeddings`,
@@ -92,7 +92,9 @@ changing prose.
 ## Safety
 
 - Do not read, print, grep, or paste secret files or secret values.
-- Use `pnpx nopeek load .env --only INGEST_TOKEN` when production
-  ingest access is needed.
+- Use `pnpx nopeek run .env --only INGEST_TOKEN -- <command>` when
+  production ingest access is needed. Wrap the command in
+  single-quoted `sh -c` so `$INGEST_TOKEN` expands inside it, and
+  never print it.
 - Do not send via `newsletter_send` or production APIs unless Scott
   explicitly asks to send.
