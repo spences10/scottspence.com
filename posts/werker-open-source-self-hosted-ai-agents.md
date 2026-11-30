@@ -100,13 +100,14 @@ swapped for the real one on the way to GitHub.
 Factories are the new hotness! I knew I could take what I'd learnt
 from making Svortie and adapt it.
 
-A factory is a saved team of agents. There's a lead, and up to four
-teams with a lead each. You talk to the lead in a room, it hands the
-work out, the members can ask each other things, and they ask you when
-you're the only one who'd know.
+A factory (in Werker) is a saved team of agents. There's a lead, and
+up to four teams with a lead each. You talk to the lead in a room, it
+hands the work out, the members can ask each other things, and they
+ask you when you're the only one who'd know you can `@` any team
+member or the whole team.
 
 I'm quite happy with how teams work in it. It's also the part that's
-still changing the most, so expect it to move about.
+still changing the most.
 
 ## Code Mode and Pi
 
@@ -152,12 +153,12 @@ messy CSV that's been sent off to a sandbox. The agent can use Jev to
 help define what's good and bad in there before letting the model
 loose on it.
 
-Models these days are fantastic anyway, so a lot of the time it might
-not be needed. I tested that one. On 300 short messages, and then on
-5,000 long support tickets, the agent got all ten answers with or
-without it, and using it didn't save anything. On the tickets the
-agent wrote code to filter the file first, and never read the whole
-thing.
+Models these days are fantastic at this sort of thing anyway, so a lot
+of the time it might not be needed. I tested that one. On 300 short
+messages, and then on 5,000 long support tickets, the agent got all
+ten answers with or without it, and using it didn't save anything. On
+the tickets the agent wrote code to filter the file first, and never
+read the whole thing.
 
 Where it should help is when what you're after isn't in words a script
 can match. I haven't tested that yet. It's there if it's needed.
@@ -194,10 +195,28 @@ app plays the actual components, with made-up data, in an iframe on
 the landing page. Each one is a script that clicks and types its way
 through.
 
-In the trial, the first one was about half a megabyte of code against
-about a megabyte of video. The rest share most of that code, so it's a
-lot lighter. There's also a check in CI that plays them all, so if I
-change the app and break one I'll know about it.
+|                                    | Videos           | Live reels                                           |
+| ---------------------------------- | ---------------- | ---------------------------------------------------- |
+| In the build                       | about 14 MB      | about 3 MB, plus 0.5 MB of stills                    |
+| First screen, hero played          | about 1 MB       | about 1 MB                                           |
+| Scrolling every section, one theme | about 7 MB       | about 1.1 MB                                         |
+| Re-recording adds to git           | about 14 MB a go | nothing for a UI change, up to 0.5 MB for new stills |
+
+The live column for page loads is everything on the page, the video
+column is just the video. I measured it on the built site, served
+locally and compressed, counting each file once.
+
+The first screen isn't much lighter than the hero video was. The
+saving comes as you scroll, because all six reels share most of their
+code, and in git. The whole built site is 5 MB, and that's every file
+on it, not what you download.
+
+The stills are what you see before a reel starts. They're lossless
+WebP, so they match the first frame exactly and there's no colour
+change when it plays.
+
+There's also a check in CI that plays them all, so if I change the app
+and break one I'll know about it.
 
 ## Why give it away?
 
