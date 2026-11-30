@@ -1,0 +1,214 @@
+---
+date: 2026-12-05
+title: 'Werker: Open Source Self-Hosted AI Agents'
+tags: ['ai', 'orchestration', 'pi', 'sveltekit']
+is_private: true
+---
+
+<!-- cspell:ignore Werker Svortie Daytona gVisor Jev Kagi Firecrawl Linkup -->
+
+Ok, so, the thing with AI these days is that everyone's got an idea
+and everyone _now_ has the tools to build it. The cost of execution is
+zero. Well, apart from your time and the cost of your AI provider
+subscription, but you get the idea!
+
+I've built [Werker](https://werker.cloud). It's the successor to
+[Svortie](https://svortie.com), it's open source, over on
+[GitHub](https://github.com/werker-ai/werker). Open source was the
+first reason I made it, but there were some things with Svortie I
+wanted to make good.
+
+It's something I've wanted to get out there for a while, and I'm quite
+happy with it.
+
+## What it does
+
+Instead of cobbling together a workflow of things you want to do, you
+tell it what you want. Type it out, or speak to it (the dictation is
+OpenAI key at the moment I've not tried out other providers yet).
+
+You can be vague. A model with the reasoning turned up works out what
+it needs to know, asks you follow-up questions, then shows you a
+brief. Once you agree on that it builds the agent, workflow, or
+creates a factory, saves it and runs it in a sandbox. If you'd rather
+not answer follow-up questions there's a "just do it now" button.
+
+It's saved in Werker, so you can run it again, edit it, or put it on a
+schedule.
+
+## What Svortie did
+
+Svortie did that too. I started it in February, and it was Anthropic
+only. A higher reasoning model would map out the workflow from the
+schema that was available. I did it that way so it was structured, and
+it could build out either an agent or a workflow and save it.
+
+Then Haiku would run it. The bigger model had already worked out all
+the steps, so it was essentially passing off a prompt to Haiku, which
+was cheaper.
+
+I liked that. Do the thinking once, then run it on something cheap.
+
+## Not everyone wants to use Anthropic
+
+That's the main reason for Werker. I did add other providers
+(Fireworks) to Svortie later on, but I was still the one picking the
+models. If you were using Svortie you got what I'd chosen.
+
+In Werker you bring your own API keys. I've currently got OpenAI,
+Fireworks, OpenRouter and TypeSafe configured, along with Firecrawl,
+Exa and Kagi for search, and probably some others I can't think of
+right now. You can have as many or as few as you want.
+
+## Three places to run your agents
+
+Svortie was Daytona only. I wanted Werker to be something you could
+self-host, so there are three options at the moment:
+
+- **Docker with gVisor**, on your own server
+- **Daytona**, hosted
+- **Docker Cloud Sandboxes**, hosted
+
+Each run gets its own sandbox, which is thrown away afterwards. Your
+provider keys stay out of it.
+
+## Factories
+
+Factories are the new hotness! I knew I could take what I'd learnt
+from making Svortie and adapt it.
+
+A factory is a saved team of agents. There's a lead, and up to four
+teams with a lead each. You talk to the lead in a room, it hands the
+work out, the members can ask each other things, and they ask you when
+you're the only one who'd know.
+
+I'm quite happy with how teams work in it. It's also the part that's
+still changing the most, so expect it to move about.
+
+## Code Mode and Pi
+
+The agents in Werker run on Pi. Not the terminal app, the libraries
+underneath it, so you never see Pi, you see the runs in Werker.
+
+That means Code Mode is in there too. I wrote about
+[understanding Code Mode](/posts/understanding-code-mode-by-building-with-it)
+in November. Instead of making one tool call at a time, the agent
+writes a script that calls the tools it's been given and returns only
+what it needs. Anything that runs commands still happens in the run's
+sandbox.
+
+## Equipment
+
+This one's important, and I brought the idea over from Svortie.
+
+Once an agent has worked out how to do a job, it can save the
+procedure: the commands, the code and the checks that worked. That's
+its equipment. The next time it runs it's given that, so it isn't
+figuring out the same thing from scratch. If the procedure turns out
+to be wrong, it corrects it and the new one gets saved.
+
+There's still a model in the loop for now. Running the saved procedure
+without one is where the real saving would be, and I haven't built
+that yet.
+
+## Decision models
+
+Decision models like Jev are first-class citizens in Werker. A model
+spends turns on small decisions, and a lot of them are just yes or no.
+If you've got a decision model configured, Werker asks that instead.
+If you haven't, it carries on without it.
+
+So when you describe something new, it checks whether you've already
+got a saved agent or workflow that does it. In a factory room it can
+tell that a message isn't for a member, so that member doesn't spend a
+model turn reading it. A workflow step can use it to decide what
+happens next.
+
+Then there's classification on larger sets of data. Say there's a
+messy CSV that's been sent off to a sandbox. The agent can use Jev to
+help define what's good and bad in there before letting the model
+loose on it.
+
+Models these days are fantastic anyway, so a lot of the time it might
+not be needed. I tested that one. On 300 short messages, and then on
+5,000 long support tickets, the agent got all ten answers with or
+without it, and using it didn't save anything. On the tickets the
+agent wrote code to filter the file first, and never read the whole
+thing.
+
+Where it should help is when what you're after isn't in words a script
+can match. I haven't tested that yet. It's there if it's needed.
+
+## Knowing what it did
+
+There's observability in there, so you can see the trace for each run,
+what it called, the tokens and an estimated cost. There's also an
+audit log of who, or what, did something.
+
+RBAC is in there for adding users too, with owner, admin, member and
+viewer roles.
+
+A few other bits:
+
+- **Projects:** the files from a run are kept, with history
+- **Versions:** changes to agents, workflows and factories are kept,
+  and you can restore an earlier one
+- **Durable runs:** if a worker falls over, the run carries on without
+  redoing the steps it finished
+
+## The landing page
+
+I'm quite proud of the landing page on
+[werker.cloud](https://werker.cloud).
+
+It was a collection of MP4s made from the actual app. Six of them,
+each in light and dark, and that gets heavy. I didn't want to be
+sending a load of video to GitHub, or to anyone visiting the page.
+
+The videos were already being made from the real components, by a
+Reels app I have in the monorepo. So why record them at all? Now that
+app plays the actual components, with made-up data, in an iframe on
+the landing page. Each one is a script that clicks and types its way
+through.
+
+In the trial, the first one was about half a megabyte of code against
+about a megabyte of video. The rest share most of that code, so it's a
+lot lighter. There's also a check in CI that plays them all, so if I
+change the app and break one I'll know about it.
+
+## Why give it away?
+
+I made Svortie live in February. One or two people used it and no one
+paid for anything, lol! It's a demo site for me now. I'll click into
+it and show people, but signups are closed and I guess it'll be
+decommissioned eventually.
+
+So, you know, this is why I open sourced Werker. The world can have
+it, and I'm going to have my own version.
+
+What I'm hoping is that if there's any traction, and people find a use
+for it, they'll be happy to support me by going through me to host it
+for them. I don't know, I'm still working it out!
+
+## Where it is now
+
+The first commit was 8 November, and I lost most of a week of that to
+being in Ljubljana, emceeing for Svelte Summit. I got back on the 22nd
+and I've been working on it since. So it's about two weeks of actual
+work.
+
+I put my own version live on 30 November, on a server I run with
+Coolify. I'm dogfooding it, running stuff on there and working things
+out. I'll be using it for my own work, then using the analytics that
+come back from that to start working out what things cost.
+
+It's MIT licensed, so you can self-host it, use it with your own team,
+and white label it. Further down the line I'll be letting people come
+and use my hosted one, once I've worked out pricing, and organisations
+will be able to use it for themselves too.
+
+It's early, and it isn't hardened for a public deployment yet. If you
+want to have a go, start with the
+[self-hosting guide](https://github.com/werker-ai/werker/blob/main/docs/self-hosting.md),
+and [open an issue](https://github.com/werker-ai/werker/issues) when
+something breaks.
