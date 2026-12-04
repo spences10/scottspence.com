@@ -1,8 +1,8 @@
 ---
-date: 2026-12-05
+date: 2026-12-04
 title: 'Werker: Open Source Self-Hosted AI Agents'
 tags: ['ai', 'orchestration', 'pi', 'sveltekit']
-is_private: true
+is_private: false
 ---
 
 <!-- cspell:ignore Werker Svortie Daytona gVisor Jev Kagi Firecrawl Linkup -->
