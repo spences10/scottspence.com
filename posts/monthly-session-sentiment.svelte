@@ -49,32 +49,24 @@
 	</figcaption>
 </figure>
 
-<h4>Monthly figures: session counts, praise and frustration</h4>
-<p>
-	Each pair is <strong>Anthropic / OpenAI</strong>. A dash means no
-	qualifying follow-ups; zero means there were follow-ups but none
-	matched that measure. Sessions are distinct within each month.
-	Praise and frustration count messages; the last column counts words.
-</p>
-<div class="overflow-x-auto">
-	<table>
-		<thead
-			><tr
-				><th scope="col">Month</th>{#each metrics as name (name)}<th
-						scope="col">{name}</th
-					>{/each}</tr
-			></thead
-		>
-		<tbody>
-			{#each months as { month, anthropic, openai } (month)}
-				<tr
-					><th scope="row">{month}</th
-					>{#each metrics as name, index (name)}<td
-							>{anthropic?.[index] ?? '—'} / {openai?.[index] ??
-								'—'}</td
-						>{/each}</tr
+<h4>Monthly figures: {metrics[metric]}</h4>
+<p>A dash means no qualifying follow-ups; zero means none matched.</p>
+<table aria-label={`${metrics[metric]} by month`}>
+	<thead>
+		<tr>
+			<th scope="col">Month</th>
+			<th scope="col" class="text-right">Anthropic</th>
+			<th scope="col" class="text-right">OpenAI</th>
+		</tr>
+	</thead>
+	<tbody>
+		{#each data as row (row.label)}
+			<tr>
+				<th scope="row" class="whitespace-nowrap">{row.label}</th>
+				<td class="text-right tabular-nums">{row.anthropic ?? '—'}</td
 				>
-			{/each}
-		</tbody>
-	</table>
-</div>
+				<td class="text-right tabular-nums">{row.openai ?? '—'}</td>
+			</tr>
+		{/each}
+	</tbody>
+</table>
