@@ -2,7 +2,7 @@
 date: 2026-12-05
 title: 'Who do I swear at more, Claude or GPT?'
 tags: ['claude-code', 'pi', 'my-pi', 'developer-experience']
-is_private: true
+is_private: false
 ---
 
 <script>
@@ -224,7 +224,7 @@ correction. Insulting the assistant or laying into it personally is
 _berating_. _Sarcasm_ means mock praise, imitation or a mocking
 comparison. An _indirect dig_ is the passive-aggressive bit: a pointed
 thank-you or a question that delivers a rebuke without saying it
-outright. A short answer, a swear word or a “thanks” isn't enough on
+outright. A short answer, a swear word or a "thanks" isn't enough on
 its own.
 
 The agent did this in two passes. First it looked for replies where I
@@ -255,7 +255,7 @@ database.
 
 That archive runs from **13 November 2025 to 23 February 2026**. It
 adds 345 Claude sessions with usable follow-ups, mostly with Opus 4.5
-and Sonnet 4.5. There's a gap after that: OmniRecall picks up on 11
+and Sonnet 4.5. There's a gap after that: `omnirecall` picks up on 11
 April. Neither archive covers 2024 or tells me what I was doing in
 March 2026. The early archive only recorded Claude Code, so it can't
 tell me I wasn't using anything else either.
@@ -343,7 +343,7 @@ Anthropic, two with OpenAI**.
 </figure>
 
 Here a pass means one of my follow-up messages, not an assistant turn
-or a tool call. If I ask for a change, then say “commit and push”, and
+or a tool call. If I ask for a change, then say "commit and push", and
 it commits, that's one pass before the commit. If it commits off the
 opening message, that's zero. I can locate the first commit in a
 session; I can't reliably divide a long conversation into individual
@@ -372,8 +372,8 @@ as a complaint.
 <figcaption>Share of my post-commit replies expressing frustration with the assistant or its work. OpenAI had five more complaints in raw numbers, but nearly three times as many replies.</figcaption>
 </figure>
 
-**What if I just said “commit”?** In this same sample I looked for the
-first standalone instruction like “please commit” or “commit and push”
+**What if I just said "commit"?** In this same sample I looked for the
+first standalone instruction like "please commit" or "commit and push"
 in each session. With Anthropic, 41 of 42 had a recorded commit before
 I sent another message. With OpenAI it was 182 of 201. One Anthropic
 request and three OpenAI requests had no later receipt at all. Getting
@@ -395,7 +395,7 @@ the agent to run Git once I'd asked wasn't usually the sticking point.
 
 Those last two rows cover the same dates but not necessarily the same
 jobs. In that window, 50 OpenAI opening prompts already mentioned
-“commit”, against five Anthropic ones. Leave those sessions out and
+"commit", against five Anthropic ones. Leave those sessions out and
 the OpenAI medians become three replies before and one after; the
 Anthropic medians stay at four and six.
 
@@ -404,7 +404,7 @@ Code sessions with one identifiable opening prompt and a direct Bash
 `git commit` call linked to a result. The receipt had to contain a Git
 commit header with a hash, a hash beside a subject also present in the
 command, or a commit SHA recorded by the tool. A plan to commit, a
-failed attempt or the assistant saying “done” isn't a receipt. The
+failed attempt or the assistant saying "done" isn't a receipt. The
 provider comes from the model on the call, not the name of the
 harness. Sessions with conflicting providers in the retained replies
 were left out. Of the Anthropic sessions, 24 came from the older
@@ -444,20 +444,31 @@ These are examples we could identify, not an audit of every diff. From
 the 547 replies already labelled as directed frustration, the agent
 screened for wording about permission, scope or what I'd asked for,
 then read the 136 candidates in shuffled order without provider
-labels. A “why did you do that?” on its own didn't qualify. The 15
+labels. A "why did you do that?" on its own didn't qualify. The 15
 Anthropic objections came from 15 different sessions; the ten OpenAI
 ones came from nine. I did call out unwanted changes with both. It
 wasn't just one bad Claude afternoon driving the difference.
 
 ## Have you actually read the skill?
 
-Something else I wanted to check: how often do I stop the work to ask
-whether the assistant has actually read or followed its instructions?
-This one's about **Claude Code versus my-pi/Pi**, regardless of which
-model answered. I counted checks about a skill or an instruction file
-(`CLAUDE.md` or `AGENTS.md`), not every mention of one. Asking an
-assistant to use a skill is just giving it a job. Asking whether it
-used the skill for the work it just did is the bit I'm interested in.
+Over a year ago I
+[wrote a hook to get Claude Code to use the skills I'd given it](/posts/how-to-make-claude-code-skills-activate-reliably).
+I'm not using that hook any more. I'd have thought that by now,
+between the newer models and the changes to Claude Code, I wouldn't
+still be starting a session with "read `CLAUDE.md`, read `AGENTS.md`,
+read the skill, _then_ do the work". But here we are.
+
+My gut says it's the model. Trouble is, when I'm sat there asking "did
+you actually read it?", I'm talking to Claude through Claude Code. I
+can't tell which bit let me down, or even whether it read the
+instructions and then did something else anyway. What I _can_ check is
+how often I stopped to ask that question in Claude Code, and how often
+I did the same in Pi.
+
+I counted checks about a skill or an instruction file (`CLAUDE.md` or
+`AGENTS.md`), not every mention of one. Asking an assistant to use a
+skill is just giving it a job. Asking whether it used the skill for
+the work it just did is the bit I'm interested in.
 
 I found **24 checks in 19 Claude Code sessions**, against **five in
 four Pi sessions**. I actually had more than twice as many follow-ups
@@ -494,6 +505,23 @@ multiple.
 <PairedDots title="How often I asked about instructions" rows={instructionRates} first="Claude Code" second="Pi / my-pi" unit="per 1,000 follow-ups" max={5} />
 <figcaption>Same dates, same denominators: 4,848 Claude Code replies and 1,886 Pi replies. Removing checks about CLAUDE.md takes Claude Code from 21 checks to six. Pi stays at one.</figcaption>
 </figure>
+
+### What did Claude actually say back?
+
+I went back to those 24 checks and looked at what Claude said before
+my next message. **Six times, in six different sessions**, it said it
+had read or knew the instruction _and_ told me what it had done
+instead. That's a quarter of the times I asked, not a quarter of the
+jobs I gave it. All six replies came from Opus 5.5 in Claude Code. Two
+other times I asked for a yes or no and got a plain "Yes". Fair
+enough, that's what I asked for. I didn't count either of those as an
+admission. "I've now read it" doesn't count either.
+
+One answer was about as clear as it gets: **"Yes, I read it, and I
+didn't follow it."** In another session the skill set out who I was
+writing for. Claude opened it before its first recorded edit, wrote
+for a different audience, then told me: "I knew the instructions and
+didn't apply them."
 
 In my-pi I can change the top-level prompt. My `CLAUDE.md` in Claude
 Code is an instruction file, not control over its system prompt. That
@@ -544,13 +572,13 @@ with; two sessions used both. Pi isn't an alias for OpenAI here.
 The analysis filtered out recognisable workers, automated notices,
 code blocks, long pastes, messages over 2,400 characters and obvious
 duplicate messages. Older Claude exports don't distinguish every
-branch or worker reliably. One Claude workflow journal in OmniRecall
+branch or worker reliably. One Claude workflow journal in `omnirecall`
 couldn't be indexed. These are estimates from the conversations I
 kept, not a record of every AI interaction I've had.
 
 For the word count the agent looked for common swear words and
-variants, including the insults I actually use: nob, dickhead, twat
-and cunt. Calling myself a nob still goes in the word count, but not
+variants, including the insults I actually use: nob, dickhead and
+twat. Calling myself a nob still goes in the word count, but not
 against the model. Telling an assistant it's fannying around counts as
 frustration, not a swear in itself. For sentiment the agent also
 checked abbreviations like FFS. Swearing about a third party isn't a
