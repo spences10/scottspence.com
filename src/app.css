@@ -49,6 +49,11 @@
 	.all-prose {
 		@apply prose prose-lg max-w-none lg:prose-xl prose-headings:scroll-mt-16 prose-a:text-primary prose-a:transition prose-a:hover:text-accent;
 
+		/* Anchor LayerChart’s SVG layers before hydration supplies the inline position. */
+		.lc-root-container {
+			position: relative;
+		}
+
 		.lc-axis-label,
 		.lc-axis-tick-label {
 			color: inherit;
