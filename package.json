@@ -82,7 +82,7 @@
 		"fathom-client": "3.7.2",
 		"layerchart": "2.15.0",
 		"marked": "18.4.0",
-		"mdsvex": "0.12.8",
+		"mdsvex": "1.2.0",
 		"mermaid": "^12.4.1",
 		"playwright": "^1.65.2",
 		"rehype-autolink-headings": "7.1.0",
