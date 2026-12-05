@@ -183,22 +183,29 @@ is_private: true
 	}));
 </script>
 
-<!-- cSpell:ignore ranty -->
+<!-- cSpell:ignore ranty omnirecall -->
 
 Ok, ranty post incoming about how I feel about working with certain
 models (with receipts). I wasn't sure if it was just how I felt at the
 time about Anthropic vs OpenAI but the 'vibe' I get is Anthropic
 generally think they're your dad (paternalistic) and deciding they
 know what's best and ignoring what you asked them to do. Again it was
-another Svelte Ambassadors chat where this came from and me finding
-the general sentiment amongst the others was pretty much the same.
+another Svelte Ambassadors chat where the inspiration for this came
+from and me finding the general sentiment amongst the others was
+pretty much the same.
 
-So, who do I actually swear at more? Across the coding sessions I
-could recover, I swore at **Claude or its work in about 12% of my
-Anthropic sessions, against about 5% of my OpenAI sessions**. That
-isn't a count of every time I typed a swear word. If I'm swearing
-about a service while Claude is helping me fix it, that's hardly
-Claude's fault.
+So, who do I actually swear at more? I had a feeling but wanted it
+backed up by numbers so I started having an agent work through my
+session history with `pnpx omnirecall`, this post is a breakdown of
+those results. Across the coding sessions I could recover, I swore at
+**Claude or its work in about 12% of my Anthropic sessions, against
+about 5% of my OpenAI sessions**. That isn't a count of every time I
+typed a swear word.
+
+I've got two archives for this. My `ccrecall` archive goes from 13
+November 2025 to 23 February 2026 and only has Claude Code sessions.
+There's a gap after that, then `omnirecall` picks up on 11 April. I
+counted sessions through to 4 December 2026.
 
 ## How I talk to Claude versus GPT
 
@@ -220,16 +227,16 @@ thank-you or a question that delivers a rebuke without saying it
 outright. A short answer, a swear word or a “thanks” isn't enough on
 its own.
 
-For those last three rows, the agent went back through the 547 replies
-already identified as frustration aimed at the assistant or its work.
-It reviewed the wording in shuffled order without a provider column,
-checking surrounding turns where the reading was doubtful. The chart
-divides the matches by **all my follow-ups to that provider**, not
-just the frustrated ones. A sarcastic telling-off can count in both
-rows, so these aren't slices of a pie. It's a conservative reading of
-frustrated conversations, not a count of every time I've ever been
-sarcastic. In particular, it won't pick up a joke in an otherwise
-happy session.
+The agent did this in two passes. First it looked for replies where I
+was frustrated with the assistant or its work, rather than, say, the
+bug we were trying to fix. That left 547 replies. Then it shuffled
+those replies and, without the provider column, judged which ones were
+tellings-off, sarcasm or indirect digs. It checked nearby messages
+when the tone wasn't clear. For the chart, each count is a percentage
+of **all my follow-ups to that provider**. So Claude's 84 tellings-off
+are out of 7,092 follow-ups (1.18%), not just the 255 frustrated ones.
+A sarcastic telling-off can count in both rows. A bit of sarcasm in an
+otherwise happy exchange won't show up here.
 
 Only ten replies were tagged as clearly sarcastic: six with Claude,
 four with GPT. I wouldn't make much of that split. The indirect digs
@@ -241,7 +248,7 @@ was the other way round: 0.10% with GPT, 0.17% with Claude.
 
 I went back to Claude Code in late September for Opus 5.5. My first
 pass at this looked at
-[my OmniRecall archive](/posts/omnirecall-search-claude-code-codex-and-pi-sessions).
+[my `omnirecall` archive](/posts/omnirecall-search-claude-code-codex-and-pi-sessions).
 In there, spring and summer are almost entirely Pi. But I'd been using
 Claude Code well before that. I still have the older `ccrecall`
 database.
@@ -318,8 +325,6 @@ sarcastic replies to _each_ provider.
 August is the month that stops me getting too pleased with my theory
 about OpenAI. I swore in frustration in 23 of my 128 OpenAI sessions.
 There were only three qualifying Anthropic sessions that month.
-Whatever was winding me up that summer, it wasn't an afternoon arguing
-with Opus 5.5.
 
 ### Explore the underlying monthly counts
 
