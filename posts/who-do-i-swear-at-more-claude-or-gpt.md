@@ -1,5 +1,5 @@
 ---
-date: 2026-12-04
+date: 2026-12-05
 title: 'Who do I swear at more, Claude or GPT?'
 tags: ['claude-code', 'pi', 'my-pi', 'developer-experience']
 is_private: true
@@ -185,21 +185,16 @@ is_private: true
 
 <!-- cSpell:ignore ranty -->
 
-Ok, ranty post incomming about how I feel about working with certain
-models with receipts, I wasn't sure if it was just how I felt at the
+Ok, ranty post incoming about how I feel about working with certain
+models (with receipts). I wasn't sure if it was just how I felt at the
 time about Anthropic vs OpenAI but the 'vibe' I get is Anthropic
-generally think they're your dad and deciding they know what's best
-and ignoring what you asked them to do.
-
-I find Anthropic's models paternalistic. Sometimes working with Claude
-feels like asking my mum or dad: I've said what I want, but it thinks
-it knows what's best for me. With OpenAI's models I generally feel
-like I can ask for something and they'll just do it. That's my
-impression. I wanted to know whether you could see it in my side of
-the conversation.
+generally think they're your dad (paternalistic) and deciding they
+know what's best and ignoring what you asked them to do. Again it was
+another Svelte Ambassadors chat where this came from and me finding
+the general sentiment amongst the others was pretty much the same.
 
 So, who do I actually swear at more? Across the coding sessions I
-could recover, I swore about **Claude or its work in about 12% of my
+could recover, I swore at **Claude or its work in about 12% of my
 Anthropic sessions, against about 5% of my OpenAI sessions**. That
 isn't a count of every time I typed a swear word. If I'm swearing
 about a service while Claude is helping me fix it, that's hardly
