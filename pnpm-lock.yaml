@@ -207,13 +207,13 @@ importers:
     devDependencies:
       '@fontsource-variable/manrope':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.2
       '@fontsource-variable/victor-mono':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@fontsource/comic-neue':
         specifier: ^5.3.0
-        version: 5.3.0
+        version: 5.3.1
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -678,14 +678,14 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource-variable/manrope@5.3.0':
-    resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
+  '@fontsource-variable/manrope@5.3.2':
+    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
 
-  '@fontsource-variable/victor-mono@5.3.0':
-    resolution: {integrity: sha512-xwUwrQ17BEofW/X5jRAXKxtQ0AFaSwH2/CKq6+ZuGUTiA9pmaYchM/7RvlyNcnGjIYT67DoJZuIRp4xpMjyFEw==}
+  '@fontsource-variable/victor-mono@5.3.1':
+    resolution: {integrity: sha512-qUkk7/SsiSnyy7o+y7+P3TYg5RrlaujQXcwdNd24ktZbLP6wEycyhcZ6OvHqH0pWkPkZxfTSsmxvZUcYaTj9Tw==}
 
-  '@fontsource/comic-neue@5.3.0':
-    resolution: {integrity: sha512-uZsyUTExw8tCySNhL65dN6rEUhASMPGintSS5Kw/ZkrQTK1vcAgramzOLT/mZKtZ+EXr03MHj0s5osVVJITCow==}
+  '@fontsource/comic-neue@5.3.1':
+    resolution: {integrity: sha512-6ERto+92eOpG2inOrQf4KdgObng3W266D00qsq7DMaGms/MfUZTzupIJeX1Id+SzOF4of8ymY78WbruyWPWPGA==}
 
   '@iconify/types@2.0.0':
     resolution: {integrity: sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==}
@@ -3338,11 +3338,11 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource-variable/manrope@5.3.0': {}
+  '@fontsource-variable/manrope@5.3.2': {}
 
-  '@fontsource-variable/victor-mono@5.3.0': {}
+  '@fontsource-variable/victor-mono@5.3.1': {}
 
-  '@fontsource/comic-neue@5.3.0': {}
+  '@fontsource/comic-neue@5.3.1': {}
 
   '@iconify/types@2.0.0': {}
 
