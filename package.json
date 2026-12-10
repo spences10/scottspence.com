@@ -81,7 +81,7 @@
 		"date-fns": "4.4.0",
 		"fathom-client": "3.7.2",
 		"layerchart": "2.15.0",
-		"marked": "18.4.0",
+		"marked": "18.4.1",
 		"mdsvex": "0.12.8",
 		"mermaid": "^12.4.1",
 		"playwright": "^1.65.2",

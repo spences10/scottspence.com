@@ -326,8 +326,8 @@ importers:
         specifier: 2.15.0
         version: 2.15.0(svelte@5.60.0)
       marked:
-        specifier: 18.4.0
-        version: 18.4.0
+        specifier: 18.4.1
+        version: 18.4.1
       mdsvex:
         specifier: 0.12.8
         version: 0.12.8(svelte@5.60.0)
@@ -2480,8 +2480,8 @@ packages:
     engines: {node: '>= 20'}
     hasBin: true
 
-  marked@18.4.0:
-    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
+  marked@18.4.1:
+    resolution: {integrity: sha512-t0LCLuEv9HH38OZDnLhwUQZ/bwCeg0tK8eY3ssZHKEtiYW0nS5CKWqwETSt/pP6OC46Zwa26S1m5bwbjKTJgPA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -4955,7 +4955,7 @@ snapshots:
 
   marked@16.4.2: {}
 
-  marked@18.4.0: {}
+  marked@18.4.1: {}
 
   mdast-util-definitions@5.1.2:
     dependencies:
