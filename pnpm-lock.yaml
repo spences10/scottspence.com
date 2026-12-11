@@ -351,7 +351,7 @@ importers:
         version: 1.0.3
       resend:
         specifier: ^6.41.0
-        version: 6.41.0
+        version: 6.43.1
       slugify:
         specifier: 1.6.9
         version: 1.6.9
@@ -2659,8 +2659,8 @@ packages:
   remark-preview@1.0.3:
     resolution: {integrity: sha512-XT1qrNgB3JjawguQGknlT0O2z6TbJO/MdR3pBbLWz7aPbfgrba4YgANkNO4DbV4fSlLzrqok48pKmd3TwlkHZw==}
 
-  resend@6.41.0:
-    resolution: {integrity: sha512-9IjKh49JeICVsb3gd2YstwtBsfLHmWgmNh0uIRPJdT+qyGwyfbF/TiR8ce1w4ucPwh3iEeAUD29zjGr5tdJ0TQ==}
+  resend@6.43.1:
+    resolution: {integrity: sha512-FQ1x2fTWXM6QBwJmui6ag9w4Fvy7Vfo8kwQGoLVrBZGGInr4t4IcxLdtQf6wTB+HS7VncWnoWpfcGe5waU1pxw==}
     engines: {node: '>=20'}
     peerDependencies:
       '@react-email/render': '*'
@@ -5184,7 +5184,7 @@ snapshots:
       unist-util-visit: 3.1.0
       unist-util-visit-parents: 4.1.1
 
-  resend@6.41.0:
+  resend@6.43.1:
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
