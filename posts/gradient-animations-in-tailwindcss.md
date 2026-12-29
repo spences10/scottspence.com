@@ -96,8 +96,7 @@ npx svelte-add@latest tailwindcss --daisyui
 Now, as I committed the changes after the initial project setup I can
 take a look at what's changed after running the `svelte-add` command.
 
-\[![sveltekit-skeleton-project-with-svelte-add-tailwind-changes](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673023278/scottspence.com/sveltekit-skeleton-project-with-svelte-add-tailwind-changes.png)\]
-[sveltekit-skeleton-project-with-svelte-add-tailwind-changes](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673023278/scottspence.com/sveltekit-skeleton-project-with-svelte-add-tailwind-changes.png)
+[![sveltekit-skeleton-project-with-svelte-add-tailwind-changes](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673023278/scottspence.com/sveltekit-skeleton-project-with-svelte-add-tailwind-changes.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673023278/scottspence.com/sveltekit-skeleton-project-with-svelte-add-tailwind-changes.png)
 
 `svelte-add` created a `+layout.svelte`, `app.postcss`,
 `postcss.config.cjs` and a `tailwind.config.cjs` file for me, that's

@@ -55,8 +55,8 @@ browser, Cloudflare still serves the old file.
 
 In the Cloudflare dashboard for the domain Coolify runs on:
 
-1. Go to **Caching** > **Configuration**.
-2. Click **Custom Purge** and pick **URL**.
+1. Go to *Caching* > *Configuration*.
+2. Click *Custom Purge* and pick *URL*.
 3. Add both files, one per line:
 
 ```text
@@ -64,7 +64,7 @@ https://your-coolify-domain/js/echo.js
 https://your-coolify-domain/js/pusher.js
 ```
 
-4. Click **Purge**, then hard reload the dashboard.
+4. Click *Purge*, then hard reload the dashboard.
 
 That's it, no need to restart anything on the server. I did restart my
 Hetzner server first, which didn't help, because the problem was never

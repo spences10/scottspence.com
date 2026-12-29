@@ -7,11 +7,11 @@ is_private: false
 
 <!-- cspell:ignore svarness codemode earendil paoloricciuti -->
 
-When I started working on [Svarness] on the 5th of December, I just
+When I started working on [Svarness](https://github.com/svarness/svarness) on the 5th of December, I just
 wanted to have a play around with Svelte in the terminal. Shout-out to
-[Paolo Ricciuti] for his work on custom renderers in Svelte!
+[Paolo Ricciuti](https://github.com/paoloricciuti) for his work on custom renderers in Svelte!
 
-I'd already been using Pi for [my-pi] (essentially a Pi wrapper), so I
+I'd already been using Pi for [my-pi](/posts/building-my-pi-claude-code-alternative-with-pi) (essentially a Pi wrapper), so I
 used it here as well.
 
 A week or so later, I was asking for an audit of all the
@@ -19,7 +19,7 @@ A week or so later, I was asking for an audit of all the
 
 > this is essentially just pi with a skin on at this point lol!
 
-I [took the Pi coding agent, agent core and TUI out] on the 13th. At
+I [took the Pi coding agent, agent core and TUI out](https://github.com/svarness/svarness/commit/359106d02ff86d04df035ea0e3f0c84ddaa67e5d) on the 13th. At
 that point, I was using `pi-ai` directly. I could make a request to a
 model and get a response back without having to implement that for
 each of the providers myself.
@@ -39,8 +39,8 @@ it.
 So if I could do that, why was I building features into Svarness when
 I could write them as extensions myself?
 
-On the 15th, I got [the bundled extensions using the same public API].
-By the 17th, I'd [stopped bundling eight extensions] with Svarness.
+On the 15th, I got [the bundled extensions using the same public API](https://github.com/svarness/svarness/commit/045c5bbf8bd42e8885a0bfc4f53289fbb68772e2).
+By the 17th, I'd [stopped bundling eight extensions](https://github.com/svarness/svarness/commit/8c6cb0beb348849f5451142620885ad9da7db861) with Svarness.
 One of those was Collaboration. I could get the agents in different
 sessions into a room together, and I wanted a Slack-style interface
 where I could chat with them.
@@ -60,7 +60,7 @@ Me:
 > if I'm adding to an extension why change the whole project?
 
 There was a bit of a problem with the API I had at the time. I could
-open [the room history] and follow the conversation in a panel. If I
+open [the room history](https://github.com/svarness/svarness/blob/38548f86a853f80c349b05a73eeffe28cb725d3c/docs/agents.md#L50-L54) and follow the conversation in a panel. If I
 wanted to join in, I had to close the thing I was reading to type a
 reply. 😅
 
@@ -80,7 +80,7 @@ Svarness as well, are you?
 At one point, I asked the agent if I could delete the `extensions/`
 folder and still have a working coding harness.
 
-I'd [renamed `ExtensionApi` to `HarnessApi`] on the 18th. So, going
+I'd [renamed `ExtensionApi` to `HarnessApi`](https://github.com/svarness/svarness/commit/38548f86a853f80c349b05a73eeffe28cb725d3c) on the 18th. So, going
 back to the chat room, what did I need to add to `HarnessApi` that
 _anyone_ writing an extension could use?
 
@@ -88,7 +88,7 @@ In this instance, I needed a way to open a full-screen view I could
 interact with. What a room looked like, who was in it and how I
 replied to a message could all live in the extension.
 
-So I [added `ctx.ui.view()`] first, then [built the chat interface]
+So I [added `ctx.ui.view()`](https://github.com/svarness/svarness/commit/af7c083745caa5c6ec1efbe283e7e17981a9223f) first, then [built the chat interface](https://github.com/svarness/svarness/pull/792)
 using it. A couple of days later, I was using the same thing to look
 at a Git diff and browse a SQLite database.
 
@@ -117,16 +117,16 @@ working prototype, including the integration, benchmarks and tests. I
 still had work to do before I could ship it, but I could already get
 it into my editor and go through the diff.
 
-I've [gone through the Code Mode changes] separately. I swapped that
+I've [gone through the Code Mode changes](/posts/making-my-own-code-mode-in-svarness) separately. I swapped that
 one out on Christmas Eve.
 
-On Christmas Day, I [replaced `pi-mcp`]. This is where having the
+On Christmas Day, I [replaced `pi-mcp`](https://github.com/svarness/svarness/commit/d1ad30bc255b6a0b76b019fdde70f8392bc36b62). This is where having the
 extensions separate came in handy. The MCP extension was already
-[registering tools with Svarness] through `HarnessApi`. How it
+[registering tools with Svarness](https://github.com/svarness/svarness/blob/d1ad30bc255b6a0b76b019fdde70f8392bc36b62/extensions/mcp/src/registration.ts#L60-L68) through `HarnessApi`. How it
 connected to an MCP server was up to the extension. I could change the
 client it used without changing how the harness got those tools.
 
-Then on Boxing Day, I [took `pi-ai` out]. That one was very much part
+Then on Boxing Day, I [took `pi-ai` out](https://github.com/svarness/svarness/commit/ac7b043ff844711887781d32d5998245a58eed5c). That one was very much part
 of the harness. I'd gone from wanting to have a play with Svelte in
 the terminal to looking after the whole thing, right down to logging
 in with a provider and making the requests to the model.
@@ -136,12 +136,12 @@ in with a provider and making the requests to the model.
 Well, it's my job now!
 
 Earlier in December, when I wanted to use GPT-6.3 Astra, I [updated
-the Pi packages] to get it. Now I'm the one checking upstream for
+the Pi packages](https://github.com/svarness/svarness/commit/89b885cbc40fd4b620fcdd7ca80bedfc856aff13) to get it. Now I'm the one checking upstream for
 changes to the providers and keeping the model catalogue up to date.
 
 The good thing about that is I can do it when I want to. Say a new
 model drops for a provider Svarness already supports. If it's on
-[models.dev], I can [compare it with the catalogue] in Svarness and
+[models.dev](https://models.dev), I can [compare it with the catalogue](https://github.com/svarness/svarness/tree/main/packages/ai/catalog) in Svarness and
 add it as soon as I want to use it.
 
 What's quite funny, looking back through those sessions, is that one
@@ -149,34 +149,3 @@ of the first things I wanted to do with my own coding harness was to
 be able to ask it to make me an extension, much like I could with Pi.
 
 I've managed to get rid of all the Pi packages and keep that bit. 😅
-
-[Svarness]: https://github.com/svarness/svarness
-[Paolo Ricciuti]: https://github.com/paoloricciuti
-[my-pi]: /posts/building-my-pi-claude-code-alternative-with-pi
-[took the Pi coding agent, agent core and TUI out]:
-	https://github.com/svarness/svarness/commit/359106d02ff86d04df035ea0e3f0c84ddaa67e5d
-[the bundled extensions using the same public API]:
-	https://github.com/svarness/svarness/commit/045c5bbf8bd42e8885a0bfc4f53289fbb68772e2
-[the room history]:
-	https://github.com/svarness/svarness/blob/38548f86a853f80c349b05a73eeffe28cb725d3c/docs/agents.md#L50-L54
-[stopped bundling eight extensions]:
-	https://github.com/svarness/svarness/commit/8c6cb0beb348849f5451142620885ad9da7db861
-[renamed `ExtensionApi` to `HarnessApi`]:
-	https://github.com/svarness/svarness/commit/38548f86a853f80c349b05a73eeffe28cb725d3c
-[added `ctx.ui.view()`]:
-	https://github.com/svarness/svarness/commit/af7c083745caa5c6ec1efbe283e7e17981a9223f
-[built the chat interface]:
-	https://github.com/svarness/svarness/pull/792
-[gone through the Code Mode changes]:
-	/posts/making-my-own-code-mode-in-svarness
-[replaced `pi-mcp`]:
-	https://github.com/svarness/svarness/commit/d1ad30bc255b6a0b76b019fdde70f8392bc36b62
-[registering tools with Svarness]:
-	https://github.com/svarness/svarness/blob/d1ad30bc255b6a0b76b019fdde70f8392bc36b62/extensions/mcp/src/registration.ts#L60-L68
-[took `pi-ai` out]:
-	https://github.com/svarness/svarness/commit/ac7b043ff844711887781d32d5998245a58eed5c
-[updated the Pi packages]:
-	https://github.com/svarness/svarness/commit/89b885cbc40fd4b620fcdd7ca80bedfc856aff13
-[models.dev]: https://models.dev
-[compare it with the catalogue]:
-	https://github.com/svarness/svarness/tree/main/packages/ai/catalog

@@ -8,11 +8,11 @@ is_private: false
 
 <!-- cspell:ignore fastgpt autocompact -->
 
-<script>
+<script lang="ts">
   import { Banner } from '#lib/components/index.js'
 
   const options = {
-    type: 'info',
+    type: 'info' as const,
     message: `Trimming tool definitions is one way to save context.
       Another is Code Mode, where the agent writes JavaScript that
       calls the tools and returns only what it needs. I wrote about

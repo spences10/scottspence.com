@@ -332,7 +332,7 @@ but if I'm going to upgrade the RAM I may as well bump it from 32GB up
 to 64GB, but that's in the region of £300 so no need for that _yet_.
 
 Check out my completed build here:
-[https://uk.pcpartpicker.com/list/pHkrCL](https://uk.pcpartpicker.com/list/pHkrCL)
+<https://uk.pcpartpicker.com/list/pHkrCL>
 
 The price wil vary depending on when you look, I got the whole setup
 for just over £750.

@@ -408,7 +408,7 @@ Paolo mentioned it on Bluesky:
 />
 
 Then I published it the next day:
-[https://github.com/spences10/mcp-svelte-docs](https://github.com/spences10/mcp-svelte-docs)
+<https://github.com/spences10/mcp-svelte-docs>
 
 I'm currently incorporating that into my prompts now to see how it
 goes!

@@ -133,12 +133,12 @@ ZSH_AUTOSUGGEST_USE_ASYNC=1
 
 Check this out:
 
-| Component | Before | After |
-| --- | --- | --- |
-| Oh-My-Zsh | 55.73% | \~20% |
-| Completions | 30.76% | \~10% |
+| Component        | Before | After |
+| ---------------- | ------ | ----- |
+| Oh-My-Zsh        | 55.73% | \~20% |
+| Completions      | 30.76% | \~10% |
 | Syntax Highlight | 14.63% | \~8% |
-| Total Time | \~5s | \~0.5s |
+| Total Time       | \~5s | \~0.5s |
 
 That's like a 10x improvement! My terminal now opens in the blink of
 an eye!

@@ -27,7 +27,7 @@ headless CMS, GraphCMS and then querying that data in Gatsby.
 ## 1. Set up GraphCMS
 
 Set yourself up with a GraphCMS account at
-[https://app.graphcms.com/signup](https://app.graphcms.com/signup) and select the developer plan.
+<https://app.graphcms.com/signup> and select the developer plan.
 
 ## 2. Define Data
 

@@ -129,8 +129,7 @@ clipboard.
 For reference, this is what I have for the scopes and access on
 Airtable:
 
-\[![airtable-create-personal-access-token](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1683010912/airtable-create-personal-access-token.png)\]
-[airtable-create-personal-access-token](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1683010912/airtable-create-personal-access-token.png)
+[![airtable-create-personal-access-token](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1683010912/airtable-create-personal-access-token.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1683010912/airtable-create-personal-access-token.png)
 
 I'll need to save the generated token into a `.env` file. I can create
 a new file for that with the following command:

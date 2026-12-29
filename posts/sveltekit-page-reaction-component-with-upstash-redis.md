@@ -17,7 +17,7 @@ like or you can Tl;Dr and go to the [example](#example).
 
 Upstash make it really straightforward to create a Redis database.
 
-Go to [https://console.upstash.com/login](https://console.upstash.com/login) and create an account if you
+Go to <https://console.upstash.com/login> and create an account if you
 don't have one already.
 
 In the Redis databases section I'll click on the 'Create Database'
@@ -34,8 +34,7 @@ region I'll go with `us-west-1`.
 I'll leave the rest of the options as the default and click the
 'Create' button.
 
-\[![sveltekit-page-reactions-redis-details-dashboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1688893637/scottspence.com/sveltekit-page-reactions-redis-details-dashboard.png)\]
-[sveltekit-page-reactions-redis-details-dashboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1688893637/scottspence.com/sveltekit-page-reactions-redis-details-dashboard.png)
+[![sveltekit-page-reactions-redis-details-dashboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1688893637/scottspence.com/sveltekit-page-reactions-redis-details-dashboard.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1688893637/scottspence.com/sveltekit-page-reactions-redis-details-dashboard.png)
 
 Take note of the 'REST API' section here, I'll need the
 `UPSTASH_REDIS_REST_URL` and the `  UPSTASH_REDIS_REST_TOKEN ` to go
@@ -293,8 +292,7 @@ Then get the REST API keys from my Upstash dashboard, I'll scroll to
 the REST API section, select the `.env` option then use the handy copy
 option and paste them into the `.env` file.
 
-\[![sveltekit-page-reactions-redis-dashboard-env-keys](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1689607340/scottspence.com/sveltekit-page-reactions-redis-dashboard-env-keys.png)\]
-[sveltekit-page-reactions-redis-dashboard-env-keys](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1689607340/scottspence.com/sveltekit-page-reactions-redis-dashboard-env-keys.png)
+[![sveltekit-page-reactions-redis-dashboard-env-keys](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1689607340/scottspence.com/sveltekit-page-reactions-redis-dashboard-env-keys.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1689607340/scottspence.com/sveltekit-page-reactions-redis-dashboard-env-keys.png)
 
 Now I can import the keys into the `src/lib/redis.ts` file and create
 the Redis client and initialise Upstash Ratelimit. I'll also add in

@@ -22,7 +22,7 @@ going on:
 
 - [Port forwarding repeated failure on WSL 1.1.0](https://github.com/microsoft/WSL/issues/9508)
 - [Some network connections hang (timed out) under WSL](https://github.com/microsoft/WSL/issues/7326)
-- [SSH to remote causes disconnect with client_loop: send disconnect:
+- [SSH to remote causes disconnect with client\_loop: send disconnect:
   Broken pipe](https://github.com/microsoft/WSL/issues/7966)
 
 The first issue in the list there is where I found a solution that

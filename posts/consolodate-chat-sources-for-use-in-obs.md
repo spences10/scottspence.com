@@ -44,13 +44,13 @@ for Chrome](https://github.com/steveseguin/social_stream#to-install).
 I'm using Edge, so I'll need to go to [`edge://extensions/`](edge://extensions/) and
 toggle the 'Developer mode' option.
 
-\[![edge-developer-mode-toggle](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804438/scottspence.com/edge-developer-mode-toggle.png)\] [edge-developer-mode-toggle](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804438/scottspence.com/edge-developer-mode-toggle.png)
+[![edge-developer-mode-toggle](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804438/scottspence.com/edge-developer-mode-toggle.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804438/scottspence.com/edge-developer-mode-toggle.png)
 
 Then at the top of the page I can select the 'Load unpacked' option.
 This will open a file dialogue where I can select the folder for the
 extracted zip.
 
-\[![edge-load-unpacked-extension](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804996/scottspence.com/edge-load-unpacked-extension.png)\] [edge-load-unpacked-extension](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804996/scottspence.com/edge-load-unpacked-extension.png)
+[![edge-load-unpacked-extension](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804996/scottspence.com/edge-load-unpacked-extension.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645804996/scottspence.com/edge-load-unpacked-extension.png)
 
 That's the extension loaded now I can use it.
 
@@ -59,8 +59,7 @@ That's the extension loaded now I can use it.
 Now I've got the extension installed there's a few options you get
 when clicking on it.
 
-\[![social-stream-ninja-browser-extension-options](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645805384/scottspence.com/social-stream-ninja-browser-extension-options.png)\]
-[social-stream-ninja-browser-extension-options](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645805384/scottspence.com/social-stream-ninja-browser-extension-options.png)
+[![social-stream-ninja-browser-extension-options](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645805384/scottspence.com/social-stream-ninja-browser-extension-options.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645805384/scottspence.com/social-stream-ninja-browser-extension-options.png)
 
 First I'll need to '⚡Enable extension' clicking that will change the
 background colour of the extension. Then I'll check a couple of the
@@ -72,8 +71,7 @@ options on there:
 - Auto-reply to "hi" messages
 - Filter out duplicate messages echoes
 
-\[![social-stream-ninja-browser-extension-options-selected](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645806059/scottspence.com/social-stream-ninja-browser-extension-options-selected.png)\]
-[social-stream-ninja-browser-extension-options-selected](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645806059/scottspence.com/social-stream-ninja-browser-extension-options-selected.png)
+[![social-stream-ninja-browser-extension-options-selected](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645806059/scottspence.com/social-stream-ninja-browser-extension-options-selected.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645806059/scottspence.com/social-stream-ninja-browser-extension-options-selected.png)
 
 Notice that the URLs for the 'Dockable streaming chat link' and the
 'Single message overlay link' have changed?
@@ -116,14 +114,13 @@ doing this I'm using other peoples because I'm not streaming myself.
 In OBS I'm going to create a new scene, call it 'social-stream-chat'
 then in the sources I can add a new browser source.
 
-\[![obs-add-browser-source](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809147/scottspence.com/obs-add-browser-source.png)\] [obs-add-browser-source](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809147/scottspence.com/obs-add-browser-source.png)
+[![obs-add-browser-source](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809147/scottspence.com/obs-add-browser-source.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809147/scottspence.com/obs-add-browser-source.png)
 
 I'll create a new source and call it
 'social-stream-single-message-overlay' click ok, then the properties
 dialogue will show.
 
-\[![obs-browser-source-properties-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809699/scottspence.com/obs-browser-source-properties-dialogue.png)\]
-[obs-browser-source-properties-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809699/scottspence.com/obs-browser-source-properties-dialogue.png)
+[![obs-browser-source-properties-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809699/scottspence.com/obs-browser-source-properties-dialogue.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1645809699/scottspence.com/obs-browser-source-properties-dialogue.png)
 
 In here I can add in the URL for the chat source and the URL for the
 'Single message overlay link' from the browser, I'll add the

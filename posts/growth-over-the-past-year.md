@@ -75,4 +75,4 @@ Oh and starting NatterMob with covid friends too:
 <YouTube youtube_id="tJHV96jVlKg" />
 
 You can sign up to the newsletter as well:
-[https://ss10.dev/nl](https://ss10.dev/nl)
+<https://ss10.dev/nl>

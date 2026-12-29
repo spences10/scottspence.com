@@ -892,13 +892,13 @@ a really handy for debugging complex interactions.
 
 Let me break down the before and after:
 
-| Metric | Old Approach | New Approach | Improvement |
-| --- | --- | --- | --- |
-| *Dependencies* | 4 testing libs | 3 testing libs | Simpler |
-| *Test Reliability* | jsdom limitations | Real browser | Much better |
-| *Svelte 5 Support* | Experimental/patchy | Full native | Complete |
-| *Maintenance* | High (constant mocking) | Low (just works) | Way better |
-| *Debug Experience* | Console logs only | Real browser dev tools | Night and day |
+| Metric               | Old Approach            | New Approach           | Improvement   |
+| -------------------- | ----------------------- | ---------------------- | ------------- |
+| *Dependencies* | 4 testing libs          | 3 testing libs         | Simpler       |
+| *Test Reliability* | jsdom limitations       | Real browser           | Much better   |
+| *Svelte 5 Support* | Experimental/patchy     | Full native            | Complete      |
+| *Maintenance* | High (constant mocking) | Low (just works)       | Way better    |
+| *Debug Experience* | Console logs only       | Real browser dev tools | Night and day |
 
 ## What I learned
 

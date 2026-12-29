@@ -20,7 +20,7 @@ on the far left of the board.
 
 The G915 was (and still is) a really nice board to type on.
 
-\[![keychron-q1-keyboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640686830/scottspence.com/keychron-q1-keyboard.jpg)\] [keychron-q1-keyboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640686830/scottspence.com/keychron-q1-keyboard.jpg)
+[![keychron-q1-keyboard](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640686830/scottspence.com/keychron-q1-keyboard.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640686830/scottspence.com/keychron-q1-keyboard.jpg)
 
 ## Why change from the G915
 
@@ -158,12 +158,12 @@ I did get some masking tape to put on the back of the PCB if I did
 hear a "ping" but I found another mod that suggested adding a tiny
 sliver of tape next to each of the mounting screws, which I did.
 
-\[![keychron-q1-backplate-with-tape](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685356/scottspence.com/keychron-q1-backplate-with-tape.jpg)\] [keychron-q1-backplate-with-tape](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685356/scottspence.com/keychron-q1-backplate-with-tape.jpg)
+[![keychron-q1-backplate-with-tape](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685356/scottspence.com/keychron-q1-backplate-with-tape.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685356/scottspence.com/keychron-q1-backplate-with-tape.jpg)
 
 You can see the imprint of the PCB on the foam there, so it's a really
 tight fit with the additional layer of foam in there.
 
-\[![keychron-q1-backplate-and-pcb](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685405/scottspence.com/keychron-q1-backplate-and-pcb.jpg)\] [keychron-q1-backplate-and-pcb](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685405/scottspence.com/keychron-q1-backplate-and-pcb.jpg)
+[![keychron-q1-backplate-and-pcb](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685405/scottspence.com/keychron-q1-backplate-and-pcb.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685405/scottspence.com/keychron-q1-backplate-and-pcb.jpg)
 
 ## Programmable with Via and QMK
 
@@ -191,7 +191,7 @@ and layers 1 and 3 are for the function (`fn`) keys.
 Here you can see I've added the media controls around the function key
 for one handed use:
 
-\[![via-function-layer](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685101/scottspence.com/via-function-layer.png)\] [via-function-layer](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685101/scottspence.com/via-function-layer.png)
+[![via-function-layer](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685101/scottspence.com/via-function-layer.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685101/scottspence.com/via-function-layer.png)
 
 ## But what's it like to use?
 
@@ -202,8 +202,7 @@ the Q1 compared to the G915.
 
 <!-- cSpell:ignore ligitech -->
 
-\[![elevation-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685355/scottspence.com/elevation-comparison-keychron-q1-ligitech-g915.jpg)\]
-[elevation-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685355/scottspence.com/elevation-comparison-keychron-q1-ligitech-g915.jpg)
+[![elevation-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685355/scottspence.com/elevation-comparison-keychron-q1-ligitech-g915.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685355/scottspence.com/elevation-comparison-keychron-q1-ligitech-g915.jpg)
 
 The GMMK panda switches are nice to type on the tactile bump is there
 and as someone that listens to music while typing I don't really miss
@@ -212,8 +211,7 @@ the clicking.
 With the smaller size of the board there's some of the cluster of keys
 missing above the arrow keys you can see in the size comparison here:
 
-\[![size-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685392/scottspence.com/size-comparison-keychron-q1-ligitech-g915.jpg)\]
-[size-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685392/scottspence.com/size-comparison-keychron-q1-ligitech-g915.jpg)
+[![size-comparison-keychron-q1-ligitech-g915](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685392/scottspence.com/size-comparison-keychron-q1-ligitech-g915.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685392/scottspence.com/size-comparison-keychron-q1-ligitech-g915.jpg)
 
 I've not really missed any of them to be honest, the one thing I had
 to map to a function key was the Print key, which I only really use
@@ -235,7 +233,7 @@ For keycaps I purchased the three that were available from Keychron
 that were made for the Q1. If they make any more in the future then
 I'll probably purchase through them.
 
-\[![keychron-q1-keycap-sets](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685653/scottspence.com/keychron-q1-keycap-sets.jpg)\] [keychron-q1-keycap-sets](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685653/scottspence.com/keychron-q1-keycap-sets.jpg)
+[![keychron-q1-keycap-sets](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685653/scottspence.com/keychron-q1-keycap-sets.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1640685653/scottspence.com/keychron-q1-keycap-sets.jpg)
 
 One word of warning with Keychron is if you get a keycap set through
 them then check the contents. I had an arrow key missing from one of

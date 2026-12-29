@@ -6,11 +6,11 @@ tags: ['claude-code', 'lsp', 'developer-experience', 'guide']
 is_private: false
 ---
 
-<script>
+<script lang="ts">
   import { Banner } from '#lib/components/index.js'
 
   const options = {
-    type: 'warning',
+    type: 'warning' as const,
     message: `This post is out of date. The <code>ENABLE_LSP_TOOL</code>
       flag is no longer needed, and I've since tested what Claude Code
       actually does with a language server. Read the follow-up:
@@ -133,12 +133,12 @@ history database (`ccrecall.db` — shout out to
 easy) and pulled the numbers on how much LSP actually gets used versus
 Grep and Glob over the first four days.
 
-| Day | LSP | Grep | Glob |
-| --- | --- | --- | --- |
-| Feb 28 (enabled) | 2 | 33 | 51 |
-| Mar 1 | 7 | 173 | 145 |
-| Mar 2 | 0 | 245 | 287 |
-| Mar 3 | 3 | 88 | 48 |
+| Day              | LSP    | Grep    | Glob    |
+| ---------------- | ------ | ------- | ------- |
+| Feb 28 (enabled) | 2      | 33      | 51      |
+| Mar 1            | 7      | 173     | 145     |
+| Mar 2            | 0      | 245     | 287     |
+| Mar 3            | 3      | 88      | 48      |
 | *Total* | *12* | *539* | *531* |
 
 Twelve. Twelve LSP calls out of 1,082 total code navigation calls.

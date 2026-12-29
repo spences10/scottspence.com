@@ -41,19 +41,19 @@ Or how I installed in Arch `yay github-cli` feels a bit janky.
 
 I had Claude break down the commands and what they do here:
 
-| Command | Purpose |
-| --- | --- |
-| `type -p wget >/dev/null \|\| (sudo apt update && sudo apt install wget -y)` | Checks if `wget` exists; installs it if missing |
-| `sudo mkdir -p -m 755 /etc/apt/keyrings` | Creates the keyrings directory with proper permissions (read/execute for all, write for owner) |
-| `out=$(mktemp)` | Creates a temporary file and stores its path in `$out` |
-| `wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg` | Downloads GitHub's GPG signing key to the temp file (`-nv` = not verbose) |
-| `cat $out \| sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null` | Copies the key to the keyrings directory (needs `tee` for sudo write permissions) |
-| `sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg` | Makes the key readable by group and others |
-| `sudo mkdir -p -m 755 /etc/apt/sources.list.d` | Ensures the apt sources directory exists |
-| `echo "deb [arch=... signed-by=...] https://cli.github.com/packages stable main"` | Constructs the apt source entry with your CPU architecture and the signing key path |
-| `\| sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null` | Writes the source entry to a new apt list file |
-| `sudo apt update` | Refreshes package lists (now includes GitHub's repo) |
-| `sudo apt install gh -y` | Installs the `gh` package without prompting |
+| Command                                                                            | Purpose                                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `type -p wget >/dev/null \|\| (sudo apt update && sudo apt install wget -y)`       | Checks if `wget` exists; installs it if missing                                                |
+| `sudo mkdir -p -m 755 /etc/apt/keyrings`                                           | Creates the keyrings directory with proper permissions (read/execute for all, write for owner) |
+| `out=$(mktemp)`                                                                    | Creates a temporary file and stores its path in `$out`                                         |
+| `wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg`    | Downloads GitHub's GPG signing key to the temp file (`-nv` = not verbose)                      |
+| `cat $out \| sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null` | Copies the key to the keyrings directory (needs `tee` for sudo write permissions)              |
+| `sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg`                  | Makes the key readable by group and others                                                     |
+| `sudo mkdir -p -m 755 /etc/apt/sources.list.d`                                     | Ensures the apt sources directory exists                                                       |
+| `echo "deb [arch=... signed-by=...] https://cli.github.com/packages stable main"`  | Constructs the apt source entry with your CPU architecture and the signing key path            |
+| `\| sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null`                  | Writes the source entry to a new apt list file                                                 |
+| `sudo apt update`                                                                  | Refreshes package lists (now includes GitHub's repo)                                           |
+| `sudo apt install gh -y`                                                           | Installs the `gh` package without prompting                                                    |
 
 The `&&` chains mean each command only runs if the previous one
 succeeded.
@@ -86,7 +86,7 @@ failed to authenticate via web browser: Too many requests have been made in the 
 press it yet*. Instead:
 
 1. Copy the one-time code shown
-2. Manually open [https://github.com/login/device](https://github.com/login/device) in your browser
+2. Manually open <https://github.com/login/device> in your browser
 3. Paste the code
 4. Complete auth in browser
 5. Return to terminal

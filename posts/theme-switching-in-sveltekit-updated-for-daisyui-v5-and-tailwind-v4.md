@@ -310,7 +310,7 @@ and the CSS kicks in!
 ## What about the plugin customisation?
 
 There's some good stuff in here on customising the typography plugin:
-[https://github.com/tailwindlabs/tailwindcss-typography/issues/372](https://github.com/tailwindlabs/tailwindcss-typography/issues/372)
+<https://github.com/tailwindlabs/tailwindcss-typography/issues/372>
 
 I used a lot of the information from that to make my own
 customisations that are detailed in the

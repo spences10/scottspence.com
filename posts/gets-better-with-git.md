@@ -25,7 +25,7 @@ Lets look at it this way…
 > situation, except on a software project there is the potential for a
 > lot of changes.
 
-[https://twitter.com/lindakatcodes/status/869086021220261888](https://twitter.com/lindakatcodes/status/869086021220261888)
+<https://twitter.com/lindakatcodes/status/869086021220261888>
 
 A familiar sentiment for anyone starting out with Git
 

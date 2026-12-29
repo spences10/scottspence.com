@@ -49,7 +49,7 @@ the steps are, from your github profile page:
 # select repo access
 ```
 
-Or use the link here: [https://github.com/settings/tokens/new](https://github.com/settings/tokens/new)
+Or use the link here: <https://github.com/settings/tokens/new>
 
 The query can be something really simple to begin with to validate
 it's working:

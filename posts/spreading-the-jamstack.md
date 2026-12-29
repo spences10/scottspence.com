@@ -166,8 +166,8 @@ No > Jamstack
 
 High performing sites retain visitors more than low performing ones.
 
-Here's some information from Google's web.dev blog on \[Why does speed
-matter\].
+Here's some information from Google's web.dev blog on [Why does speed
+matter](https://web.dev/why-speed-matters/).
 
 Pinterest reduced perceived wait times by 40% and this increased
 search engine traffic and sign-ups by 15%.
@@ -182,3 +182,10 @@ on business goals. For example, the BBC found they lost an additional
 
 > BBC found they lost an additional *10%* of users for every
 > additional second their site took to load
+
+<!-- cSpell:ignore 404pagefound,jfkt,staticgen -->
+
+- [staticgen.com](https://www.staticgen.com/)
+- [404pagefound.com](https://www.404pagefound.com/)
+- [jamstack.wtf](https://jamstack.wtf/)
+- [cook](https://www.cookfood.net/)

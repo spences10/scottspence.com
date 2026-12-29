@@ -5,7 +5,7 @@ tags: ['claude-code', 'pi', 'my-pi', 'developer-experience']
 is_private: false
 ---
 
-<script>
+<script lang="ts">
 	import SeriesBars from '#lib/components/charts/series-bars.svelte';
 	import LabelledBars from '#lib/components/charts/labelled-bars.svelte';
 	import SeriesLines from '#lib/components/charts/series-lines.svelte';
@@ -17,8 +17,8 @@ is_private: false
 	const primary = 'var(--color-primary)';
 	const secondary = 'var(--color-secondary)';
 	const providers = [
-		{ key: 'anthropic', label: 'Anthropic', color: primary },
-		{ key: 'openai', label: 'OpenAI', color: secondary },
+		{ key: 'anthropic' as const, label: 'Anthropic', color: primary },
+		{ key: 'openai' as const, label: 'OpenAI', color: secondary },
 	];
 	const harnesses = [
 		{ key: 'claude', label: 'Claude Code', color: primary },
@@ -120,7 +120,7 @@ is_private: false
 		},
 	];
 
-	const harnessMix = [
+	const harnessCounts = [
 		["Nov '25–Feb '26", 2228, 0, 0],
 		['March', null, null, null],
 		['April–July', 0, 14038, 0],
@@ -129,14 +129,15 @@ is_private: false
 		['October', 2432, 545, 300],
 		['November', 1698, 1089, 27],
 		['Dec 1–4', 420, 151, 3],
-	].map(([period, claude, pi, other]) => {
+	] as const;
+	const harnessMix = harnessCounts.map(([period, claude, pi, other]) => {
 		if (claude === null) return { label: period + ' · no data' };
 		const total = claude + pi + other;
 		return { label: period + ' · ' + Math.round(100 * claude / total) + '%',
 			claude: 100 * claude / total, pi: 100 * pi / total, other: 100 * other / total };
 	});
 
-	const percentageRows = (anthropic, openai) => providers.map((p,i) => ({
+	const percentageRows = (anthropic: number, openai: number) => providers.map((p,i) => ({
 		label:p.label, color:p.color, value:[anthropic,openai][i],
 	}));
 
@@ -162,7 +163,7 @@ is_private: false
 		],
 	};
 	const commitSeries = [providers[0], {...providers[1], dash: '5 4'}];
-	const commitRows = ([anthropic, openai]) => anthropic.map((count,i) => ({
+	const commitRows = ([anthropic, openai]: number[][]) => anthropic.map((count,i) => ({
 		x:i+1, anthropic:100*count/208, openai:100*openai[i]/1122,
 	}));
 
@@ -184,6 +185,7 @@ is_private: false
 </script>
 
 <!-- cSpell:ignore ranty omnirecall -->
+<!-- cSpell:words tellings -->
 
 Ok, ranty post incoming about how I feel about working with certain
 models (with receipts). I wasn't sure if it was just how I felt at the
@@ -198,8 +200,8 @@ So, who do I actually swear at more? I had a feeling but wanted it
 backed up by numbers so I started having an agent work through my
 session history with `pnpx omnirecall`, this post is a breakdown of
 those results. Across the coding sessions I could recover, I swore at
-**Claude or its work in about 12% of my Anthropic sessions, against
-about 5% of my OpenAI sessions**. That isn't a count of every time I
+*Claude or its work in about 12% of my Anthropic sessions, against
+about 5% of my OpenAI sessions*. That isn't a count of every time I
 typed a swear word.
 
 I've got two archives for this. My `ccrecall` archive goes from 13
@@ -212,9 +214,9 @@ counted sessions through to 4 December 2026.
 The clearest difference wasn't how often I said something nice. I
 praised the work in about 1.3% of my replies to either provider. It
 was how often a correction turned into a telling-off. Across the two
-archives, the agent identified **84 replies berating Claude (1.18% of
+archives, the agent identified *84 replies berating Claude (1.18% of
 my replies to Anthropic), against 51 berating GPT (0.28% of my replies
-to OpenAI)**. That's about four times the rate, not four times as many
+to OpenAI)*. That's about four times the rate, not four times as many
 messages.
 
 <ProviderTone {measures} {periods} {providers} />
@@ -233,7 +235,7 @@ bug we were trying to fix. That left 547 replies. Then it shuffled
 those replies and, without the provider column, judged which ones were
 tellings-off, sarcasm or indirect digs. It checked nearby messages
 when the tone wasn't clear. For the chart, each count is a percentage
-of **all my follow-ups to that provider**. So Claude's 84 tellings-off
+of *all my follow-ups to that provider*. So Claude's 84 tellings-off
 are out of 7,092 follow-ups (1.18%), not just the 255 frustrated ones.
 A sarcastic telling-off can count in both rows. A bit of sarcasm in an
 otherwise happy exchange won't show up here.
@@ -253,7 +255,7 @@ In there, spring and summer are almost entirely Pi. But I'd been using
 Claude Code well before that. I still have the older `ccrecall`
 database.
 
-That archive runs from **13 November 2025 to 23 February 2026**. It
+That archive runs from *13 November 2025 to 23 February 2026*. It
 adds 345 Claude sessions with usable follow-ups, mostly with Opus 4.5
 and Sonnet 4.5. There's a gap after that: `omnirecall` picks up on 11
 April. Neither archive covers 2024 or tells me what I was doing in
@@ -269,7 +271,7 @@ used.
 <figcaption>Bar segments, left to right when present: <span class="inline-block size-3 rounded-sm bg-primary"></span> Claude Code, <span class="inline-block size-3 rounded-sm bg-secondary"></span> Pi (including my-pi), and <span class="inline-block size-3 rounded-sm bg-neutral"></span> Codex/OpenCode. These are harnesses; the provider comparison uses the model recorded in the exchange.</figcaption>
 </figure>
 
-September looks unremarkable until you know **all** those Claude Code
+September looks unremarkable until you know *all* those Claude Code
 replies came in the last six days. By November I'd used more distinct
 Pi sessions than Claude Code sessions, but written more replies in
 Claude Code. I still prefer working in
@@ -279,8 +281,8 @@ doesn't mean it's where I did most of the talking.
 ## One vote per session, then one per reply
 
 Counting swear words alone rewards whichever provider I used most. I
-had over twice as many recorded OpenAI sessions. In fact, **more
-OpenAI sessions contained directed swearing in absolute numbers**: 89,
+had over twice as many recorded OpenAI sessions. In fact, *more
+OpenAI sessions contained directed swearing in absolute numbers*: 89,
 against 83 for Anthropic. It's the denominator that changes the
 answer.
 
@@ -292,17 +294,17 @@ answer.
 
 The other problem with a session count is that a two-reply chat gets
 the same vote as a long argument. So here's the same comparison with
-**my follow-up messages** as the denominator:
+*my follow-up messages* as the denominator:
 
 | All recorded dates                                               | Anthropic |   OpenAI |
 | ---------------------------------------------------------------- | --------: | -------: |
 | My follow-ups                                                    |     7,092 |   18,453 |
 | Swear words anywhere in my replies                               |       412 |      349 |
 | Swear words in replies frustrated with the assistant or its work |       307 |      221 |
-| **Those swear words per 100 follow-ups**                         |  **4.33** | **1.20** |
+| *Those swear words per 100 follow-ups*                         |  *4.33* | *1.20* |
 | Frustrated replies with swearing                                 |       159 |      148 |
 | Frustrated replies without swearing                              |        96 |      144 |
-| **All frustrated replies per 100 follow-ups**                    |  **3.60** | **1.58** |
+| *All frustrated replies per 100 follow-ups*                    |  *3.60* | *1.58* |
 | Praise per 100 follow-ups                                        |      1.31 |     1.27 |
 
 The praise row surprised me more than the swear count. Across the
@@ -316,9 +318,9 @@ asked for. You don't need a swear word to recognise that conversation.
 Use the period selector in the first chart to compare like dates. The
 older database only has Claude Code. From April to 24 September there
 are over 16,000 OpenAI follow-ups against just 51 Anthropic ones, so
-that stretch is useful as an OpenAI baseline, not a contest. **From 25
-September**, when I was using both, berating shows up in **1.10% of my
-Anthropic replies versus 0.77% of my OpenAI replies**. Same direction,
+that stretch is useful as an OpenAI baseline, not a contest. *From 25
+September*, when I was using both, berating shows up in *1.10% of my
+Anthropic replies versus 0.77% of my OpenAI replies*. Same direction,
 much narrower gap. And in that window the agent found three clearly
 sarcastic replies to _each_ provider.
 
@@ -332,10 +334,10 @@ There were only three qualifying Anthropic sessions that month.
 
 ## How many more times did I have to reply before a commit?
 
-Across all recorded dates, **four follow-ups before the first visible
-commit** was the median for both providers. It was _after_ that commit
-that the conversations looked different: another **five replies with
-Anthropic, two with OpenAI**.
+Across all recorded dates, *four follow-ups before the first visible
+commit* was the median for both providers. It was _after_ that commit
+that the conversations looked different: another *five replies with
+Anthropic, two with OpenAI*.
 
 <figure>
 <DivergingDots title="Median follow-ups per session" description="Median follow-ups before and after the first detected commit. All dates: Anthropic 4 then 5, OpenAI 4 then 2. Shared period: Anthropic 4 then 6, OpenAI 1 then 0." headings={['Before','Commit','After']} groups={medianGroups} />
@@ -372,7 +374,7 @@ as a complaint.
 <figcaption>Share of my post-commit replies expressing frustration with the assistant or its work. OpenAI had five more complaints in raw numbers, but nearly three times as many replies.</figcaption>
 </figure>
 
-**What if I just said "commit"?** In this same sample I looked for the
+*What if I just said "commit"?* In this same sample I looked for the
 first standalone instruction like "please commit" or "commit and push"
 in each session. With Anthropic, 41 of 42 had a recorded commit before
 I sent another message. With OpenAI it was 182 of 201. One Anthropic
@@ -410,7 +412,7 @@ harness. Sessions with conflicting providers in the retained replies
 were left out. Of the Anthropic sessions, 24 came from the older
 archive. Sessions with no qualifying follow-ups could still count.
 
-These are **first detected commits**, not a success rate across every
+These are *first detected commits*, not a success rate across every
 request. A commit made outside the session, through a wrapper or
 without recognisable output can be missed. The short-message filter
 can miss a long correction too. And I can't use files changed as a
@@ -470,8 +472,8 @@ I counted checks about a skill or an instruction file (`CLAUDE.md` or
 skill is just giving it a job. Asking whether it used the skill for
 the work it just did is the bit I'm interested in.
 
-I found **24 checks in 19 Claude Code sessions**, against **five in
-four Pi sessions**. I actually had more than twice as many follow-ups
+I found *24 checks in 19 Claude Code sessions*, against *five in
+four Pi sessions*. I actually had more than twice as many follow-ups
 in Pi. To make the comparison a bit fairer, here's how often I checked
 per thousand follow-ups in each harness.
 
@@ -494,7 +496,7 @@ skill-only checks in Claude Code against five in Pi. Still more often
 in Claude Code for the amount I used it, but much smaller numbers.
 
 The difference wasn't just from that winter when I was only recording
-Claude Code. From **25 September to 4 December**, I made 21 checks in
+Claude Code. From *25 September to 4 December*, I made 21 checks in
 4,848 Claude Code follow-ups (4.33 per thousand) and one in 1,886 Pi
 follow-ups (0.53 per thousand). Leave out every check that mentioned
 `CLAUDE.md` and it's six versus one in that window. One more Pi check
@@ -509,7 +511,7 @@ multiple.
 ### What did Claude actually say back?
 
 I went back to those 24 checks and looked at what Claude said before
-my next message. **Six times, in six different sessions**, it said it
+my next message. *Six times, in six different sessions*, it said it
 had read or knew the instruction _and_ told me what it had done
 instead. That's a quarter of the times I asked, not a quarter of the
 jobs I gave it. All six replies came from Opus 5.5 in Claude Code. Two
@@ -517,8 +519,8 @@ other times I asked for a yes or no and got a plain "Yes". Fair
 enough, that's what I asked for. I didn't count either of those as an
 admission. "I've now read it" doesn't count either.
 
-One answer was about as clear as it gets: **"Yes, I read it, and I
-didn't follow it."** In another session the skill set out who I was
+One answer was about as clear as it gets: *"Yes, I read it, and I
+didn't follow it."* In another session the skill set out who I was
 writing for. Claude opened it before its first recorded edit, wrote
 for a different audience, then told me: "I knew the instructions and
 didn't apply them."
@@ -540,9 +542,9 @@ of instructions either harness actually followed.
 ## What about the models I'm using now?
 
 The all-time figures mix model generations. For a closer comparison,
-take **September onwards**, when I was actively using both providers:
-I expressed frustration in **3.86 of every hundred replies to
-Anthropic and 2.61 to OpenAI**. A smaller gap than in the full
+take *September onwards*, when I was actively using both providers:
+I expressed frustration in *3.86 of every hundred replies to
+Anthropic and 2.61 to OpenAI*. A smaller gap than in the full
 history, but still there. Take out 4 December altogether, including
 the Claude session where I swore 56 times, and the rates are about 3.5
 and 2.6.

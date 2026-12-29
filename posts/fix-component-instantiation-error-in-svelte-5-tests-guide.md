@@ -172,6 +172,6 @@ That's it, no need to patch the package anymore.
 
 ## References
 
-- [https://github.com/testing-library/svelte-testing-library/issues/284](https://github.com/testing-library/svelte-testing-library/issues/284)
-- [https://scottspence.com/posts/patching-packages](https://scottspence.com/posts/patching-packages)
-- [https://scottspence.com/posts/patching-gatsby-react-router-scroll](https://scottspence.com/posts/patching-gatsby-react-router-scroll)
+- <https://github.com/testing-library/svelte-testing-library/issues/284>
+- <https://scottspence.com/posts/patching-packages>
+- <https://scottspence.com/posts/patching-gatsby-react-router-scroll>

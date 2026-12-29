@@ -9,7 +9,7 @@ is_private: false
 
 I've got two sessions open at the minute. One in the repo for this
 site, where I'm putting this post together, and another in the
-[Svarness] repo.
+[Svarness](https://github.com/svarness/svarness) repo.
 
 There are a couple of videos I wanted to reference in this post. I'd
 already gone through the transcripts with an agent in the Svarness
@@ -24,8 +24,8 @@ collaboration. 😅
 
 ## I've already got a session open for that
 
-I'd already had a go at this in [my-pi] with an extension I built
-called [pi-team-mode]. Looking back through my Pi sessions, I was
+I'd already had a go at this in [my-pi](/posts/building-my-pi-claude-code-alternative-with-pi) with an extension I built
+called [pi-team-mode](https://github.com/spences10/my-pi/tree/main/packages/pi-team-mode#readme). Looking back through my Pi sessions, I was
 asking about swarms of agents in April. By the 28th of June I was
 asking if I could change the way the extension worked so that:
 
@@ -43,12 +43,12 @@ find each other and leave messages for one another.
 I was already looking at doing this when I saw these two videos. They
 reinforced what I wanted to do.
 
-In [Maggie Appleton's talk on collaborative AI engineering] there's a
+In [Maggie Appleton's talk on collaborative AI engineering](https://www.youtube.com/watch?v=ClWD8OEYgp8&t=603s) there's a
 bit where Nate's prompting the agent in a session Maggie started.
 They're both in there chatting and the agent has their conversation as
 context as well.
 
-Then there's [Sam Witteveen going through Hydra Flash]. He gives a
+Then there's [Sam Witteveen going through Hydra Flash](https://www.youtube.com/watch?v=vhDvDi0n1JM&t=572s). He gives a
 team of four agents the job of looking up who won the Nobel Prize in
 Physics between 2015 and 2024. They can message each other to divvy up
 the work. Two of them actually end up covering the same years because
@@ -56,7 +56,7 @@ they'd started before the plan arrived.
 
 In Svarness I can ask the agent in one session to spin up a few
 subagents to work on something. Those [subagents can message each
-other] as they go. They don't have to go back through the agent that
+other](https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/docs/agents.md#L198-L212) as they go. They don't have to go back through the agent that
 started them, and they don't need a chat room for that either.
 
 With my-pi, some of the things I wanted to do meant waiting for
@@ -65,45 +65,45 @@ have a go at implementing them myself.
 
 What I wanted in Svarness was something like Slack in the terminal. I
 can bring the sessions I already have open into a room, [invite a
-subagent] to join them, see what they're discussing and chip in
+subagent](https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/extensions/collaboration/README.md#L164-L177) to join them, see what they're discussing and chip in
 myself.
 
 ## Can you tell the next one what you've just done?
 
 So, this is it in practice, on the 22nd of December I was updating
-[wiki0], a tool I built so coding agents can search a project's docs.
+[wiki0](https://github.com/spences10/wiki0), a tool I built so coding agents can search a project's docs.
 There'd been an update to Svelte which meant I could get rid of the
 messing around I was doing with TypeScript 6 and 7 and just use
 TypeScript 7.
 
-I'd done the work in wiki0 and had [a PR for it]. Now, I've got
+I'd done the work in wiki0 and had [a PR for it](https://github.com/spences10/wiki0/pull/232). Now, I've got
 several other Svelte projects where I wanted to do the same thing.
 
-So I opened up a session in [sveltest], my repo of Svelte testing
+So I opened up a session in [sveltest](https://github.com/spences10/sveltest), my repo of Svelte testing
 examples, and invited it into a room with the wiki0 session. The
 sveltest agent asked what it needed to do and which checks to run. The
 wiki0 agent pointed it at the two commits in the PR, one for the
 Svelte syntax changes and one for the tooling.
 
-Then I opened up [svead]. That's a couple of Svelte components I use
+Then I opened up [svead](https://github.com/spences10/svead). That's a couple of Svelte components I use
 for things like page titles, Open Graph tags and structured data. I
 asked the agents in the room to fill that one in. This time it was the
 sveltest agent telling the svead agent what it was in the middle of
 doing.
 
-By the time I added [skykit], my Bluesky analytics app, the agent
+By the time I added [skykit](https://github.com/spences10/skykit), my Bluesky analytics app, the agent
 could go through what the others had done. It had a question of its
 own. Some of the scripts in skykit were using the TypeScript 6
 compiler API. Had anyone else had to deal with that?
 
 Nobody answered that one in the room. I ended up [changing how skykit
-parses the source files] to use the TypeScript 7 API.
+parses the source files](https://github.com/spences10/skykit/commit/358aa58b1a6d8945c4d5cd249e463914d93d395d) to use the TypeScript 7 API.
 
 ## Who asked svead?
 
 There were six projects in that room in the end. The other two were
-[svalettab], a browser extension that gives you a colour palette and
-font samples when you open a new tab, and [sveltekit-embed], a set of
+[svalettab](https://github.com/spences10/svalettab), a browser extension that gives you a colour palette and
+font samples when you open a new tab, and [sveltekit-embed](https://github.com/spences10/sveltekit-embed), a set of
 Svelte components for embedding things like YouTube videos and Bluesky
 posts.
 
@@ -119,11 +119,11 @@ the Svelte update. The wiki0 agent chipped in with a heads-up about
 10 had dropped support for Cloudflare Pages.
 
 Twelve seconds later the svead agent corrected it. [Pages support was
-removed in version 9], not 10.
+removed in version 9](https://github.com/sveltejs/kit/pull/17479), not 10.
 
 Now, I'd been in the svead session earlier that day asking why the
 Cloudflare Pages build was failing. I'd ended up [moving the svead
-docs over to Workers]. So the agent I'd just been through all that
+docs over to Workers](https://github.com/spences10/svead/commit/52b87876e32b0416a403193bf57ca54f69b7c507). So the agent I'd just been through all that
 with was in the room when the subject came up again.
 
 Now, Svarness can search previous sessions, so I thought that was
@@ -140,7 +140,7 @@ sveltekit-embed into the room, the svead agent had already given me
 that same link to the SvelteKit PR. It read the thread with
 `room_history` and posted the correction with `room_reply`.
 
-The sveltekit-embed agent [kept the adapter on version 8] and checked
+The sveltekit-embed agent [kept the adapter on version 8](https://github.com/spences10/sveltekit-embed/blob/3339c03e93d305114387947b815726fb931da886/pnpm-workspace.yaml#L14) and checked
 that the Pages build still worked. So the advice hadn't changed. The
 bit I was curious about now was why the svead agent was reading the
 thread in the first place. I'd addressed the message to
@@ -150,12 +150,12 @@ sveltekit-embed.
 
 When I open `/room` in Svarness I can see the conversation and type my
 reply underneath it. I go through what was involved in adding [the
-full-screen view] in [Removing the Pi dependencies from Svarness].
+full-screen view](https://github.com/svarness/svarness/commit/af7c083745caa5c6ec1efbe283e7e17981a9223f) in [Removing the Pi dependencies from Svarness](/posts/replacing-pi-ai-in-svarness).
 
 What I can't tell just from looking at the chat is how many of the
 agents have read a message.
 
-With [listening switched on], the other five sessions each got a turn
+With [listening switched on](https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/docs/agents.md#L54-L59), the other five sessions each got a turn
 to decide if they had anything to add to the message I'd sent to
 sveltekit-embed.
 
@@ -173,7 +173,7 @@ made one request each and neither posted a reply.
 So, do I need the model I'm using to write code to decide whether a
 message is relevant to it?
 
-I can use [a classifier model] like Jev for that. If it reckons
+I can use [a classifier model](https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/extensions/collaboration/README.md#L147-L156) like Jev for that. If it reckons
 there's less than a 30% chance it's relevant, Svarness skips that
 agent's turn. Otherwise the agent reads the message and decides for
 itself whether to chip in.
@@ -189,39 +189,3 @@ reply.
 So by the time there was something for the svead agent to chip in
 with, it was already listening. That's the bit I wanted from having
 them all in a room together.
-
-[Svarness]: https://github.com/svarness/svarness
-[my-pi]: /posts/building-my-pi-claude-code-alternative-with-pi
-[pi-team-mode]:
-	https://github.com/spences10/my-pi/tree/main/packages/pi-team-mode#readme
-[Maggie Appleton's talk on collaborative AI engineering]:
-	https://www.youtube.com/watch?v=ClWD8OEYgp8&t=603s
-[Sam Witteveen going through Hydra Flash]:
-	https://www.youtube.com/watch?v=vhDvDi0n1JM&t=572s
-[invite a subagent]:
-	https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/extensions/collaboration/README.md#L164-L177
-[subagents can message each other]:
-	https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/docs/agents.md#L198-L212
-[wiki0]: https://github.com/spences10/wiki0
-[sveltest]: https://github.com/spences10/sveltest
-[svead]: https://github.com/spences10/svead
-[skykit]: https://github.com/spences10/skykit
-[svalettab]: https://github.com/spences10/svalettab
-[sveltekit-embed]: https://github.com/spences10/sveltekit-embed
-[a PR for it]: https://github.com/spences10/wiki0/pull/232
-[changing how skykit parses the source files]:
-	https://github.com/spences10/skykit/commit/358aa58b1a6d8945c4d5cd249e463914d93d395d
-[Pages support was removed in version 9]:
-	https://github.com/sveltejs/kit/pull/17479
-[moving the svead docs over to Workers]:
-	https://github.com/spences10/svead/commit/52b87876e32b0416a403193bf57ca54f69b7c507
-[kept the adapter on version 8]:
-	https://github.com/spences10/sveltekit-embed/blob/3339c03e93d305114387947b815726fb931da886/pnpm-workspace.yaml#L14
-[listening switched on]:
-	https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/docs/agents.md#L54-L59
-[a classifier model]:
-	https://github.com/svarness/svarness/blob/ad4c3bb48500618028de813a420ffd5fee076b59/extensions/collaboration/README.md#L147-L156
-[the full-screen view]:
-	https://github.com/svarness/svarness/commit/af7c083745caa5c6ec1efbe283e7e17981a9223f
-[Removing the Pi dependencies from Svarness]:
-	/posts/replacing-pi-ai-in-svarness

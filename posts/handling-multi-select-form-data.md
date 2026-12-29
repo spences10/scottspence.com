@@ -189,7 +189,7 @@ of all the selected values.
 
 This post from Dana Woodman was my aha! moment:
 
-[https://dev.to/danawoodman/getting-form-body-data-in-your-sveltekit-endpoints-4a85#accessing-form-data](https://dev.to/danawoodman/getting-form-body-data-in-your-sveltekit-endpoints-4a85#accessing-form-data)
+<https://dev.to/danawoodman/getting-form-body-data-in-your-sveltekit-endpoints-4a85#accessing-form-data>
 
 Thanks Dana!
 

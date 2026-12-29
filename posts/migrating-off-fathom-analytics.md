@@ -104,12 +104,12 @@ I asked Claude to analyse the `analytics_events` table. 109k events
 over 2.5 days:
 
 | Hit range | Visitors | Total views | % of traffic |
-| --- | --- | --- | --- |
-| 1 hit | 6,679 | 6,679 | 14.5% |
-| 2-5 | 3,005 | 7,780 | 16.9% |
-| 6-10 | 340 | 2,541 | 5.5% |
-| 11-50 | 272 | 6,477 | 14.1% |
-| 51-100 | 44 | 3,105 | 6.8% |
+| --------- | -------- | ----------- | ------------ |
+| 1 hit     | 6,679    | 6,679       | 14.5%        |
+| 2-5       | 3,005    | 7,780       | 16.9%        |
+| 6-10      | 340      | 2,541       | 5.5%         |
+| 11-50     | 272      | 6,477       | 14.1%        |
+| 51-100    | 44       | 3,105       | 6.8%         |
 | *100+* | *47* | *19,410* | *42.2%* |
 
 47 "visitors" generating 42% of all views. Classic scraper behaviour.
@@ -128,12 +128,12 @@ scrapers like AI content.
 
 To set proper thresholds, I needed to know what actual humans do:
 
-| Hits/page | Visitors | % of total | What it means |
-| --- | --- | --- | --- |
-| 1-2 | 9,721 | 93.6% | Normal humans |
-| 3-5 | 407 | 3.9% | Engaged readers |
-| 6-10 | 76 | 0.7% | Bit suspicious |
-| 11-20 | 53 | 0.5% | Very suspicious |
+| Hits/page | Visitors | % of total | What it means         |
+| --------- | -------- | ---------- | --------------------- |
+| 1-2       | 9,721    | 93.6%      | Normal humans         |
+| 3-5       | 407      | 3.9%       | Engaged readers       |
+| 6-10      | 76       | 0.7%       | Bit suspicious        |
+| 11-20     | 53       | 0.5%       | Very suspicious       |
 | *20+* | *130* | *1.3%* | Almost certainly bots |
 
 93.6% of visitors hit a page 1-2 times. Anyone hitting the same page
@@ -177,11 +177,11 @@ consistent.
 
 With filtering in place, I compared the numbers:
 
-| Source | Views | Visitors | Ratio vs Fathom |
-| --- | --- | --- | --- |
-| Fathom | \~1,400 | 547 | 1x |
-| Local raw | 25,758 | 2,105 | *18x views* |
-| Local filtered | 3,884 | 2,015 | *2.8x views* |
+| Source         | Views  | Visitors | Ratio vs Fathom |
+| -------------- | ------ | -------- | --------------- |
+| Fathom         | \~1,400 | 547      | 1x              |
+| Local raw      | 25,758 | 2,105    | *18x views* |
+| Local filtered | 3,884  | 2,015    | *2.8x views* |
 
 Before filtering: 18x more views than Fathom. After filtering: 2.8x.
 
@@ -242,13 +242,13 @@ So, with the migration done, I had a look at what was actually taking
 up space in the database. Turns out I'd been hoarding data from when I
 was using the Fathom API for reporting. 😅
 
-| Table | Size | What it was |
-| --- | --- | --- |
-| fathom\_api\_calls | 80 MB | API debug logs (229k rows!) |
-| analytics\_pages | 34 MB | Bulk Fathom data export |
-| analytics\_countries | 15 MB | Bulk Fathom data export |
-| analytics\_referrers | 8 MB | Bulk Fathom data export |
-| popular\_posts | 0.1 MB | Old cron job output |
+| Table               | Size   | What it was                 |
+| ------------------- | ------ | --------------------------- |
+| fathom\_api\_calls | 80 MB  | API debug logs (229k rows!) |
+| analytics\_pages | 34 MB  | Bulk Fathom data export     |
+| analytics\_countries | 15 MB  | Bulk Fathom data export     |
+| analytics\_referrers | 8 MB   | Bulk Fathom data export     |
+| popular\_posts | 0.1 MB | Old cron job output         |
 
 The `fathom_api_calls` table was logging every single API call I made
 to Fathom - 229,571 of them going back to November 2023. This started
@@ -280,9 +280,9 @@ in the rollup tables. Just got rid of the unused Fathom imports.
 For future reference, here's what stays and what the retention looks
 like:
 
-| Table | Retention | Growth |
-| --- | --- | --- |
-| analytics\_events | 2 days | Pruned daily |
+| Table             | Retention | Growth       |
+| ----------------- | --------- | ------------ |
+| analytics\_events | 2 days    | Pruned daily |
 | analytics\_daily | Permanent | \~8 MB/year |
 | analytics\_monthly | Permanent | \~130 KB/year |
 | analytics\_yearly | Permanent | \~23 KB/year |

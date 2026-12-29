@@ -88,14 +88,14 @@ workspace' option. CLick that and select 'Create workspace', I'll be
 prompted to give it a name I'll call it `form-submissions`, then I can
 'Add a base'. Clicking 'Add a base' gives me the following screen:
 
-\[![airtable-untitled-base](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207112/scottspence.com/airtable-untitled-base.png)\] [airtable-untitled-base](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207112/scottspence.com/airtable-untitled-base.png)
+[![airtable-untitled-base](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207112/scottspence.com/airtable-untitled-base.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207112/scottspence.com/airtable-untitled-base.png)
 
 From here I'll rename the 'Untitled Base' to `contact-requests` and
 'Table 1' to `submissions`. I can now go through the fields on there
 and customise each field type by clicking on the small down arrow next
 to the field name.
 
-\[![airtable-customise-field](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207766/scottspence.com/airtable-customise-field.png)\] [airtable-customise-field](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207766/scottspence.com/airtable-customise-field.png)
+[![airtable-customise-field](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207766/scottspence.com/airtable-customise-field.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646207766/scottspence.com/airtable-customise-field.png)
 
 In my example I'll add the following fields by renaming them and
 changing the types with the 'Customize field type' option.
@@ -272,14 +272,13 @@ I can access it by clicking the 'HELP ?' link in the top right of the
 base page. Clicking it will pop out the help panel and at the very
 bottom of the panel is the '`<> API Documentation`' link.
 
-\[![airtable-help-panel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246246/scottspence.com/airtable-help-panel.png)\] [airtable-help-panel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246246/scottspence.com/airtable-help-panel.png)
+[![airtable-help-panel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246246/scottspence.com/airtable-help-panel.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246246/scottspence.com/airtable-help-panel.png)
 
 Clicking that will take me to the documentation for that base! What
 I'm interested in here is the 'Create records' section. I'll scroll
 down to that on the page.
 
-\[![airtable-api-documentation-create-record](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246824/scottspence.com/airtable-api-documentation-create-record.png)\]
-[airtable-api-documentation-create-record](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246824/scottspence.com/airtable-api-documentation-create-record.png)
+[![airtable-api-documentation-create-record](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246824/scottspence.com/airtable-api-documentation-create-record.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646246824/scottspence.com/airtable-api-documentation-create-record.png)
 
 <!-- cSpell:ignore appMdmn2bcQAUCeGb,keybJWwl29RhmPEQh -->
 
@@ -296,13 +295,12 @@ What I'm going to do is go back to the table and add some dummy data
 first then go back to the API documentation. I'll hop on over to the
 table and add in some dummy data.
 
-\[![airtable-add-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247312/scottspence.com/airtable-add-dummy-data.png)\] [airtable-add-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247312/scottspence.com/airtable-add-dummy-data.png)
+[![airtable-add-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247312/scottspence.com/airtable-add-dummy-data.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247312/scottspence.com/airtable-add-dummy-data.png)
 
 No I can go back to the API documentation page and hit refresh and
 I'll see the dummy data in the `"records"` array.
 
-\[![airtable-api-documentation-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247538/scottspence.com/airtable-api-documentation-dummy-data.png)\]
-[airtable-api-documentation-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247538/scottspence.com/airtable-api-documentation-dummy-data.png)
+[![airtable-api-documentation-dummy-data](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247538/scottspence.com/airtable-api-documentation-dummy-data.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1646247538/scottspence.com/airtable-api-documentation-dummy-data.png)
 
 Why am I doing this? This is so I know the shape of the data that the
 API is expecting!
@@ -659,11 +657,11 @@ link was there's also a link for 'Automations' in the top right.
 Clicking on that will pop out the automations panel, on that I'll
 select the 'Create a custom automation' link.
 
-\[![airtable-automations-panel](https://res.cloudinary.com/defkmsrpw/image/upload/v1646254724/scottspence.com/airtable-automations-panel.png)\] [airtable-automations-panel](https://res.cloudinary.com/defkmsrpw/image/upload/v1646254724/scottspence.com/airtable-automations-panel.png)
+[![airtable-automations-panel](https://res.cloudinary.com/defkmsrpw/image/upload/v1646254724/scottspence.com/airtable-automations-panel.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1646254724/scottspence.com/airtable-automations-panel.png)
 
 That opens the automation flow.
 
-\[![airtable-automations-flow](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255090/scottspence.com/airtable-automations-flow.png)\] [airtable-automations-flow](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255090/scottspence.com/airtable-automations-flow.png)
+[![airtable-automations-flow](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255090/scottspence.com/airtable-automations-flow.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255090/scottspence.com/airtable-automations-flow.png)
 
 In here I can change the automation name by clicking on it to
 something like `submission-email-automation`, note the default state
@@ -673,7 +671,7 @@ From hereI can add a trigger by clicking '+ Add trigger' and selecting
 'When record is created'. The 'Run actions' panel then appears and I
 can select '+ Add action' and select 'Send email'.
 
-\[![airtable-automations-run-action](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255540/scottspence.com/airtable-automations-run-action.png)\] [airtable-automations-run-action](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255540/scottspence.com/airtable-automations-run-action.png)
+[![airtable-automations-run-action](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255540/scottspence.com/airtable-automations-run-action.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1646255540/scottspence.com/airtable-automations-run-action.png)
 
 I'll select the 'Send email' option.
 
@@ -692,8 +690,7 @@ sent to along with the subject line.
 If I scroll down a little there's an option for the message, by
 clicking the blue `+` button I can add in the message.
 
-\[![airtable-automations-configure-email](https://res.cloudinary.com/defkmsrpw/image/upload/v1646256042/scottspence.com/airtable-automations-configure-email.png)\]
-[airtable-automations-configure-email](https://res.cloudinary.com/defkmsrpw/image/upload/v1646256042/scottspence.com/airtable-automations-configure-email.png)
+[![airtable-automations-configure-email](https://res.cloudinary.com/defkmsrpw/image/upload/v1646256042/scottspence.com/airtable-automations-configure-email.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1646256042/scottspence.com/airtable-automations-configure-email.png)
 
 There's one option to 'Record (from Step 1: When a record is created),
 clicking on 'Continue' will bring up the available properties. I'm

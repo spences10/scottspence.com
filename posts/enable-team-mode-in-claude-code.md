@@ -68,11 +68,11 @@ Teammate mode              auto
 
 This controls how teammates render in the terminal. Three options:
 
-| Mode | What it does |
-| --- | --- |
-| `auto` | Split panes in tmux, in-process otherwise |
+| Mode         | What it does                                                                   |
+| ------------ | ------------------------------------------------------------------------------ |
+| `auto`       | Split panes in tmux, in-process otherwise                                      |
 | `in-process` | All teammates in the main terminal. `Shift+Up/Down` to select, `Enter` to view |
-| `tmux` | Each teammate gets its own pane. Requires tmux or iTerm2 |
+| `tmux`       | Each teammate gets its own pane. Requires tmux or iTerm2                       |
 
 I use `auto` which defaults to in-process on my setup (Ghostty doesn't
 support tmux pane splitting). Works fine. It can also be set in
@@ -152,15 +152,15 @@ lead coordinates and synthesises results.
 
 The tools:
 
-| Tool | Purpose |
-| --- | --- |
-| `TeamCreate` | Create a team with shared task list |
-| `TaskCreate` | Create tasks with dependencies |
-| `TaskUpdate` | Claim, complete, or modify tasks |
-| `TaskList` | List available and blocked tasks |
-| `TaskGet` | Get full task details |
+| Tool          | Purpose                               |
+| ------------- | ------------------------------------- |
+| `TeamCreate`  | Create a team with shared task list   |
+| `TaskCreate`  | Create tasks with dependencies        |
+| `TaskUpdate`  | Claim, complete, or modify tasks      |
+| `TaskList`    | List available and blocked tasks      |
+| `TaskGet`     | Get full task details                 |
 | `SendMessage` | DM teammates, broadcast, or shut down |
-| `TeamDelete` | Clean up team resources when done |
+| `TeamDelete`  | Clean up team resources when done     |
 
 ## Quick start
 

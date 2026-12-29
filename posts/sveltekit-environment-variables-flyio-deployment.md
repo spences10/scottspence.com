@@ -15,7 +15,7 @@ seconds for a response from the server is not good.
 
 I decide to try out Fly.io and see if I could get better result.
 There's a speed run over on the Fly.io docs that get's you started:
-[https://fly.io/docs/js/frameworks/svelte](https://fly.io/docs/js/frameworks/svelte)
+<https://fly.io/docs/js/frameworks/svelte>
 
 This doesn't cover what you need to do to get environment variables
 working though.

@@ -80,23 +80,22 @@ well, there's also the need to add them to the repo secrets.
 
 Over on the GitHub repository, select the 'Settings' tab.
 
-\[![github-settings-tab](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-settings-tab.png)\] [github-settings-tab](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-settings-tab.png)
+[![github-settings-tab](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-settings-tab.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-settings-tab.png)
 
 In the left hand panel there's a 'Security' section where 'Secrets'
 are, expand that and select 'Actions'.
 
-\[![github-security-actions](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-security-actions.png)\] [github-security-actions](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-security-actions.png)
+[![github-security-actions](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-security-actions.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-security-actions.png)
 
 In the Actions tab you can add an 'New repository secret'.
 
-\[![github-new-repository-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-new-repository-secret.png)\] [github-new-repository-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-new-repository-secret.png)
+[![github-new-repository-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-new-repository-secret.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-new-repository-secret.png)
 
 Add in the secret name and value, for the sake of continuity, I name
 mine the same as what's in the repository. Then 'Add secret' and I'm
 ready to go.
 
-\[![github-actions-secrets-new-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-actions-secrets-new-secret.png)\]
-[github-actions-secrets-new-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-actions-secrets-new-secret.png)
+[![github-actions-secrets-new-secret](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-actions-secrets-new-secret.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1670763989/scottspence.com/github-actions-secrets-new-secret.png)
 
 Now I'm done I can push the changes to GitHub and watch the action
 run!

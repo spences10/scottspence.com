@@ -46,7 +46,7 @@ module.exports = {
 
 Install VS Code extensions:
 
-- [stylelint](https://stylelint.io/)
+- [stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=bradlc.vscode-tailwindcss)
 
 Add the following to a VS Code settings file:
@@ -68,7 +68,7 @@ touch .vscode/settings.json
 
 <!-- cSpell:ignore stylelintrc -->
 
-With styling and using [stylelint](https://stylelint.io/) in Toast, rather than use the
+With styling and using [stylelint](https://marketplace.visualstudio.com/items?itemName=stylelint.vscode-stylelint) in Toast, rather than use the
 recommended `stylelint.config.js` use `.stylelintrc` and add in the
 configuration as a JSON object or add it directly to the
 `package.json` file.

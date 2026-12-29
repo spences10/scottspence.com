@@ -307,7 +307,7 @@ bumps you may come across when doing this for yourself.
 
 ## Resources
 
-I've added all the example code here to the [Svelte.dev](https://svelte.dev/) [REPL](https://svelte.dev/repl/) so you
+I've added all the example code here to the [Svelte.dev](https://svelte.dev/repl/) so you
 can play around with them if you're so inclined:
 
 - [Passing props down to a child](https://svelte.dev/repl/b350218ccfa146fca65e766f05dfd235?version=3.38.2)

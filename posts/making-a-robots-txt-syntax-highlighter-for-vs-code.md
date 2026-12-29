@@ -382,7 +382,7 @@ token now!
 ## Create a personal access token
 
 To get my access token created, I'll go here:
-[https://spences10.visualstudio.com/\_details/security/tokens](https://spences10.visualstudio.com/_details/security/tokens)
+<https://spences10.visualstudio.com/_details/security/tokens>
 
 > Change your username if your doing this yourself.
 

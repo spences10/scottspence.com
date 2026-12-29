@@ -26,14 +26,14 @@ The team joined from late June.
 
 For a sense of scale:
 
-| Project | Size |
-| --- | --- |
-| Apps | 5 |
-| Packages | 14 |
-| Lines of code | \~180,000 |
-| Test files | 327 |
-| Test cases | \~2,900 |
-| Database migrations | 64 |
+| Project             | Size     |
+| ------------------- | -------- |
+| Apps                | 5        |
+| Packages            | 14       |
+| Lines of code       | \~180,000 |
+| Test files          | 327      |
+| Test cases          | \~2,900 |
+| Database migrations | 64       |
 
 Most of that code was written with coding agents, and I knew it would
 carry on that way once other developers joined. On 9 May I wrote in a

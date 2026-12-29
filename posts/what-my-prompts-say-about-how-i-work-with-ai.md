@@ -110,7 +110,7 @@ My prompts now tell the agent where the context is, not how to go and
 get it. From May, building with shadcn-svelte:
 
 > did you check the available primitives on
-> [https://shadcn-svelte.com/docs/components](https://shadcn-svelte.com/docs/components)? mcp-omnisearch for web
+> <https://shadcn-svelte.com/docs/components>? mcp-omnisearch for web
 > search if you need it
 
 Also from May:
@@ -147,7 +147,7 @@ November 2025:
 
 September 2026:
 
-> I want to make sure the [https://twinkleplop.pngwn.at](https://twinkleplop.pngwn.at) integration is
+> I want to make sure the <https://twinkleplop.pngwn.at> integration is
 > working as expected, could you research twinkleplop for me,
 > understand the current integration and correct/improve where
 > possible

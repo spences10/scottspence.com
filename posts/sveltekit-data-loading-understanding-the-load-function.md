@@ -463,8 +463,7 @@ API request.
 If I check the network tab in the browser I can see the calls are
 being made one after the other:
 
-\[![sveltekit-data-loading-understanding-the-load-function-waterfall](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681633125/sveltekit-data-loading-understanding-the-load-function-waterfall.png)\]
-[sveltekit-data-loading-understanding-the-load-function-waterfall](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681633125/sveltekit-data-loading-understanding-the-load-function-waterfall.png)
+[![sveltekit-data-loading-understanding-the-load-function-waterfall](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681633125/sveltekit-data-loading-understanding-the-load-function-waterfall.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681633125/sveltekit-data-loading-understanding-the-load-function-waterfall.png)
 
 To avoid that I can wrap both the API calls in their own functions and
 the promise from each will be resolved at the same time:
@@ -577,8 +576,7 @@ export const load = async ({ fetch }) => {
 Now if I take a look at the network tab in the browser, I can see that
 both requests are made in parallel:
 
-\[![sveltekit-data-loading-understanding-the-load-function-parallel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681638359/sveltekit-data-loading-understanding-the-load-function-parallel.png)\]
-[sveltekit-data-loading-understanding-the-load-function-parallel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681638359/sveltekit-data-loading-understanding-the-load-function-parallel.png)
+[![sveltekit-data-loading-understanding-the-load-function-parallel](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681638359/sveltekit-data-loading-understanding-the-load-function-parallel.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1681638359/sveltekit-data-loading-understanding-the-load-function-parallel.png)
 
 Aight, now I'll take a look at how to fetch data on the server.
 

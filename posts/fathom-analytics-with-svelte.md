@@ -61,13 +61,13 @@ sites.
 
 Here's what the create new site section looks like:
 
-\[![fathom-create-new-site-section](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153115/scottspence.com/fathom-create-new-site-section.png)\] [fathom-create-new-site-section](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153115/scottspence.com/fathom-create-new-site-section.png)
+[![fathom-create-new-site-section](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153115/scottspence.com/fathom-create-new-site-section.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153115/scottspence.com/fathom-create-new-site-section.png)
 
 After clicking the 'Create New Site' button the embed dialogue will
 show with the Site ID, take a note of the site ID or copy the embed
 code:
 
-\[![fathom-new-site-configuration](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153887/scottspence.com/fathom-new-site-configuration.png)\] [fathom-new-site-configuration](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153887/scottspence.com/fathom-new-site-configuration.png)
+[![fathom-new-site-configuration](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153887/scottspence.com/fathom-new-site-configuration.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1642153887/scottspence.com/fathom-new-site-configuration.png)
 
 That's it for now on the Fathom side of things, I'll leave this
 dialogue open and go back to this once I've set up the project.
@@ -293,7 +293,7 @@ Going over to my [Fathom dashboard](https://app.usefathom.com/#/) now I can chec
 client is working as expected, here I've gone to the `services` page
 and the page view is being tracked.
 
-\[![fathom-validate-visitor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643735520/scottspence.com/fathom-validate-visitor.png)\] [fathom-validate-visitor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643735520/scottspence.com/fathom-validate-visitor.png)
+[![fathom-validate-visitor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643735520/scottspence.com/fathom-validate-visitor.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643735520/scottspence.com/fathom-validate-visitor.png)
 
 That's it! I've now added Fathom tracking to my project.
 
@@ -304,18 +304,18 @@ Ok, now I want to see when someone has clicked a certain CTA or link.
 If I go to the Fathom dashboard for the site and scroll down to the
 bottom of the page I ca see the events section.
 
-\[![fathom-events](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737368/scottspence.com/fathom-events.png)\] [fathom-events](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737368/scottspence.com/fathom-events.png)
+[![fathom-events](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737368/scottspence.com/fathom-events.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737368/scottspence.com/fathom-events.png)
 
 If I click on the `Add event` button there I'll get a dialogue to
 create a new event! I already have a few configured, I'll add in one
 for a generic `Button Click`. Then click the 'Create event' button.
 
-\[![fathom-create-event](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-create-event.png)\] [fathom-create-event](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-create-event.png)
+[![fathom-create-event](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-create-event.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-create-event.png)
 
 From here all I'll really need to concern myself with is the 'Event
 code' I'll take a note of that and use it a button on the index page.
 
-\[![fathom-event-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-event-code.png)\] [fathom-event-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-event-code.png)
+[![fathom-event-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-event-code.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643737369/scottspence.com/fathom-event-code.png)
 
 So the site has no content right now! I know, I'll just go and stick
 this button in the `src/routes/+page.svelte` file for now.
@@ -346,7 +346,7 @@ Now going over to the index page of my SvelteKit project I can see the
 button click it then go back to the Fathom dashboard and see that the
 event has been recorded.
 
-\[![fathom-event-confirm](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643738739/scottspence.com/fathom-event-confirm.png)\] [fathom-event-confirm](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643738739/scottspence.com/fathom-event-confirm.png)
+[![fathom-event-confirm](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643738739/scottspence.com/fathom-event-confirm.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643738739/scottspence.com/fathom-event-confirm.png)
 
 If the event has a monetary value you can also pass in the value per
 click.
@@ -407,7 +407,7 @@ domain.
 If I go back to the settings for the site (`ideal-memory`) I've been
 configuring on Fathom there's an option to add a domain!
 
-\[![fathom-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643745239/scottspence.com/fathom-domain-add.png)\] [fathom-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643745239/scottspence.com/fathom-domain-add.png)
+[![fathom-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643745239/scottspence.com/fathom-domain-add.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643745239/scottspence.com/fathom-domain-add.png)
 
 Domain providers (much like styling) can be a personal choice, I use
 Namecheap, you can use whichever you please. I've been with Namecheap
@@ -423,7 +423,7 @@ I'll add my domain and click the 'Add domain' button then in the
 dialogue which pops up after that I'll need to take a note of the
 'CNAME' and the value.
 
-\[![fathom-domain-cname-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643746516/scottspence.com/fathom-domain-cname-dialogue.png)\] [fathom-domain-cname-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643746516/scottspence.com/fathom-domain-cname-dialogue.png)
+[![fathom-domain-cname-dialogue](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643746516/scottspence.com/fathom-domain-cname-dialogue.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643746516/scottspence.com/fathom-domain-cname-dialogue.png)
 
 I'll take a note of the values here for use later.
 
@@ -467,12 +467,12 @@ the project will be deployed automatically to Vercel on a git push!
 I'll click on the 'Connect Git Repository' button and link it to my
 GitHub project.
 
-\[![fathom-vercel-git-connect](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747388/scottspence.com/fathom-vercel-git-connect.png)\] [fathom-vercel-git-connect](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747388/scottspence.com/fathom-vercel-git-connect.png)
+[![fathom-vercel-git-connect](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747388/scottspence.com/fathom-vercel-git-connect.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747388/scottspence.com/fathom-vercel-git-connect.png)
 
 Now that's connected I can go to the 'Domains' section and add in my
 domain.
 
-\[![fathom-vercel-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747585/scottspence.com/fathom-vercel-domain-add.png)\] [fathom-vercel-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747585/scottspence.com/fathom-vercel-domain-add.png)
+[![fathom-vercel-domain-add](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747585/scottspence.com/fathom-vercel-domain-add.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643747585/scottspence.com/fathom-vercel-domain-add.png)
 
 What I'll need to do now is add the Vercel nameservers to the domain
 on Namecheap!
@@ -480,8 +480,7 @@ on Namecheap!
 I'll get a confirmation on Vercel once the're validated then I can
 access the project on the domain.
 
-\[![fathom-vercel-domain-nameservers-added](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643748495/scottspence.com/fathom-vercel-domain-nameservers-added.png)\]
-[fathom-vercel-domain-nameservers-added](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643748495/scottspence.com/fathom-vercel-domain-nameservers-added.png)
+[![fathom-vercel-domain-nameservers-added](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643748495/scottspence.com/fathom-vercel-domain-nameservers-added.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643748495/scottspence.com/fathom-vercel-domain-nameservers-added.png)
 
 I'll need to add the CNAME record to Vercel now, I can do that with
 the CLI.
@@ -497,8 +496,7 @@ always been super fast.
 
 Once it's been validated I'll get my new embed code
 
-\[![fathom-vercel-updated-embed-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643749178/scottspence.com/fathom-vercel-updated-embed-code.png)\]
-[fathom-vercel-updated-embed-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643749178/scottspence.com/fathom-vercel-updated-embed-code.png)
+[![fathom-vercel-updated-embed-code](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643749178/scottspence.com/fathom-vercel-updated-embed-code.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1643749178/scottspence.com/fathom-vercel-updated-embed-code.png)
 
 With the new domain I can replace the `PUBLIC_FATHOM_URL` in the
 `.env` file:

@@ -144,13 +144,13 @@ runs each prompt):
 
 ## Complete results across all hooks
 
-| Prompt Type | Simple | LLM-Eval | Forced | Best |
-| --- | --- | --- | --- | --- |
-| Form/Route Creation | 0% | 0% | 80% | Forced |
-| Data Loading | 0% | 100% | 100% | LLM/Forced |
-| Server Actions | 10% | 100% | 40% | LLM-Eval |
-| Remote Functions | 90% | 100% | 100% | LLM/Forced |
-| Svelte 5 Runes | 100% | 100% | 100% | All tied |
+| Prompt Type         | Simple  | LLM-Eval | Forced  | Best       |
+| ------------------- | ------- | -------- | ------- | ---------- |
+| Form/Route Creation | 0%      | 0%       | 80%     | Forced     |
+| Data Loading        | 0%      | 100%     | 100%    | LLM/Forced |
+| Server Actions      | 10%     | 100%     | 40%     | LLM-Eval   |
+| Remote Functions    | 90%     | 100%     | 100%    | LLM/Forced |
+| Svelte 5 Runes      | 100%    | 100%     | 100%    | All tied   |
 | *Overall* | *20%* | *80%* | *84%* | *Forced* |
 
 ## Cost and performance comparison
@@ -158,11 +158,11 @@ runs each prompt):
 All tests run with *Claude Haiku 4.5* ($1/MTok input, $5/MTok
 output):
 
-| Hook Type | Pass Rate | Total Cost | Cost/Test | Avg Time | Verdict |
-| --- | --- | --- | --- | --- | --- |
-| Forced | 84% (42/50) | $0.3367 | $0.0067 | 7.2s | Most consistent |
-| LLM-Eval | 80% (40/50) | $0.3030 | $0.0061 | 6.0s | Best cost/speed |
-| Simple | 20% (10/50) | $0.2908 | $0.0058 | 6.7s | ❌ Too unreliable |
+| Hook Type | Pass Rate   | Total Cost | Cost/Test | Avg Time | Verdict           |
+| --------- | ----------- | ---------- | --------- | -------- | ----------------- |
+| Forced    | 84% (42/50) | $0.3367    | $0.0067   | 7.2s     | Most consistent   |
+| LLM-Eval  | 80% (40/50) | $0.3030    | $0.0061   | 6.0s     | Best cost/speed   |
+| Simple    | 20% (10/50) | $0.2908    | $0.0058   | 6.7s     | ❌ Too unreliable |
 
 *Key findings*:
 

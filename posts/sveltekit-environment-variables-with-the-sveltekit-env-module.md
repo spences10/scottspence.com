@@ -78,11 +78,11 @@ export const GET = async () => {
 ```
 
 There's an example repository over on GitHub that you can take a look
-at here: [https://github.com/spences10/sveltekit-env-example](https://github.com/spences10/sveltekit-env-example)
+at here: <https://github.com/spences10/sveltekit-env-example>
 
 Check out the documentation for each implementation:
 
-- [https://kit.svelte.dev/docs/modules#$env-dynamic-private](https://kit.svelte.dev/docs/modules#$env-dynamic-private)
-- [https://kit.svelte.dev/docs/modules#$env-dynamic-public](https://kit.svelte.dev/docs/modules#$env-dynamic-public)
-- [https://kit.svelte.dev/docs/modules#$env-static-private](https://kit.svelte.dev/docs/modules#$env-static-private)
-- [https://kit.svelte.dev/docs/modules#$env-static-public](https://kit.svelte.dev/docs/modules#$env-static-public)
+- <https://kit.svelte.dev/docs/modules#$env-dynamic-private>
+- <https://kit.svelte.dev/docs/modules#$env-dynamic-public>
+- <https://kit.svelte.dev/docs/modules#$env-static-private>
+- <https://kit.svelte.dev/docs/modules#$env-static-public>

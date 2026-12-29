@@ -109,7 +109,7 @@ git config user.email 'your@email.com'
 ```
 
 I have since found an ok solution here:
-[https://stackoverflow.com/a/43654115/1138354](https://stackoverflow.com/a/43654115/1138354)
+<https://stackoverflow.com/a/43654115/1138354>
 
 Example:
 

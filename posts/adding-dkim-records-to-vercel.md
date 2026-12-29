@@ -47,23 +47,23 @@ Sendinblue dashboard to see if they're verified, I get the following:
 
 <!-- cSpell:ignore yourdomain,domainkey -->
 
-| Sendinblue code | We need to verify your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | yourdomain.com |
-| Value | sendinblue-code:valueFromSendinblue | ✔️ |
+| Sendinblue code | We need to verify your domain       |     |
+| --------------- | ----------------------------------- | --- |
+| Type            | TXT                                 |
+| Hostname        | yourdomain.com                      |
+| Value           | sendinblue-code:valueFromSendinblue | ✔️  |
 
-| DKIM record | We need to authenticate your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | mail.\_domainkey.yourdomain.com |
-| Value | k=rsa;p=valueFromSendinblue | ❌ |
+| DKIM record | We need to authenticate your domain |     |
+| ----------- | ----------------------------------- | --- |
+| Type        | TXT                                 |
+| Hostname    | mail.\_domainkey.yourdomain.com     |
+| Value       | k=rsa;p=valueFromSendinblue         | ❌  |
 
-| SPF record | We need to authenticate your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | yourdomain.com |
-| Value | v=spf1 include:spf.sendinblue.com mx \~all | ✔️ |
+| SPF record | We need to authenticate your domain       |     |
+| ---------- | ----------------------------------------- | --- |
+| Type       | TXT                                       |
+| Hostname   | yourdomain.com                            |
+| Value      | v=spf1 include:spf.sendinblue.com mx \~all | ✔️  |
 
 Fine for the hostnames that matched the apex domain (in this example
 that's `yourdomain.com`), but when it came to the
@@ -110,23 +110,23 @@ vc dns add mail._domainkey.yourdomain.com @ TXT 'k=rsa;p=valueFromSendinblue'
 Verify on [DNSChecker](https://dnschecker.org/) that the `TXT` record has propagated and then
 go back to the Sendinblue dashboard and check to see if it's verified.
 
-| Sendinblue code | We need to verify your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | yourdomain.com |
-| Value | sendinblue-code:valueFromSendinblue | ✔️ |
+| Sendinblue code | We need to verify your domain       |     |
+| --------------- | ----------------------------------- | --- |
+| Type            | TXT                                 |
+| Hostname        | yourdomain.com                      |
+| Value           | sendinblue-code:valueFromSendinblue | ✔️  |
 
-| DKIM record | We need to authenticate your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | mail.\_domainkey.yourdomain.com |
-| Value | k=rsa;p=valueFromSendinblue | ✔️ |
+| DKIM record | We need to authenticate your domain |     |
+| ----------- | ----------------------------------- | --- |
+| Type        | TXT                                 |
+| Hostname    | mail.\_domainkey.yourdomain.com     |
+| Value       | k=rsa;p=valueFromSendinblue         | ✔️  |
 
-| SPF record | We need to authenticate your domain |  |
-| --- | --- | --- |
-| Type | TXT |
-| Hostname | yourdomain.com |
-| Value | v=spf1 include:spf.sendinblue.com mx \~all | ✔️ |
+| SPF record | We need to authenticate your domain       |     |
+| ---------- | ----------------------------------------- | --- |
+| Type       | TXT                                       |
+| Hostname   | yourdomain.com                            |
+| Value      | v=spf1 include:spf.sendinblue.com mx \~all | ✔️  |
 
 So, essentially there should have been some extra steps on the
 Sendinblue dashboard, to add a subdomain.

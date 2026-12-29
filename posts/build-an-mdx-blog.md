@@ -925,7 +925,7 @@ you're going to be using the `createPages` API.
 
 More details on Gatsby `createPages` API can be found on the Gatsby
 docs, details here:
-[https://www.gatsbyjs.com/docs/node-apis/#createPages](https://www.gatsbyjs.com/docs/node-apis/#createPages)
+<https://www.gatsbyjs.com/docs/node-apis/#createPages>
 
 In your `gatsby-node.js` file you're going to add in the following in
 addition to the `onCreateNode` export you did earlier.
@@ -2191,7 +2191,7 @@ render(<Dump props={['One', 'Two', 'Three', 'Four']} />);
 ```
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="AlOdd-TvqHE" />
+  <YouTube youtube_id="AlOdd-TvqHE" />
 </Details>
 
 ## Cover Image
@@ -2369,23 +2369,23 @@ export const query = graphql`
 <!-- cSpell:ignore Ntql -->
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="9S5GNtql02w" />
+  <YouTube youtube_id="9S5GNtql02w" />
 </Details>
 
 *Additional resources:*
 
 - this helped me for my own blog:
-  [https://juliangaramendy.dev/custom-open-graph-images-in-gatsby-blog/](https://juliangaramendy.dev/custom-open-graph-images-in-gatsby-blog/)
+  <https://juliangaramendy.dev/custom-open-graph-images-in-gatsby-blog/>
 
 - and the Gatsby docs:
-  [https://www.gatsbyjs.com/docs/working-with-images/](https://www.gatsbyjs.com/docs/working-with-images/)
+  <https://www.gatsbyjs.com/docs/working-with-images/>
 
 ## Adding an SEO component to the site
 
 <!-- cSpell:ignore Jknw -->
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="I9qQslUJknw" />
+  <YouTube youtube_id="I9qQslUJknw" />
 </Details>
 
 There's a Gatsby [github PR on seo](https://github.com/gatsbyjs/gatsby/issues/14125) with some [great notes from Andrew
@@ -2393,7 +2393,7 @@ Welch](https://github.com/gatsbyjs/gatsby/pull/10780#issuecomment-451048608) on 
 
 *Crafting Modern SEO with Andrew Welch:*
 
-<Vimeo vimeoId="246846978" />
+<Vimeo vimeo_id="246846978" />
 
 <!-- cSpell:ignore leko -->
 
@@ -2622,7 +2622,7 @@ export const query = graphql`
 ```
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="O0jk9AqM_ls" />
+  <YouTube youtube_id="O0jk9AqM_ls" />
 </Details>
 
 ### Configure SEO Component for Blog Posts
@@ -2767,7 +2767,7 @@ export const query = graphql`
 <!-- cSpell:ignore YIQRIU -->
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="a2fcgYIQRIU" />
+  <YouTube youtube_id="a2fcgYIQRIU" />
 </Details>
 
 ### Build Site and Validate Meta Tags
@@ -2797,14 +2797,14 @@ in Windows and Linux) on the page and do a Ctrl+f to find them.
 <!-- cSpell:ignore agjc -->
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="c6bB9ddAgjc" />
+  <YouTube youtube_id="c6bB9ddAgjc" />
 </Details>
 
 ## Adding the Project to GitHub
 
 Add your code to GitHub by either selecting the plus (+) icon next to
 your avatar on GitHub or by going to directly to
-[https://github.com/new](https://github.com/new)
+<https://github.com/new>
 
 Name your repository and click create repository, then you will be
 given the instructions to link your local code to the repository you
@@ -2817,7 +2817,7 @@ Some good resources for authenticating with GitHub via SSH are [Kent
 Dodds Egghead.io video](https://egghead.io/lessons/javascript-how-to-authenticate-with-github-using-ssh) and also a how-to [on CheatSheets.xyz](https://www.cheatsheets.xyz/git/#how-to-authenticate-with-github-using-ssh).
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="r2eiJ8E_YT0" />
+  <YouTube youtube_id="r2eiJ8E_YT0" />
 </Details>
 
 ## Deploy to Netlify
@@ -2854,7 +2854,7 @@ You will be prompted to commit the changes and push them to GitHub
 and ready for all to see!
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="voWeHvIGB0g" />
+  <YouTube youtube_id="voWeHvIGB0g" />
 </Details>
 
 ## Validate Metadata with Heymeta
@@ -2873,7 +2873,7 @@ homepage and a blog page for the correct meta tags with
 <!-- cSpell:ignore yhwo -->
 
 <Details button_text="Check out the Video">
-  <YouTube youTubeId="JH1AVanYhwo" />
+  <YouTube youtube_id="JH1AVanYhwo" />
 </Details>
 
 *OpenGraph checking tools:*

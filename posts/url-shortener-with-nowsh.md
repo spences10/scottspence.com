@@ -36,11 +36,11 @@ to someone.
 There's a talk I did about Gatsby, titled "Build-time and Client
 Run-time Data Fetching in Gatsby" the URL for it is:
 
-- [https://gatsby-build-and-run-time-data-fetching-talk.now.sh](https://gatsby-build-and-run-time-data-fetching-talk.now.sh)
+- <https://gatsby-build-and-run-time-data-fetching-talk.now.sh>
 
 With a short URL I can condense it down a bit:
 
-- [https://ss10.dev/gatsby-data-fetching](https://ss10.dev/gatsby-data-fetching)
+- <https://ss10.dev/gatsby-data-fetching>
 
 Not massively shorter, and granted the original URL has no place being
 that long!
@@ -48,18 +48,18 @@ that long!
 Other examples could be the "Build a coding blog from scratch with
 Gatsby and MDX" guide I did at the end of last year:
 
-- Full URL [https://scottspence.com/posts/build-an-mdx-blog](https://scottspence.com/posts/build-an-mdx-blog)
-- Short URL [https://ss10.dev/bab-guide](https://ss10.dev/bab-guide)
+- Full URL <https://scottspence.com/posts/build-an-mdx-blog>
+- Short URL <https://ss10.dev/bab-guide>
 
 Or if you have a crazy URL no one is going to be able to recite from
 memory, like my YouTube channel URL:
 
-- Full URL [https://www.youtube.com/channel/UCnngLXpLSFsKkDhFoO9Ct3w](https://www.youtube.com/channel/UCnngLXpLSFsKkDhFoO9Ct3w)
-- Short URL [https://ss10.dev/youtube](https://ss10.dev/youtube)
-- Shorter still [https://ss10.dev/yt](https://ss10.dev/yt)
+- Full URL <https://www.youtube.com/channel/UCnngLXpLSFsKkDhFoO9Ct3w>
+- Short URL <https://ss10.dev/youtube>
+- Shorter still <https://ss10.dev/yt>
 
 I do have a vanity URL for my YouTube channel which is
-[https://www.youtube.com/c/ScottSpencePlease](https://www.youtube.com/c/ScottSpencePlease), but it's case sensitive.
+<https://www.youtube.com/c/ScottSpencePlease>, but it's case sensitive.
 🤦‍♂
 
 ## Do I have to use Vercel? 🤔
@@ -188,7 +188,7 @@ what I have in my project overview in Vercel.
 <!-- cSpell:ignore fzph -->
 
 I can now take that URL (now-short-urls-fzph462o0.now.sh) add it to a
-browser and it will redirect to [https://scottspence.me](https://scottspence.me).
+browser and it will redirect to <https://scottspence.me>.
 
 Now when I deploy this with the `--prod` flag in the Vercel CLI it
 will use the project URL (now-short-urls.now.sh).

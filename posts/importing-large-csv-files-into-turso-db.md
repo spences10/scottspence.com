@@ -296,8 +296,8 @@ often hidden in plain sight, just a question or a quick read away!
 
 ## Resources
 
-- Create database from CSV file: [https://docs.turso.tech/cli/db/create](https://docs.turso.tech/cli/db/create)
+- Create database from CSV file: <https://docs.turso.tech/cli/db/create>
 - Workaround for importing CSV data into existing database:
-  [https://github.com/tursodatabase/turso-cli/issues/712](https://github.com/tursodatabase/turso-cli/issues/712)
+  <https://github.com/tursodatabase/turso-cli/issues/712>
 - How to create a dump file:
-  [https://github.com/tursodatabase/turso-cli/issues/433](https://github.com/tursodatabase/turso-cli/issues/433)
+  <https://github.com/tursodatabase/turso-cli/issues/433>

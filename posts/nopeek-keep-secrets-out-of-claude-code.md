@@ -82,16 +82,16 @@ But that's still a lot less friction than before.
 
 These are the commands covered here:
 
-| Command | What it does |
-| --- | --- |
-| `init` | Scans for cloud CLIs, configures secure auth |
-| `load` | Loads .env secrets for a supported session |
-| `run` | Runs one child command with selected secrets |
-| `set` | Stores a secret key in nopeek config |
-| `list` | Shows available keys (no values) |
-| `remove` | Removes a stored key |
-| `status` | Shows current configuration state |
-| `audit` | Scans for exposed secrets in .env files |
+| Command  | What it does                                 |
+| -------- | -------------------------------------------- |
+| `init`   | Scans for cloud CLIs, configures secure auth |
+| `load`   | Loads .env secrets for a supported session   |
+| `run`    | Runs one child command with selected secrets |
+| `set`    | Stores a secret key in nopeek config         |
+| `list`   | Shows available keys (no values)             |
+| `remove` | Removes a stored key                         |
+| `status` | Shows current configuration state            |
+| `audit`  | Scans for exposed secrets in .env files      |
 
 ## Loading secrets
 

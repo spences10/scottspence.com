@@ -125,12 +125,12 @@ to store, query, and analyse.
 
 These marketplaces are part of a broader set of tools I've built:
 
-| Tool | What it does |
-| --- | --- |
-| mcp-omnisearch | Unified search (Tavily, Kagi, GitHub) |
-| mcp-sqlite-tools | Safe SQLite operations via MCP |
-| ccrecall | Sync Claude Code transcripts to SQLite |
-| mcpick | Toggle MCP servers on/off dynamically |
+| Tool             | What it does                           |
+| ---------------- | -------------------------------------- |
+| mcp-omnisearch   | Unified search (Tavily, Kagi, GitHub)  |
+| mcp-sqlite-tools | Safe SQLite operations via MCP         |
+| ccrecall         | Sync Claude Code transcripts to SQLite |
+| mcpick           | Toggle MCP servers on/off dynamically  |
 
 They all work together. Use `ccrecall` to sync your transcripts, query
 them with `mcp-sqlite-tools`, search the web with `mcp-omnisearch`,

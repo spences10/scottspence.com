@@ -84,11 +84,11 @@ Now to configure the `MX` records. MX records are essential to receive
 emails in your domain. The MX records for your domain will look
 something like this:
 
-| Host Name | Address | Priority |
-| --- | --- | --- |
-| @ / Blank | mx.zoho.eu | 10 |
-| @ / Blank | mx2.zoho.eu | 20 |
-| @ / Blank | mx3.zoho.eu | 50 |
+| Host Name | Address     | Priority |
+| --------- | ----------- | -------- |
+| @ / Blank | mx.zoho.eu  | 10       |
+| @ / Blank | mx2.zoho.eu | 20       |
+| @ / Blank | mx3.zoho.eu | 50       |
 
 Add them much in the same way as with the verification token with the
 Now CLI this time specifying an `MX` instead of `TXT` and there's a

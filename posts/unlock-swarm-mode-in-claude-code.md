@@ -117,12 +117,12 @@ Then run `claudesp` to launch. Or whatever you decided to name it.
 
 The repo patches Claude Code to enable task-based coordination tools:
 
-| Tool | Purpose |
-| --- | --- |
-| `TaskCreate` | Create tasks for agents |
+| Tool         | Purpose                       |
+| ------------ | ----------------------------- |
+| `TaskCreate` | Create tasks for agents       |
 | `TaskUpdate` | Track progress, mark complete |
-| `TaskGet` | Retrieve task details |
-| `TaskList` | List available tasks |
+| `TaskGet`    | Retrieve task details         |
+| `TaskList`   | List available tasks          |
 
 These replace `TodoWrite` in team mode. Tasks are stored in
 `~/.claude-sneakpeek/<variant>/config/tasks/<team_name>/` and isolated

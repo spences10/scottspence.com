@@ -35,8 +35,8 @@ sub-domain of my `scottspence.me` domain for `master`/production.
 ### The set-up
 
 There are a few parts to setting this up, the first is adding your
-repository to [https://travis-ci.org/](https://travis-ci.org/) then adding your `NOW_TOKEN` from
-[https://zeit.co/account/tokens](https://zeit.co/account/tokens) to the repository settings page on
+repository to <https://travis-ci.org/> then adding your `NOW_TOKEN` from
+<https://zeit.co/account/tokens> to the repository settings page on
 Travis-ci
 
 The [guide here](https://zeit.co/docs/examples/travis) covers it for using now, the part I found
