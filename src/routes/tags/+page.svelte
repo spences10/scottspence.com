@@ -3,6 +3,7 @@
 	import { description, name, website } from '#lib/info.js';
 	import { create_seo_config } from '#lib/seo/index.js';
 	import { number_crunch, og_image_url } from '#lib/utils/index.js';
+	import { tag_path } from '#lib/utils/tag-path.js';
 	import { Head } from 'svead';
 	import { quintOut } from 'svelte/easing';
 	import { fade, scale } from 'svelte/transition';
@@ -245,7 +246,7 @@
 						<h3 class="card-title text-lg">
 							<a
 								class="link transition-colors duration-200 hover:text-primary"
-								href={`/tags/${tag.name}`}
+								href={`/${tag_path(tag.name)}`}
 							>
 								{tag.name}
 							</a>

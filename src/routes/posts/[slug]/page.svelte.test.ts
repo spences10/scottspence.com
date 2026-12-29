@@ -119,6 +119,25 @@ describe('PostPage Component', () => {
 				.toHaveAttribute('href', '/tags/testing');
 		});
 
+		it('encodes tag links that need URL escaping', async () => {
+			render(PostPage, {
+				data: {
+					...defaultProps.data,
+					meta: {
+						...defaultProps.data.meta,
+						tags: ['Claude Code', 'C++'],
+					},
+				},
+			});
+
+			await expect
+				.element(page.getByRole('link', { name: /Claude Code/ }))
+				.toHaveAttribute('href', '/tags/Claude%20Code');
+			await expect
+				.element(page.getByRole('link', { name: /C\+\+/ }))
+				.toHaveAttribute('href', '/tags/C%2B%2B');
+		});
+
 		it('should show "new" badge for recent posts', async () => {
 			const recentProps = {
 				...defaultProps,

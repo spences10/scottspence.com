@@ -72,7 +72,6 @@
 		"mermaid": "^13.0.0",
 		"playwright": "^1.66.1",
 		"prettier": "^3.10.3",
-		"slugify": "1.6.9",
 		"svead": "^0.2.0",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",

@@ -1,9 +1,9 @@
 import { website } from '#lib/info.js';
 import { get_post_tags } from '#lib/post-tags.js';
 import { get_posts } from '#lib/posts.js';
+import { tag_path } from '#lib/utils/tag-path.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import slugify from 'slugify';
 
 interface PageInfo {
 	path: string;
@@ -175,7 +175,7 @@ const render_tags = (tags: string[], posts_metadata: Post[]) => {
 		.map(
 			(tag: string) => `
         <url>
-          <loc>${website}/tags/${slugify(tag)}</loc>
+          <loc>${website}/${tag_path(tag)}</loc>
           <priority>0.5</priority>
         </url>
       `,

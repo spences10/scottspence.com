@@ -2,6 +2,7 @@ import { get_post_tags } from '#lib/data/post-tags.remote.js';
 import { get_posts } from '#lib/data/posts.remote.js';
 import { search_posts } from '#lib/data/search-posts.remote.js';
 import { NAV_LINKS, SITE_LINKS } from '#lib/info.js';
+import { tag_path } from '#lib/utils/tag-path.js';
 
 export type SearchItem = {
 	type: 'post' | 'tag' | 'page';
@@ -91,7 +92,7 @@ class CommandPaletteState {
 		...(this.#tags_query?.current?.tags ?? []).map((t) => ({
 			type: 'tag' as const,
 			title: t,
-			href: `/tags/${t}`,
+			href: `/${tag_path(t)}`,
 		})),
 		...all_pages,
 	]);

@@ -79,6 +79,25 @@ describe('sitemap modification dates', () => {
 		}
 	});
 
+	it('writes tag keys as encoded URL segments', async () => {
+		vi.mocked(get_posts).mockResolvedValue({
+			posts: [
+				make_post('one', { tags: ['Claude Code'] }),
+				make_post('two', { tags: ['Claude Code'] }),
+				make_post('three', { tags: ['Claude Code'] }),
+			],
+		});
+		vi.mocked(get_post_tags).mockResolvedValue({
+			tags: ['Claude Code'],
+			posts_by_tag: {},
+		});
+
+		const xml = await (await GET()).text();
+
+		expect(entry_for(xml, '/tags/Claude%20Code')).toBeDefined();
+		expect(entry_for(xml, '/tags/Claude Code')).toBeUndefined();
+	});
+
 	it('preserves the August SEO exclusions and omits filesystem dates', async () => {
 		vi.mocked(get_posts).mockResolvedValue({
 			posts: [

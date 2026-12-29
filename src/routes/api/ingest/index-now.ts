@@ -2,8 +2,8 @@ import { INDEXNOW_API_KEY } from '$app/env/private';
 import { website } from '#lib/info.js';
 import { get_post_tags } from '#lib/post-tags.js';
 import { get_posts } from '#lib/posts.js';
+import { tag_path } from '#lib/utils/tag-path.js';
 import { error } from '@sveltejs/kit';
-import slugify from 'slugify';
 
 async function generate_url_list() {
 	const { posts: posts_metadata } = await get_posts();
@@ -30,7 +30,7 @@ async function generate_url_list() {
 			.filter(({ is_private }) => !is_private)
 			.map(({ slug }) => `${website}/posts/${slug}`),
 		...pages.map(({ page }) => `${website}/${page}`),
-		...tags.map((tag) => `${website}/tags/${slugify(tag)}`),
+		...tags.map((tag) => `${website}/${tag_path(tag)}`),
 	];
 
 	return urls;

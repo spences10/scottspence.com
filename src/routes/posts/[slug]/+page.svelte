@@ -33,6 +33,7 @@
 
 	import { website } from '#lib/info.js';
 	import { standard_site_document_uri } from '#lib/standard-site.js';
+	import { tag_path } from '#lib/utils/tag-path.js';
 
 	let { data } = $props();
 
@@ -207,7 +208,7 @@
 		</div>
 		<div>
 			{#each data.meta.tags as tag (tag)}
-				<a href={`/tags/${tag}`}>
+				<a href={`/${tag_path(tag)}`}>
 					<span
 						class="hover:text-accetn-content mr-2 badge badge-sm text-primary-content shadow-md transition badge-primary hover:bg-accent"
 					>

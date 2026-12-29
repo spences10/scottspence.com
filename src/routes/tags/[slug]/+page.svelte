@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { create_seo_config } from '#lib/seo/index.js';
+	import { tag_path } from '#lib/utils/tag-path.js';
 	import { Head } from 'svead';
 
 	interface Props {
@@ -16,7 +17,7 @@
 		create_seo_config({
 			title: `Posts relating to ${tag}`,
 			description: `A collection of posts related to the tag "${tag}"`,
-			slug: `tags/${tag_slug}`,
+			slug: tag_path(tag_slug),
 		}),
 	);
 </script>
