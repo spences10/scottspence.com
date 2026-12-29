@@ -29,7 +29,8 @@
 						track_click({
 							event_name: `related post click: ${post.title}`,
 							path: page.url.pathname,
-						})}
+						})
+					}
 					class="h-full"
 				>
 					<aside

@@ -191,7 +191,8 @@
 	class="h-64 cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-120"
 	bind:clientWidth={chart_width}
 	onpointerdowncapture={(event) =>
-		(pointer_down = { x: event.clientX, y: event.clientY })}
+		(pointer_down = { x: event.clientX, y: event.clientY })
+	}
 >
 	<Chart
 		data={towers}
@@ -255,7 +256,8 @@
 			<Axis
 				placement="left"
 				format={(year: string) =>
-					compact ? `’${year.slice(2)}` : year}
+					compact ? `’${year.slice(2)}` : year
+				}
 				tickLabelProps={{ viewport: true }}
 				classes={{ tickLabel: tick_label }}
 			/>
@@ -289,7 +291,8 @@
 					y={(tower: { year: string }) => tower.year}
 					z="value"
 					value={(tower: { value: number }) =>
-						number_crunch(tower.value)}
+						number_crunch(tower.value)
+					}
 					viewport
 					textAnchor="middle"
 					dy={-10}

@@ -89,13 +89,13 @@ could keep in its head.
 
 ## The two I still use
 
-**[mcp-omnisearch](https://github.com/spences10/mcp-omnisearch)**
+*[mcp-omnisearch](https://github.com/spences10/mcp-omnisearch)*
 gives an agent web search, AI answers and page extraction across
 Tavily, Brave, Kagi, Exa, Linkup and Firecrawl, plus GitHub search,
 through one server. When I ask an agent to research something, this is
 what it uses to go and read the actual source rather than guessing.
 
-**[mcp-sqlite-tools](https://github.com/spences10/mcp-sqlite-tools)**
+*[mcp-sqlite-tools](https://github.com/spences10/mcp-sqlite-tools)*
 lets an agent work with local SQLite databases, with read-only queries
 kept separate from anything destructive. I use it to query my recall
 databases of past coding agent sessions, and the analytics database

@@ -1,7 +1,18 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { slide } from 'svelte/transition';
-	export let buttonText = '';
-	export let open = false;
+
+	interface Props {
+		buttonText?: string;
+		open?: boolean;
+		children?: Snippet;
+	}
+
+	let {
+		buttonText = '',
+		open = $bindable(false),
+		children,
+	}: Props = $props();
 </script>
 
 <section class="not-prose border">
@@ -10,12 +21,12 @@
 		aria-expanded={open}
 		tabindex="0"
 		id="accordion__title_1"
-		on:click={() => {
+		onclick={() => {
 			open = !open;
 		}}
 	>
 		<div class="flex items-center text-left">
-			<span style="margin:0 1rem;" class="transition" class:open>
+			<span style="margin:0 1rem;" class={['transition', { open }]}>
 				▶
 			</span>
 			<p style="margin:1rem 0;">{buttonText}</p>
@@ -29,7 +40,7 @@
 			aria-hidden={!open}
 			aria-labelledby="accordion__title_1"
 		>
-			<slot />
+			{@render children?.()}
 		</div>
 	{/if}
 </section>

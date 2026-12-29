@@ -64,22 +64,23 @@
 		padding={{ left: 78, right: 22 }}
 	>
 		{#snippet marks({ context })}
-			{@const x = context.xScale}
+			{const x = $derived(context.xScale)}
 			<g fill="currentColor" font-size="12">
-				<text x={x((-limit * 2) / 3)} y="15" text-anchor="middle"
-					>{headings[0]}</text
-				>
-				<text x={x(0)} y="15" text-anchor="middle">{headings[1]}</text
-				>
-				<text x={x((limit * 2) / 3)} y="15" text-anchor="middle"
-					>{headings[2]}</text
-				>
+				<text x={x((-limit * 2) / 3)} y="15" text-anchor="middle">
+					{headings[0]}
+				</text>
+				<text x={x(0)} y="15" text-anchor="middle">
+					{headings[1]}
+				</text>
+				<text x={x((limit * 2) / 3)} y="15" text-anchor="middle">
+					{headings[2]}
+				</text>
 				{#each rows as row (JSON.stringify([row.group, row.label]))}
-					{@const y = row.y}
+					{const y = $derived(row.y)}
 					{#if row.first}
-						<text x="-74" y={y - 16} font-weight="bold"
-							>{row.group}</text
-						>
+						<text x="-74" y={y - 16} font-weight="bold">
+							{row.group}
+						</text>
 						<line
 							x1={x(0)}
 							x2={x(0)}
@@ -90,7 +91,12 @@
 						/>
 					{/if}
 					<text x="-74" y={y + 4}>{row.label}</text>
-					{#each Array.from({ length: row.left }, (_, n) => -n - 1) as n (n)}
+					{#each
+						Array.from(
+							{ length: row.left },
+							(_, n) => -n - 1,
+						) as n (n)
+					}
 						<circle
 							cx={x(n)}
 							cy={y}
@@ -98,7 +104,12 @@
 							fill={row.color}
 						/>
 					{/each}
-					{#each Array.from({ length: row.right }, (_, n) => n + 1) as n (n)}
+					{#each
+						Array.from(
+							{ length: row.right },
+							(_, n) => n + 1,
+						) as n (n)
+					}
 						<circle
 							cx={x(n)}
 							cy={y}
@@ -106,9 +117,9 @@
 							fill={row.color}
 						/>
 					{/each}
-					<text x={x(-row.left) - 8} y={y + 4} text-anchor="end"
-						>{row.left}</text
-					>
+					<text x={x(-row.left) - 8} y={y + 4} text-anchor="end">
+						{row.left}
+					</text>
 					<text x={x(row.right) + 8} y={y + 4}>{row.right}</text>
 				{/each}
 			</g>

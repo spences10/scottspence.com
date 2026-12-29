@@ -1,10 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { ActionResult } from '$app/forms';
-	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 	import { track_click } from '#lib/analytics/track-click.remote.js';
 	import { get_subscriber_count } from '#lib/data/subscribers.remote.js';
-	import { Turnstile } from 'svelte-turnstile';
+	import { turnstile } from '../turnstile.js';
 	import { button_disabled } from './index';
 	import { subscribe_to_newsletter } from './newsletter.remote';
 
@@ -78,14 +77,12 @@
 				Want to keep up to date with what I'm working on?
 			</p>
 			<p class="mt-1 max-w-3xl">
-				{#await subscriber_data}
-					Join other developers and sign up for the newsletter.
-				{:then data}
-					Join {data.newsletter_subscriber_count}
+				{#if subscriber_data.current}
+					Join {subscriber_data.current.newsletter_subscriber_count}
 					other developers and sign up for the newsletter.
-				{:catch}
+				{:else}
 					Join other developers and sign up for the newsletter.
-				{/await}
+				{/if}
 			</p>
 		</div>
 		<!-- Form section - fixed margin -->
@@ -116,24 +113,20 @@
 						</div>
 						<input
 							type="submit"
-							class={$button_disabled
-								? 'loading loading-spinner text-secondary'
-								: 'btn btn-secondary'}
+							class={
+								$button_disabled
+									? 'loading loading-spinner text-secondary'
+									: 'btn btn-secondary'
+							}
 							value="sign me up!"
 							disabled={$button_disabled || !turnstile_token}
 						/>
 					</div>
 				</fieldset>
-				<div class="mt-3 flex justify-center">
-					<Turnstile
-						size="flexible"
-						theme="auto"
-						siteKey={PUBLIC_TURNSTILE_SITE_KEY}
-						on:turnstile-callback={(e) => {
-							turnstile_token = e.detail.token;
-						}}
-					/>
-				</div>
+				<div
+					class="mt-3 flex justify-center"
+					{@attach turnstile((token) => (turnstile_token = token))}
+				></div>
 				{#if error_message}
 					<div class="mt-2 alert alert-error">
 						<span>{error_message}</span>

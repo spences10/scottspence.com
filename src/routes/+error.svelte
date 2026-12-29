@@ -3,7 +3,9 @@
 	import { PopularPosts } from '#lib/components/index.js';
 </script>
 
-<svelte:head><title>Ruh-roh! {page.status}</title></svelte:head>
+<svelte:head>
+	<title>Ruh-roh! {page.status}</title>
+</svelte:head>
 
 <main class="all-prose">
 	<h1>{page.status}</h1>

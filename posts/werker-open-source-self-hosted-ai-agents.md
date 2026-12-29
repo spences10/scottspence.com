@@ -65,9 +65,9 @@ right now. You can have as many or as few as you want.
 Svortie was Daytona only. I wanted Werker to be something you could
 self-host, so there are three options at the moment:
 
-- **Docker with gVisor**, on your own server
-- **Daytona**, hosted
-- **Docker Cloud Sandboxes**, hosted
+- *Docker with gVisor*, on your own server
+- *Daytona*, hosted
+- *Docker Cloud Sandboxes*, hosted
 
 Each run gets its own sandbox, which is thrown away afterwards.
 
@@ -174,10 +174,10 @@ viewer roles.
 
 A few other bits:
 
-- **Projects:** the files from a run are kept, with history
-- **Versions:** changes to agents, workflows and factories are kept,
+- *Projects:* the files from a run are kept, with history
+- *Versions:* changes to agents, workflows and factories are kept,
   and you can restore an earlier one
-- **Durable runs:** if a worker falls over, the run carries on without
+- *Durable runs:* if a worker falls over, the run carries on without
   redoing the steps it finished
 
 ## The landing page

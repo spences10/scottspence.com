@@ -8,6 +8,7 @@ import {
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
 import '../../app.css';
+import PageTableOfContents from './page-table-of-contents.svelte';
 import TableOfContents from './table-of-contents.svelte';
 
 const headings = [
@@ -46,6 +47,29 @@ describe('TableOfContents', () => {
 		// lands where a clicked heading does, clear of the sticky nav
 		window.scrollTo({ top: top - 110, behavior: 'instant' });
 	};
+
+	test('loads page headings and hides the sidebar near the end of the article', async () => {
+		const end_of_copy = document.createElement('div');
+		content.appendChild(end_of_copy);
+		content.style.paddingBottom = '1000px';
+		await render(PageTableOfContents, { end_of_copy, offset: -200 });
+
+		const first = sidebar().getByRole('link', {
+			name: 'First section',
+		});
+		await expect
+			.element(first)
+			.toHaveAttribute('href', '#first-section');
+		window.scrollTo({
+			top: end_of_copy.offsetTop - 150,
+			behavior: 'instant',
+		});
+		await expect.element(sidebar()).not.toBeInTheDocument();
+		scroll_to_heading('first-section');
+		await expect
+			.element(first)
+			.toHaveAttribute('aria-current', 'location');
+	});
 
 	test('no heading is current before the first section is reached', async () => {
 		render(TableOfContents, { headings });

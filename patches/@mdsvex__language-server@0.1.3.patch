@@ -1,0 +1,13 @@
+diff --git a/dist/server.cjs b/dist/server.cjs
+--- a/dist/server.cjs
++++ b/dist/server.cjs
+@@ -125645,7 +125645,8 @@
+   ));
+ }
+ function xe$6(e2, t2) {
+-  return " " + e2 + "={" + JSON.stringify(t2) + "}";
++  // Keep fenced script and style tags out of svelte2tsx's tag scanner.
++  return " " + e2 + "={" + JSON.stringify(t2).replace(/</g, "\\u003c") + "}";
+ }
+ function Gt$3(e2, t2) {
+   if (Z$b !== null) return qd(e2, t2);

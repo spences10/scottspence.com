@@ -48,8 +48,10 @@ jobs:
           # prettier-ignore
           NEWSLETTER_GH_ACTIVITY_TOKEN: ${{ secrets.NEWSLETTER_GH_ACTIVITY_TOKEN }}
           ANALYTICS_SALT: ${{ secrets.ANALYTICS_SALT }}
-      - name: Test
-        run: pnpm run test:ci
+      - name: Lint, type-check and test
+        run: |
+          pnpm run check
+          pnpm run test:ci
         env:
           PUBLIC_FATHOM_ID: test
           PUBLIC_FATHOM_URL: https://example.com

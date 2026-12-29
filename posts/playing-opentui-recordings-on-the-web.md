@@ -13,21 +13,21 @@ I've used variations of this prompt on quite a few projects now:
 > incredible motion designer you are, like it's your showreel for a
 > résumé. go all out. this is for this project
 
-I used it with Claude Opus 5.5 for the [my-pi] homepage back in
+I used it with Claude Opus 5.5 for the [my-pi](https://my-pi.dev) homepage back in
 October. Looking back through the session, I'd asked for 15 seconds
 for that one.
 
 I was going to tell you that the video is still on the homepage. I've
 just had a look at the git history. 😅
 
-- 21:01 [Replace the logo with a video].
-- 21:26 [Replace the video with a canvas].
+- 21:01 [Replace the logo with a video](https://github.com/spences10/my-pi/commit/fb8cf4a7f74d346019cc8c14ff762dea6d894432).
+- 21:26 [Replace the video with a canvas](https://github.com/spences10/my-pi/commit/6b51e89f7d3a20446574289fbf8ef3c016abd400).
 
 That lasted all of 25 minutes, lol!
 
 These days I can just ask the model to make me a showreel and off it
 goes. You can go a bit overboard with this though, which is what I did
-with [Werker] and then again with [Svarness].
+with [Werker](https://werker.cloud) and then again with [Svarness](https://github.com/svarness/svarness).
 
 ## Why am I making videos of my own components?
 
@@ -39,11 +39,11 @@ I changed the UI I had the videos to redo as well.
 Now, I was using the actual components from the project to make the
 videos. Why don't I just use the components on the page?
 
-That's [what I ended up doing with Werker]. I've got a little app in
+That's [what I ended up doing with Werker](/posts/werker-open-source-self-hosted-ai-agents#the-landing-page). I've got a little app in
 the monorepo that runs through the examples using the components with
 made-up data.
 
-So when I came to do the [Svarness homepage] I did much the same
+So when I came to do the [Svarness homepage](https://svarness.com) I did much the same
 thing. Now, Svarness runs in the terminal, but at the time I also had
 a browser version of it.
 
@@ -78,31 +78,31 @@ With Werker I started off recording the components and ended up just
 playing them on the page. With Svarness I've gone the other way.
 
 The bit I was after when I asked about Playwright was actually in
-`opentui-svelte`. I can use `testRender` to [run through the examples]
+`opentui-svelte`. I can use `testRender` to [run through the examples](https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture.ts#L151-L204)
 in the actual terminal app without opening a terminal window.
 
 As the conversation plays out I save the rows of text that change,
 along with where the cursor and mouse pointer are. That's the
 recording. It's a JSON file.
 
-In the browser I [draw those rows on a canvas]. So if all that's
+In the browser I [draw those rows on a canvas](https://github.com/svarness/svarness/tree/main/apps/reels). So if all that's
 changed is the line the agent's typing on, that's the only row I need
 to put in the next frame of the recording.
 
 ## Who's moving the mouse?
 
-If you [watch the showreel][Svarness homepage] there's a bit where the
+If you [watch the showreel](https://svarness.com) there's a bit where the
 mouse pointer moves over to `Edited total.mjs` and clicks it to show
 the diff.
 
-This is [how I recorded that bit]:
+This is [how I recorded that bit](https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture.ts#L198-L204):
 
 ```ts
 await tape.click('▸ Edited total.mjs', '@@');
 ```
 
 There's no mouse position in there. I know what I want to click on, so
-I [look for that text] in the terminal, find the row and column it's
+I [look for that text](https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture-tape.ts#L87-L104) in the terminal, find the row and column it's
 on and move OpenTUI's mock mouse over to it. After the click I wait
 for the `@@` in the diff to appear.
 
@@ -113,26 +113,5 @@ further down. Because I'm looking for the text, I can use the same
 
 By the time you're watching it in the browser, the click's already
 happened. I'm just using the positions I recorded to [draw the
-pointer] on the canvas and put a little circle round it when it
+pointer](https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/reels/src/render.ts#L79-L110) on the canvas and put a little circle round it when it
 clicks.
-
-[my-pi]: https://my-pi.dev
-[Replace the logo with a video]:
-	https://github.com/spences10/my-pi/commit/fb8cf4a7f74d346019cc8c14ff762dea6d894432
-[Replace the video with a canvas]:
-	https://github.com/spences10/my-pi/commit/6b51e89f7d3a20446574289fbf8ef3c016abd400
-[Werker]: https://werker.cloud
-[Svarness]: https://github.com/svarness/svarness
-[what I ended up doing with Werker]:
-	/posts/werker-open-source-self-hosted-ai-agents#the-landing-page
-[Svarness homepage]: https://svarness.com
-[run through the examples]:
-	https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture.ts#L151-L204
-[draw those rows on a canvas]:
-	https://github.com/svarness/svarness/tree/main/apps/reels
-[how I recorded that bit]:
-	https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture.ts#L198-L204
-[look for that text]:
-	https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/terminal/capture-tape.ts#L87-L104
-[draw the pointer]:
-	https://github.com/svarness/svarness/blob/bb9086959cfd1868b12946bc85d1ca998903daa5/apps/reels/src/render.ts#L79-L110

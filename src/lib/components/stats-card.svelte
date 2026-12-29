@@ -132,7 +132,12 @@
 						class="stats mb-8 w-full stats-vertical border border-secondary shadow-lg md:stats-horizontal"
 					>
 						{#if stats}
-							{#each Object.entries(stats) as [key, { label, value, range }]}
+							{#each
+								Object.entries(stats) as [
+									key,
+									{ label, value, range },
+								]
+							}
 								<div class="stat">
 									<header class="stat-title">{label}</header>
 									<div

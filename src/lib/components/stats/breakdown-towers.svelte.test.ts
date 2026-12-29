@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import { page } from 'vitest/browser';
+import '../../../app.css';
 import BreakdownTowers from './breakdown-towers.svelte';
 
 const rows = [
@@ -47,9 +48,11 @@ describe('BreakdownTowers', () => {
 		});
 
 		await expect
-			.poll(() => container.querySelectorAll('.lc-rect-box').length, {
-				timeout: 5000,
-			})
+			.poll(
+				() =>
+					container.querySelectorAll('.lc-bars .lc-rect-box').length,
+				{ timeout: 5000 },
+			)
 			.toBe(rows.length * 2);
 		// The category labels sit along the floor
 		await expect.element(page.getByText('GB')).toBeInTheDocument();

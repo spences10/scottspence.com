@@ -203,7 +203,7 @@ I know up until this point I haven't really mentioned the Fly.io
 documentation, this is some of the best documentation out there!
 
 So I follow the documentation here:
-https://fly.io/docs/networking/custom-domain
+<https://fly.io/docs/networking/custom-domain>
 
 Set up a CNAME and A record in Cloudflare.
 

@@ -62,7 +62,7 @@ describe('PostMovers', () => {
 		await expect.element(page.getByText('−78%')).toBeInTheDocument();
 		await expect.element(page.getByText('+124%')).toBeInTheDocument();
 		await expect
-			.element(page.getByText(/last 90 days \(15 Jul – 12 Oct\)/))
+			.element(page.getByText(/last 90 days \(15 Jul\s+–\s+12 Oct\)/))
 			.toBeInTheDocument();
 	});
 

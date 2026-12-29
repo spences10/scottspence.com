@@ -7,11 +7,19 @@ import { writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { defineConfig } from 'vite-plus';
 import { playwright } from 'vite-plus/test/browser-playwright';
-import mdsvexConfig from './mdsvex.config.js';
+import mdsvexConfig, { site_metadata } from './mdsvex.config.ts';
+import { code_block_warning_filter } from './src/lib/markdown/highlighter.ts';
 
 const node_adapter = adapter();
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+	// Keep warnings and errors, without printing every generated asset.
+	logLevel: command === 'build' ? 'warn' : 'info',
+	build: {
+		rolldownOptions: {
+			checks: { bundlerTimings: false },
+		},
+	},
 	environments: {
 		ssr: {
 			build: {
@@ -25,7 +33,14 @@ export default defineConfig({
 	},
 	plugins: [
 		tailwindcss(),
+		site_metadata,
+		mdsvex(mdsvexConfig),
 		sveltekit({
+			dynamicCompileOptions({ filename, code }) {
+				if (/\.(?:md|svx)$/.test(filename)) {
+					return { warningFilter: code_block_warning_filter(code) };
+				}
+			},
 			adapter: {
 				...node_adapter,
 				async adapt(builder) {
@@ -54,8 +69,7 @@ export default defineConfig({
 			experimental: {
 				remoteFunctions: true,
 			},
-			extensions: ['.svelte', '.md'],
-			preprocess: [mdsvex(mdsvexConfig), vitePreprocess()],
+			preprocess: [vitePreprocess()],
 		}),
 	],
 	server: {
@@ -121,6 +135,11 @@ export default defineConfig({
 		trailingComma: 'all',
 		proseWrap: 'always',
 		ignorePatterns: [
+			// PFM uses *strong*, which CommonMark formatters turn into emphasis.
+			'posts/*.md',
+			'copy/*.md',
+			'newsletter/*.md',
+			'!newsletter/README.md',
 			'.svelte-kit/**',
 			'build/**',
 			'test-results/**',
@@ -136,4 +155,4 @@ export default defineConfig({
 			stylesheet: './src/app.css',
 		},
 	},
-});
+}));

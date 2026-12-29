@@ -33,7 +33,9 @@
 	);
 </script>
 
-{#if movers && (movers.risers.length > 0 || movers.fallers.length > 0)}
+{#if
+	movers && (movers.risers.length > 0 || movers.fallers.length > 0)
+}
 	<section class="mt-12" aria-labelledby="post-movers-heading">
 		<header class="mb-4">
 			<h2 id="post-movers-heading" class="text-2xl font-bold">
@@ -42,7 +44,9 @@
 			<p class="text-sm text-base-content/70">
 				Change in views over the last {movers.window_days} days ({short_date(
 					movers.recent_from,
-				)} – {short_date(movers.last_date)}) against the {movers.window_days}
+				)}
+				– {short_date(movers.last_date)}) against the
+				{movers.window_days}
 				days before. Posts published in that time are left out.
 			</p>
 		</header>

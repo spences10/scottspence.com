@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { ActionResult } from '$app/forms';
-	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
-	import { Turnstile } from 'svelte-turnstile';
 	import { submit_contact } from '../../../routes/contact/contact.remote';
+	import { turnstile } from '../turnstile.js';
 
 	interface Props {
 		handle_result: Function;
@@ -75,8 +74,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="name">Name</label
+				for="name"
 			>
+				Name
+			</label>
 			<div class="validator-required validator">
 				<input
 					type="text"
@@ -92,8 +93,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="email">Email</label
+				for="email"
 			>
+				Email
+			</label>
 
 			<div class="validator-email validator-required validator">
 				<input
@@ -112,8 +115,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="reason">Reason</label
+				for="reason"
 			>
+				Reason
+			</label>
 			<div class="validator-required validator">
 				<select
 					id="reason"
@@ -132,8 +137,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="message">Message</label
+				for="message"
 			>
+				Message
+			</label>
 			<div class="validator-required validator">
 				<textarea
 					id="message"
@@ -145,16 +152,10 @@
 				></textarea>
 			</div>
 		</fieldset>
-		<div class="flex justify-center">
-			<Turnstile
-				size="flexible"
-				theme="auto"
-				siteKey={PUBLIC_TURNSTILE_SITE_KEY}
-				on:turnstile-callback={(e) => {
-					turnstile_token = e.detail.token;
-				}}
-			/>
-		</div>
+		<div
+			class="flex justify-center"
+			{@attach turnstile((token) => (turnstile_token = token))}
+		></div>
 		{#if error_message}
 			<div class="alert alert-error">
 				<span>{error_message}</span>

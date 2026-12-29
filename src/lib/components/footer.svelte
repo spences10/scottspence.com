@@ -15,9 +15,14 @@
 >
 	<nav>
 		<h6 class="footer-title">Popular Posts</h6>
-		{#await popular_posts_query then popular_posts}
-			{@const posts = popular_posts.popular_posts_yearly.slice(0, 6)}
-			{#each posts as post}
+		<svelte:boundary>
+			{#snippet pending()}{/snippet}
+			{#each
+				(await popular_posts_query).popular_posts_yearly.slice(
+					0,
+					6,
+				) as post
+			}
 				<p>
 					<a
 						data-sveltekit-reload
@@ -38,7 +43,7 @@
 					</span>
 				</p>
 			{/each}
-		{/await}
+		</svelte:boundary>
 
 		<LiveVisitors />
 	</nav>
@@ -52,7 +57,8 @@
 					track_click({
 						event_name: link.slug,
 						path: page.url.pathname,
-					})}
+					})
+				}
 				class="link text-primary-content link-hover"
 			>
 				{link.title}
@@ -77,8 +83,8 @@
 <div class="divider m-0 bg-primary divider-secondary"></div>
 <div class="bg-primary p-4 text-primary-content">
 	<p class="text-center">
-		Copyright &copy; 2017 - {`${new Date().getFullYear()}`} - All rights
-		reserved
+		Copyright &copy; 2017 - {`${new Date().getFullYear()}`} - All
+		rights reserved
 		{name}
 	</p>
 </div>

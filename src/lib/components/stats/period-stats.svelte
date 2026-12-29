@@ -253,7 +253,15 @@
 	<div class="flex flex-wrap items-center gap-2">
 		<!-- Period selector -->
 		<div class="join">
-			{#each ['today', 'yesterday', 'week', 'month', 'year'] as period (period)}
+			{#each
+				[
+					'today',
+					'yesterday',
+					'week',
+					'month',
+					'year',
+				] as period (period)
+			}
 				<button
 					class="btn join-item btn-sm {selected_stats_period ===
 					period
@@ -261,7 +269,8 @@
 						: ''}"
 					aria-pressed={selected_stats_period === period}
 					onclick={() =>
-						(selected_stats_period = period as StatsPeriod)}
+						(selected_stats_period = period as StatsPeriod)
+					}
 				>
 					{period_labels[period as StatsPeriod]}
 				</button>
@@ -321,8 +330,10 @@
 	{#if period_stats}
 		<!-- Summary strip -->
 		<div
-			class="relative rounded-box bg-base-200 p-4 transition-opacity sm:p-6"
-			class:opacity-60={period_loading}
+			class={[
+				'relative rounded-box bg-base-200 p-4 transition-opacity sm:p-6',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div
 				class="tooltip absolute tooltip-left top-2 right-2"
@@ -434,9 +445,10 @@
 			{/if}
 			{#if period_stats.breakdowns_since}
 				<p
-					class="text-xs opacity-70"
-					class:mt-4={!previous}
-					class:mt-1={previous}
+					class={[
+						'text-xs opacity-70',
+						{ 'mt-4': !previous, 'mt-1': previous },
+					]}
 				>
 					{period_stats.filter_mode === 'bots'
 						? 'Bot totals are counted from'
@@ -451,7 +463,10 @@
 					})}.
 				</p>
 			{/if}
-			{#if period_stats.filter_mode === 'bots' && ['week', 'month', 'year'].includes(period_stats.period)}
+			{#if
+				period_stats.filter_mode === 'bots' &&
+				['week', 'month', 'year'].includes(period_stats.period)
+			}
 				<p class="mt-1 text-xs opacity-70">
 					Pages and breakdowns for bots only cover the last 2 days.
 				</p>
@@ -469,14 +484,18 @@
 			<!-- Keep each chart tied to its own points. Updating the old axes
 			     during the period switch can reconcile the wrong date ticks. -->
 			{#each [chart_data_parsed] as points (points)}
-				{@const max_value = Math.max(
-					...points.map((d) => Math.max(d.views, d.visitors)),
+				{const max_value = $derived(
+					Math.max(
+						...points.map((d) => Math.max(d.views, d.visitors)),
+					),
 				)}
 				<div class="rounded-box bg-base-200 p-4 sm:p-6">
 					<div class="mb-2 flex items-center gap-4 text-xs">
 						<span class="opacity-80">UTC</span>
 						{#if show_chart_3d}
-							{#each [...audiences].reverse() as audience (audience.key)}
+							{#each
+								[...audiences].reverse() as audience (audience.key)
+							}
 								<span class="flex items-center gap-1">
 									<span
 										class="inline-block h-2 w-4 rounded"
@@ -490,7 +509,9 @@
 								role="group"
 								aria-label="Chart metric"
 							>
-								{#each ['views', 'visitors'] as const as metric (metric)}
+								{#each
+									['views', 'visitors'] as const as metric (metric)
+								}
 									<button
 										class="btn join-item capitalize btn-xs {metric_3d !==
 										metric
@@ -513,7 +534,8 @@
 								Visitors
 							</span>
 							<span class="flex items-center gap-1">
-								<span class="inline-block h-2 w-4 rounded bg-primary"
+								<span
+									class="inline-block h-2 w-4 rounded bg-primary"
 								></span>
 								Views
 							</span>
@@ -535,8 +557,10 @@
 						<PeriodChart3d
 							bind:this={chart_3d_ref}
 							series={audience_series}
-							hourly={selected_stats_period === 'today' ||
-								selected_stats_period === 'yesterday'}
+							hourly={
+								selected_stats_period === 'today' ||
+								selected_stats_period === 'yesterday'
+							}
 							raised={view_3d}
 							on_flat={() => (show_chart_3d = false)}
 						/>
@@ -591,7 +615,8 @@
 													: v.toLocaleDateString('en-GB', {
 															day: 'numeric',
 															month: 'short',
-														})}
+														})
+											}
 											classes={{
 												tickLabel:
 													'!stroke-transparent fill-[var(--color-base-content)] opacity-70',
@@ -645,15 +670,20 @@
 												timestamp: string;
 											};
 										})}
-											{@const point = points.find(
-												(p) => p.timestamp === data.timestamp,
+											{const point = $derived(
+												points.find(
+													(p) => p.timestamp === data.timestamp,
+												),
 											)}
 											<Tooltip.Header>
 												<span
 													class="text-xs font-medium text-base-content/70"
 												>
 													{#if point}
-														{#if selected_stats_period === 'today' || selected_stats_period === 'yesterday'}
+														{#if
+															selected_stats_period === 'today' ||
+															selected_stats_period === 'yesterday'
+														}
 															{point.date.toLocaleTimeString(
 																'en-GB',
 																{
@@ -713,16 +743,19 @@
 		{#snippet panel_header(title: string, first = 'Visitors')}
 			<div class="mb-1 flex items-center gap-3 px-2 text-xs">
 				<h2 class="flex-1 font-semibold">{title}</h2>
-				<span class="w-14 text-right opacity-80 sm:w-20">{first}</span
-				>
+				<span class="w-14 text-right opacity-80 sm:w-20">
+					{first}
+				</span>
 				<span class="w-14 text-right opacity-80 sm:w-20">Views</span>
 			</div>
 		{/snippet}
 
 		<!-- Pages + Referrers -->
 		<div
-			class="grid gap-1.5 transition-opacity lg:grid-cols-2"
-			class:opacity-60={period_loading}
+			class={[
+				'grid gap-1.5 transition-opacity lg:grid-cols-2',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				{#if visits}
@@ -757,8 +790,8 @@
 					{@render panel_header('Pages')}
 				{/if}
 				{#if page_rows.length > 0}
-					{@const max_visitors = Math.max(
-						...page_rows.map((p) => p.visitors),
+					{const max_visitors = $derived(
+						Math.max(...page_rows.map((p) => p.visitors)),
 					)}
 					<!-- These lists are unkeyed on purpose: keyed rows reordered
 					     by a period switch looped forever in Svelte's async
@@ -767,9 +800,11 @@
 						{#each page_rows as page}
 							<StatRowMulti
 								label={page.path}
-								previous={pages_tab.id === 'pages'
-									? previous_for(previous?.pages, page.path)
-									: null}
+								previous={
+									pages_tab.id === 'pages'
+										? previous_for(previous?.pages, page.path)
+										: null
+								}
 								{format_delta}
 								visitors={page.visitors}
 								views={page.views}
@@ -786,8 +821,10 @@
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				{@render panel_header('Referrers')}
 				{#if period_stats.referrers.length > 0}
-					{@const max_visitors = Math.max(
-						...period_stats.referrers.map((r) => r.visitors),
+					{const max_visitors = $derived(
+						Math.max(
+							...period_stats.referrers.map((r) => r.visitors),
+						),
 					)}
 					<ul>
 						{#each period_stats.referrers as ref}
@@ -813,11 +850,17 @@
 
 		<!-- Countries + Browsers + Devices -->
 		<div
-			class="grid gap-1.5 transition-opacity lg:grid-cols-3"
-			class:opacity-60={period_loading}
+			class={[
+				'grid gap-1.5 transition-opacity lg:grid-cols-3',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.countries.length > 0}
+				{#if
+					show_chart_3d &&
+					mounted &&
+					period_stats.countries.length > 0
+				}
 					<BreakdownTowers
 						title="Countries"
 						rows={period_stats.countries.slice(0, 8).map((c) => ({
@@ -829,9 +872,11 @@
 				{:else}
 					{@render panel_header('Countries')}
 					{#if period_stats.countries.length > 0}
-						{@const countries = period_stats.countries.slice(0, 10)}
-						{@const max_visitors = Math.max(
-							...countries.map((c) => c.visitors),
+						{const countries = $derived(
+							period_stats.countries.slice(0, 10),
+						)}
+						{const max_visitors = $derived(
+							Math.max(...countries.map((c) => c.visitors)),
 						)}
 						<ul>
 							{#each countries as c}
@@ -857,7 +902,9 @@
 			</div>
 
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.browsers.length > 0}
+				{#if
+					show_chart_3d && mounted && period_stats.browsers.length > 0
+				}
 					<BreakdownTowers
 						title="Browsers"
 						rows={period_stats.browsers.slice(0, 6).map((b) => ({
@@ -869,8 +916,10 @@
 				{:else}
 					{@render panel_header('Browsers')}
 					{#if period_stats.browsers.length > 0}
-						{@const max_visitors = Math.max(
-							...period_stats.browsers.map((b) => b.visitors),
+						{const max_visitors = $derived(
+							Math.max(
+								...period_stats.browsers.map((b) => b.visitors),
+							),
 						)}
 						<ul>
 							{#each period_stats.browsers as b}
@@ -895,7 +944,9 @@
 			</div>
 
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.devices.length > 0}
+				{#if
+					show_chart_3d && mounted && period_stats.devices.length > 0
+				}
 					<BreakdownTowers
 						title="Devices"
 						rows={period_stats.devices.map((d) => ({
@@ -907,8 +958,10 @@
 				{:else}
 					{@render panel_header('Devices')}
 					{#if period_stats.devices.length > 0}
-						{@const max_visitors = Math.max(
-							...period_stats.devices.map((d) => d.visitors),
+						{const max_visitors = $derived(
+							Math.max(
+								...period_stats.devices.map((d) => d.visitors),
+							),
 						)}
 						<ul>
 							{#each period_stats.devices as d}
@@ -936,11 +989,13 @@
 
 		<!-- Engagement Stats -->
 		{#if engagement_stats && sorted_engagement_pages.length > 0}
-			{@const max_clicks = Math.max(
-				...sorted_engagement_pages.map((p) => p.clicks),
+			{const max_clicks = $derived(
+				Math.max(...sorted_engagement_pages.map((p) => p.clicks)),
 			)}
-			{@const max_rate = Math.max(
-				...sorted_engagement_pages.map((p) => p.engagement_rate),
+			{const max_rate = $derived(
+				Math.max(
+					...sorted_engagement_pages.map((p) => p.engagement_rate),
+				),
 			)}
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				<div
@@ -975,10 +1030,11 @@
 				</div>
 				<ul>
 					{#each sorted_engagement_pages as page}
-						{@const bar_value =
+						{const bar_value = $derived(
 							engagement_sort_mode === 'clicks'
 								? page.clicks / max_clicks
-								: page.engagement_rate / max_rate}
+								: page.engagement_rate / max_rate,
+						)}
 						<li
 							class="relative flex h-9 items-center gap-3 px-2 text-sm"
 						>
@@ -1009,11 +1065,10 @@
 					{/each}
 				</ul>
 				<p class="mt-2 px-2 text-xs opacity-70">
-					Overall: {engagement_stats.total_clicks} clicks / {number_crunch(
-						engagement_stats.total_human_views,
-					)} views = {engagement_stats.overall_engagement_rate.toFixed(
-						1,
-					)}% engagement
+					Overall: {engagement_stats.total_clicks} clicks /
+					{number_crunch(engagement_stats.total_human_views)} views =
+					{engagement_stats.overall_engagement_rate.toFixed(1)}%
+					engagement
 				</p>
 			</div>
 		{/if}

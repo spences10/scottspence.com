@@ -18,7 +18,7 @@ So this is the check back, seven months late. I read the current docs,
 went through my own session history, and ran some tests locally to see
 what Claude Code actually does with a language server.
 
-**TlDr**: the flag is gone, the first answer LSP gives in every
+*TlDr*: the flag is gone, the first answer LSP gives in every
 session is wrong, that's a known bug, and for TypeScript there's
 [a workaround](#the-workaround) that's three lines of config. After
 all that, [grep was better](#just-use-grep) for finding where
@@ -50,10 +50,10 @@ for the language, done.
 The other thing I got wrong was what LSP is for. The docs describe two
 separate things a language server gives Claude Code:
 
-1. **Diagnostics after edits.** Every time Claude edits or writes a
+1. *Diagnostics after edits.* Every time Claude edits or writes a
    file the server handles, type errors and warnings get pushed into
    context automatically. No tool call involved.
-2. **Code navigation.** An `LSP` tool Claude can call for definitions,
+2. *Code navigation.* An `LSP` tool Claude can call for definitions,
    references, hover types, symbols and call hierarchy.
 
 My March post was entirely about the second one. The first one didn't
@@ -676,23 +676,23 @@ added `svelte-lsp` alongside it.
 
 Yes, but not for the reason I gave in March.
 
-1. **Diagnostics are the reason to have it.** Type errors come back
+1. *Diagnostics are the reason to have it.* Type errors come back
    after an edit without anything having to ask for them, and that's
    the one thing here grep can't do.
-2. **For finding where something is used, grep was better.** It was
+2. *For finding where something is used, grep was better.* It was
    right every time, quicker and cheaper, and it found things LSP
    can't see.
-3. **For types it was a draw.** `hover` gives the exact type in one
+3. *For types it was a draw.* `hover` gives the exact type in one
    call, grep got to the same answer.
-4. **The first answer of a session is wrong.** It's a known bug. For
+4. *The first answer of a session is wrong.* It's a known bug. For
    TypeScript, turning the syntax server off fixed it in every session
    Claude Code ran.
-5. **It doesn't see everything.** Files changed from the shell can be
+5. *It doesn't see everything.* Files changed from the shell can be
    stale, and on a SvelteKit project the TypeScript server never sees
    the components.
-6. **The flag is gone.** `ENABLE_LSP_TOOL` can come out of
+6. *The flag is gone.* `ENABLE_LSP_TOOL` can come out of
    `settings.json`.
-7. **Svelte takes one small config file.**
+7. *Svelte takes one small config file.*
 
 So the advice in the March post, tell Claude Code to use LSP in place
 of grep, I'd take back. On this project it made things slower without

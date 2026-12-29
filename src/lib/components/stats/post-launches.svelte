@@ -76,31 +76,34 @@
 						x="slug"
 						y="views"
 						c={(d: (typeof chart_data)[number]) =>
-							d.partial ? 'partial' : 'full'}
+							d.partial ? 'partial' : 'full'
+						}
 						cDomain={['full', 'partial']}
 						cRange={[
 							'var(--color-primary)',
 							'color-mix(in oklab, var(--color-primary) 35%, transparent)',
 						]}
 						padding={{ left: 40, bottom: 24, top: 8, right: 8 }}
-						annotations={board.median != null
-							? [
-									{
-										type: 'line',
-										y: board.median,
-										label: 'Median',
-										labelXOffset: 4,
-										labelYOffset: 4,
-										props: {
-											line: {
-												class: 'stroke-secondary',
-												dashArray: [4, 4],
+						annotations={
+							board.median != null
+								? [
+										{
+											type: 'line',
+											y: board.median,
+											label: 'Median',
+											labelXOffset: 4,
+											labelYOffset: 4,
+											props: {
+												line: {
+													class: 'stroke-secondary',
+													dashArray: [4, 4],
+												},
+												label: { class: 'fill-secondary text-xs' },
 											},
-											label: { class: 'fill-secondary text-xs' },
 										},
-									},
-								]
-							: []}
+									]
+								: []
+						}
 						props={{
 							bars: { strokeWidth: 0, radius: 3, rounded: 'top' },
 							xAxis: {
@@ -133,9 +136,11 @@
 									</Tooltip.Header>
 									<Tooltip.List>
 										<Tooltip.Item
-											label={data.partial
-												? `${data.days_live} days so far`
-												: `First ${board.days} days`}
+											label={
+												data.partial
+													? `${data.days_live} days so far`
+													: `First ${board.days} days`
+											}
 											value={fmt(data.views)}
 										/>
 										<Tooltip.Item
@@ -150,7 +155,8 @@
 				{/if}
 			</div>
 			<p class="mt-2 text-xs text-base-content/60">
-				Faded bars are posts still inside their first {board.days} days.
+				Faded bars are posts still inside their first
+				{board.days} days.
 			</p>
 
 			<details class="mt-4">
@@ -158,9 +164,11 @@
 				<div class="mt-2">
 					{#each board.launches as launch (launch.slug)}
 						<StatRow
-							label={launch.days_live < board.days
-								? `${launch.title} (${launch.days_live} days so far)`
-								: launch.title}
+							label={
+								launch.days_live < board.days
+									? `${launch.title} (${launch.days_live} days so far)`
+									: launch.title
+							}
 							value={launch.views}
 							max_value={max_views}
 							href={`/posts/${launch.slug}`}

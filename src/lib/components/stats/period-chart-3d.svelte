@@ -182,7 +182,7 @@
 			clip
 		>
 			{#snippet children({ context })}
-				{@const matrix = context.isometricMatrix}
+				{const matrix = $derived(context.isometricMatrix)}
 				<Svg>
 					<Frame
 						class="fill-(--color-base-content)/3 stroke-(--color-base-content)/15"
@@ -207,7 +207,8 @@
 							placement="left"
 							format={(key: string) =>
 								shown.current.find((item) => item.key === key)
-									?.label ?? ''}
+									?.label ?? ''
+							}
 							tickLabelProps={{ viewport: true }}
 							classes={{ tickLabel: tick_label }}
 						/>
@@ -219,7 +220,14 @@
 						classes={{ tickLabel: tick_label }}
 					/>
 					<!-- Back to front: each curtain stands in its own row -->
-					{#each [...rows_by_series].sort( (a, b) => (matrix ? matrix.d * (context.yScale(a.key) - context.yScale(b.key)) : 0) ) as item (item.key)}
+					{#each
+						[...rows_by_series].sort((a, b) =>
+							matrix
+								? matrix.d *
+									(context.yScale(a.key) - context.yScale(b.key))
+								: 0,
+						) as item (item.key)
+					}
 						<!-- The flat chart's fill: the colour fading out
 						     towards the floor -->
 						<LinearGradient
@@ -250,13 +258,14 @@
 					{#snippet children({ data }: { data: Row })}
 						<!-- The pointer may be nearest a point on the smoothed
 						     curve; the tooltip reads the real one beside it -->
-						{@const date =
+						{const date = $derived(
 							nearest_row(
 								rows_by_series.find(
 									(item) => item.key === data.series,
 								)?.rows ?? [],
 								data.date,
-							)?.date ?? data.date}
+							)?.date ?? data.date,
+						)}
 						<Tooltip.Header>
 							<span class="text-xs font-medium text-base-content/70">
 								{format_date(date, true)}
@@ -265,9 +274,11 @@
 						<Tooltip.List>
 							<!-- Front row first, as the legend lists them -->
 							{#each [...rows_by_series].reverse() as item (item.key)}
-								{@const row = item.rows.find(
-									(candidate) =>
-										candidate.date.getTime() === date.getTime(),
+								{const row = $derived(
+									item.rows.find(
+										(candidate) =>
+											candidate.date.getTime() === date.getTime(),
+									),
 								)}
 								<Tooltip.Item
 									label={item.label}

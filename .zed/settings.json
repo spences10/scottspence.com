@@ -1,5 +1,19 @@
 {
 	"lsp": {
+		"mdsvex-language-server": {
+			"initialization_options": {
+				"typescript": {
+					"tsdk": "./tools/node_modules/typescript/lib"
+				}
+			},
+			"binary": {
+				"path": "node",
+				"arguments": [
+					"tools/node_modules/@mdsvex/language-server/dist/server.cjs",
+					"--stdio"
+				]
+			}
+		},
 		"oxfmt": {
 			"initialization_options": {
 				"settings": {
@@ -16,6 +30,13 @@
 				}
 			}
 		}
+	},
+	"file_types": {
+		"mdsvex": [
+			"**/posts/*.md",
+			"**/newsletter/[a-z0-9]*.md",
+			"**/copy/*.md"
+		]
 	},
 	"languages": {
 		"JavaScript": {
@@ -36,7 +57,22 @@
 		"Markdown": {
 			"format_on_save": "on",
 			"prettier": { "allowed": false },
-			"formatter": [{ "language_server": { "name": "oxfmt" } }]
+			"formatter": {
+				"external": {
+					"command": "node",
+					"arguments": [".zed/format-markdown.mjs", "{buffer_path}"]
+				}
+			}
+		},
+		"mdsvex": {
+			"format_on_save": "on",
+			"preferred_line_length": 70,
+			"formatter": {
+				"external": {
+					"command": "node",
+					"arguments": [".zed/format-markdown.mjs", "{buffer_path}"]
+				}
+			}
 		}
 	}
 }

@@ -29,7 +29,9 @@
 						<time>{format(new Date(post.date), 'MMMM d, yyyy')}</time>
 						&bull;
 						<span>{post.reading_time_text}</span>
-						{#if differenceInDays(new Date(), new Date(post.date)) < 31}
+						{#if
+							differenceInDays(new Date(), new Date(post.date)) < 31
+						}
 							<span
 								class="relative -top-0.5 ml-1 badge bg-primary badge-sm text-primary-content hover:bg-secondary hover:text-secondary-content"
 							>

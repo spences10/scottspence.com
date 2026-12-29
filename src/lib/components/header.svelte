@@ -44,10 +44,12 @@
 			<button
 				onclick={toggle_meow}
 				class="text-2xl"
-				aria-label={is_meowed
-					? 'Disable meow mode'
-					: 'Enable meow mode'}>🐱</button
+				aria-label={
+					is_meowed ? 'Disable meow mode' : 'Enable meow mode'
+				}
 			>
+				🐱
+			</button>
 			<ThemeSelect />
 		</div>
 	</div>

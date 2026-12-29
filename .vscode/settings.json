@@ -6,7 +6,15 @@
 		"editor.defaultFormatter": "oxc.oxc-vscode",
 		"editor.formatOnSave": true
 	},
+	"[pfm]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true
+	},
 	"files.associations": {
-		"*.css": "tailwindcss"
+		"*.css": "tailwindcss",
+		"**/posts/*.md": "pfm",
+		"**/newsletter/*.md": "pfm",
+		"**/newsletter/README.md": "markdown",
+		"**/copy/*.md": "pfm"
 	}
 }

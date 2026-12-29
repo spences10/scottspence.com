@@ -48,27 +48,30 @@
 	<figcaption class="mb-2 font-semibold">
 		Share of my follow-ups to each provider
 	</figcaption>
-	<label class="flex flex-wrap items-center gap-2 text-sm"
-		>Recorded period
+	<label class="flex flex-wrap items-center gap-2 text-sm">
+		Recorded period
 		<select
 			class="select-bordered select max-w-full"
 			bind:value={index}
 		>
-			{#each windows as window, i (window.label)}<option value={i}
-					>{window.label}</option
-				>{/each}
+			{#each windows as window, i (window.label)}
+				<option value={i}>{window.label}</option>
+			{/each}
 		</select>
 	</label>
 	<div class="mt-3 flex flex-wrap gap-x-4 text-sm" aria-live="polite">
-		{#each providers as p (p.key)}<span
-				class="inline-flex items-center gap-1"
-				><span
+		{#each providers as p (p.key)}
+			<span class="inline-flex items-center gap-1">
+				<span
 					class="size-3 rounded-sm"
 					style:background-color={p.color}
-				></span>{p.label}: {period[p.key][0]
+				></span
+				>{p.label}:
+				{period[p.key][0]
 					? `${period[p.key][0].toLocaleString('en-GB')} replies`
-					: 'no coverage'}</span
-			>{/each}
+					: 'no coverage'}
+			</span>
+		{/each}
 	</div>
 	<SeriesBars
 		rows={data}
@@ -85,21 +88,27 @@
 		Counts and percentages for this period
 	</h3>
 	<table class="mt-2 w-full text-left text-sm">
-		<thead
-			><tr
-				><th scope="col">Measure</th>{#each providers as p (p.key)}<th
-						scope="col">{p.label}</th
-					>{/each}</tr
-			></thead
-		><tbody>
-			{#each data as row, i (row.label)}<tr
-					><th scope="row">{row.label}</th
-					>{#each providers as p (p.key)}<td
-							>{row[p.key] == null
+		<thead>
+			<tr>
+				<th scope="col">Measure</th>
+				{#each providers as p (p.key)}
+					<th scope="col">{p.label}</th>
+				{/each}
+			</tr>
+		</thead>
+		<tbody>
+			{#each data as row, i (row.label)}
+				<tr>
+					<th scope="row">{row.label}</th>
+					{#each providers as p (p.key)}
+						<td>
+							{row[p.key] == null
 								? 'No coverage'
-								: `${period[p.key][i + 1]} (${row[p.key]}%)`}</td
-						>{/each}</tr
-				>{/each}
+								: `${period[p.key][i + 1]} (${row[p.key]}%)`}
+						</td>
+					{/each}
+				</tr>
+			{/each}
 		</tbody>
 	</table>
 </figure>

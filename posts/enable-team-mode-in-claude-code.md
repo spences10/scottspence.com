@@ -5,11 +5,11 @@ tags: ['claude', 'claude-code', 'guide', 'orchestration']
 is_private: false
 ---
 
-<script>
+<script lang="ts">
   import { Banner } from '#lib/components/index.js'
 
   const options = {
-    type: 'info',
+    type: 'info' as const,
     message: `Team mode coordinates agents in your terminal.
       <a href="https://svortie.com" target="_blank" rel="noopener noreferrer">
       Svortie</a> does it in the cloud. Scheduled workflows, isolated
@@ -86,7 +86,7 @@ support tmux pane splitting). Works fine. It can also be set in
 
 ## Permission mode
 
-I initially tried the **Delegate Mode** but was getting permission
+I initially tried the *Delegate Mode* but was getting permission
 issues, if you don't live your life in YOLO mode
 (`--dangerously-skip-permissions`) then this will happen.
 

@@ -41,7 +41,7 @@
 	};
 
 	// centre the active chip in the horizontally scrolling row
-	const keep_chip_in_view = (chip: HTMLElement) => {
+	const centre_chip = (chip: HTMLElement) => {
 		const row = chip.closest('ul');
 		if (!row) return;
 		row.scrollTo({
@@ -57,7 +57,7 @@
 			const chip = row.querySelector<HTMLElement>(
 				'li:has([aria-current])',
 			);
-			if (chip) keep_chip_in_view(chip);
+			if (chip) centre_chip(chip);
 		});
 		observer.observe(row);
 		return () => observer.disconnect();
@@ -83,9 +83,9 @@
 							class="transition hover:text-primary aria-[current]:text-primary"
 							href={heading.href}
 							{@attach active_href === heading.href && keep_in_view}
-							aria-current={active_href === heading.href
-								? 'location'
-								: undefined}
+							aria-current={
+								active_href === heading.href ? 'location' : undefined
+							}
 						>
 							{heading.label}
 						</a>
@@ -110,8 +110,7 @@
 				{#each headings as heading (heading.href)}
 					<li
 						class="shrink-0"
-						{@attach active_href === heading.href &&
-							keep_chip_in_view}
+						{@attach active_href === heading.href && centre_chip}
 					>
 						<a
 							class="btn rounded-box font-normal btn-sm {active_href ===
@@ -119,9 +118,9 @@
 								? 'btn-primary'
 								: 'btn-ghost'}"
 							href={heading.href}
-							aria-current={active_href === heading.href
-								? 'location'
-								: undefined}
+							aria-current={
+								active_href === heading.href ? 'location' : undefined
+							}
 						>
 							{heading.label}
 						</a>

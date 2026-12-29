@@ -40,9 +40,11 @@
 						<link.icon
 							height="20"
 							width="20"
-							classes={is_active(link.href)
-								? 'text-secondary'
-								: 'text-base-content'}
+							classes={
+								is_active(link.href)
+									? 'text-secondary'
+									: 'text-base-content'
+							}
 						/>
 					</span>
 					<span class="inline-block align-text-bottom">

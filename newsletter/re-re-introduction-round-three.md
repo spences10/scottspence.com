@@ -12,8 +12,8 @@ point. Firstly, thanks! Secondly, I've migrated everything from
 Buttondown over to Resend. I wanted to reach out to tell you this
 before I start sending the regular newsletter.
 
-So, **if you're not interested in receiving these emails from me
-anymore, absolutely no worries.** There's an unsubscribe link at the
+So, *if you're not interested in receiving these emails from me
+anymore, absolutely no worries.* There's an unsubscribe link at the
 bottom of every email.
 
 Still here? Brilliant!
@@ -25,7 +25,7 @@ really sort that newsletter out" whilst never actually sorting it out.
 This fresh start with Resend is me properly committing to keeping you
 in the loop (again 😅).
 
-**What you can expect:**
+*What you can expect:*
 
 I write about web development stuff – mainly SvelteKit, TypeScript,
 and whatever tech problems I'm currently solving (or creating for

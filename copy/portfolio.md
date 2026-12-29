@@ -17,6 +17,7 @@
 </Small>
 
 <!-- prettier-ignore -->
+
 I'm Scott, a UK-based product engineer and Svelte consultant with <DateDistance date='2018-03-18' /> of commercial web development experience.
 Through [OES Technology](https://oestechnology.co.uk), I take products
 from prototype to production and leave codebases that coding agents
@@ -28,18 +29,18 @@ private, so it's described without names.
 April-September 2026
 
 As lead engineer, working solo for the first two months, I took a
-clickable prototype to **production in the client's private Azure
-network in six weeks**, built to support roughly $20m in business:
+clickable prototype to *production in the client's private Azure
+network in six weeks*, built to support roughly $20m in business:
 submission intake, document extraction, rules, quoting, and audit
 history.
 
 - Built the monorepo, web app, worker, rules, database, and domain
   packages
-- After handover, the team raised underwriting capacity by **more than
-  130% in one week**, through underwriting rules and configuration
+- After handover, the team raised underwriting capacity by *more than
+  130% in one week*, through underwriting rules and configuration
   alone. My architecture checks kept the change inside the layers
-  built for it, and the team **kept and extended them**. A **second
-  product** has since adopted them.
+  built for it, and the team *kept and extended them*. A *second
+  product* has since adopted them.
 - The docs search I built for the agents became its own tool,
   [wiki0](#wiki0)
 - Handover is a verified export: the end client gets exactly the
@@ -53,13 +54,13 @@ history.
 August-September 2026
 
 A letting agent files a damage claim, the tenant responds item by
-item, and an adjuster decides what's paid. I took it **from spec to
-production in about five weeks**, on a live platform I'd maintained
+item, and an adjuster decides what's paid. I took it *from spec to
+production in about five weeks*, on a live platform I'd maintained
 since March.
 
-- Mobile-only video evidence that won't record without a **location
-  fix accurate to 250 metres**; the adjuster sees whether each video
-  was **filmed at the property**
+- Mobile-only video evidence that won't record without a *location
+  fix accurate to 250 metres*; the adjuster sees whether each video
+  was *filmed at the property*
 - Every video is transcribed, so the adjuster can read along while
   reviewing
 - Tenants accept or dispute each item with their own evidence; the
@@ -78,7 +79,7 @@ foundations and set up its infrastructure.
 - Moved off Prisma to plain PostgreSQL with versioned SQL migrations
   and Valibot-validated remote functions
 - Replaced Auth.js, which has been sunset, with Better Auth
-- Set up their AWS with Terraform: **staging and production** on ECS
+- Set up their AWS with Terraform: *staging and production* on ECS
   with a deploy pipeline to both, DNS and certificates for their
   domain, and SES for email
 
@@ -88,12 +89,12 @@ foundations and set up its infrastructure.
 
 June-September 2026
 
-Speed was the brief. I turned a click-through prototype into a **live
-production app in under two weeks**, and it has **taken real customer
-orders since July**.
+Speed was the brief. I turned a click-through prototype into a *live
+production app in under two weeks*, and it has *taken real customer
+orders since July*.
 
-- Hardened it after launch with **more than 120 tests** and **no known
-  dependency vulnerabilities**
+- Hardened it after launch with *more than 120 tests* and *no known
+  dependency vulnerabilities*
 
 ---
 
@@ -103,10 +104,10 @@ September 2023-February 2026
 
 I led 12 developers across two product teams at XtendOps.
 
-- Built the agent runtime that **reduced average handle time by 40%**
+- Built the agent runtime that *reduced average handle time by 40%*
   through skill-based routing across chat, email, and SMS
 - Led the Svelte 5 migration off a shared Svelte 4 component package,
-  so **four applications could ship independently**
+  so *four applications could ship independently*
 - The consistent Svelte 5 patterns gave Claude Code the right examples
   to follow, so old habits stopped creeping back into new code
 - Built [Sveltest](#sveltest) to give the team, and their coding
@@ -126,7 +127,7 @@ I used it to build every client project on this page. When a client
 task needed something my agent couldn't do yet, I built that feature
 into my-pi first.
 
-**Key Features:**
+*Key Features:*
 
 - Pi-native CLI with interactive TUI, print mode, JSON mode, RPC mode,
   and a programmable runtime
@@ -141,7 +142,7 @@ into my-pi first.
 - Team mode for local RPC teammate orchestration with tasks and
   mailboxes
 
-**Tech Stack:** TypeScript, Pi, SQLite, MCP, LSP, pnpm
+*Tech Stack:* TypeScript, Pi, SQLite, MCP, LSP, pnpm
 
 [Visit my-pi](https://my-pi.dev) |
 [View Source](https://github.com/spences10/my-pi) |
@@ -163,7 +164,7 @@ rewrites your files.
 It grew out of the docs search I built for the
 [reinsurance platform](#reinsurance-underwriting-platform).
 
-**Key Features:**
+*Key Features:*
 
 - Ranks current, authoritative docs first; superseded docs rank low
   and point to their replacement
@@ -173,7 +174,7 @@ It grew out of the docs search I built for the
 - An MCP server (`@wiki0/mcp`) that gives agents the same operations
   as tools
 
-**Tech Stack:** TypeScript, node:sqlite, SQLite FTS5, MCP, SvelteKit
+*Tech Stack:* TypeScript, node:sqlite, SQLite FTS5, MCP, SvelteKit
 
 [Visit wiki0](https://wiki0.app) |
 [View Source](https://github.com/spences10/wiki0) |
@@ -192,7 +193,7 @@ histories from one local archive, so you can recover a decision, find
 a command that worked, or give your current agent the context to pick
 up earlier work.
 
-**Key Features:**
+*Key Features:*
 
 - One search across agents, without remembering which one you used
 - Read the conversation around a match and the original tool output
@@ -218,7 +219,7 @@ and schedule to build for you.
 I built the whole product myself: auth, billing, sandboxing, and
 multi-provider AI.
 
-**Key Features:**
+*Key Features:*
 
 - Describe what you need and Svortie builds the agents, workflow, and
   schedule
@@ -227,7 +228,7 @@ multi-provider AI.
 - Each run is isolated in a Daytona sandbox, with live log streaming
 - Credits charged from each run's actual cost, through Polar
 
-**Tech Stack:** SvelteKit 3, Svelte 5, TypeScript, node:sqlite,
+*Tech Stack:* SvelteKit 3, Svelte 5, TypeScript, node:sqlite,
 Tailwind CSS, shadcn-svelte, Better Auth, Daytona, Polar, valibot
 
 [Visit Svortie](https://svortie.com)
@@ -246,7 +247,7 @@ alongside my post on
 [migrating from @testing-library/svelte to vitest-browser-svelte](/posts/migrating-from-testing-library-svelte-to-vitest-browser-svelte),
 and it's now a public testing resource for the wider Svelte community.
 
-**Key Features:**
+*Key Features:*
 
 - Testing documentation and working examples using
   vitest-browser-svelte in a real browser
@@ -256,7 +257,7 @@ and it's now a public testing resource for the wider Svelte community.
   objects, and TypeScript contracts
 - Patterns taken from production Svelte 5 apps
 
-**Tech Stack:** SvelteKit, TypeScript, Vitest, vitest-browser-svelte,
+*Tech Stack:* SvelteKit, TypeScript, Vitest, vitest-browser-svelte,
 Playwright, TailwindCSS, daisyUI
 
 [Visit Sveltest](https://sveltest.dev) |
@@ -269,15 +270,15 @@ Playwright, TailwindCSS, daisyUI
 I've built 21 MCP servers and tools since January 2025. On 25
 September 2026 they had more than 1,400 GitHub stars, 260 forks, and
 11,000 npm downloads a month. The numbers change, so the [repository
-list] is the source of truth.
+list](https://github.com/spences10?tab=repositories&q=mcp) is the source of truth.
 
 Most were experiments, or tools to fill a gap that models and agent
 clients have since closed. Two are still in daily use:
 
-- **Omnisearch** provides one interface for web search, AI answers,
+- *Omnisearch* provides one interface for web search, AI answers,
   and content extraction across several providers.
   [View the repository](https://github.com/spences10/mcp-omnisearch).
-- **SQLite Tools** separates read-only, write, schema, and transaction
+- *SQLite Tools* separates read-only, write, schema, and transaction
   operations for safer SQLite access.
   [View the repository](https://github.com/spences10/mcp-sqlite-tools).
 
@@ -288,8 +289,6 @@ MCP servers and skills in one configuration that works across
 coding-agent clients.
 
 [Explore all MCP repositories](https://github.com/spences10?tab=repositories&q=mcp)
-
-[repository list]: https://github.com/spences10?tab=repositories&q=mcp
 
 ---
 
@@ -303,7 +302,7 @@ StackBlitz, and more. Give a component an ID or a link and it handles
 the rest. I started it in 2021, and it has around 6,800 npm downloads
 a month.
 
-**Key Features:**
+*Key Features:*
 
 - Embeds load as they get close to the viewport
 - Works in Markdown with mdsvex
@@ -325,8 +324,8 @@ Svelte + Head = Svead. Every page needs the same set of head tags:
 title, description, canonical link, Open Graph, and Twitter card. Miss
 one and a shared link shows up as a bare URL. Svead is two components:
 
-- **Head** takes one config object and writes the lot
-- **SchemaOrg** adds typed structured data for articles, products,
+- *Head* takes one config object and writes the lot
+- *SchemaOrg* adds typed structured data for articles, products,
   FAQs, events, breadcrumbs, and more, so a schema mistake fails at
   build time instead of weeks later in search results
 
@@ -349,7 +348,7 @@ visitors were software: visitors on months-old Chrome or Firefox
 mostly arrived with no referrer, while those on current browsers
 mostly came from search or a link.
 
-**Tech Stack:** SvelteKit, SQLite, LayerChart
+*Tech Stack:* SvelteKit, SQLite, LayerChart
 
 [View the stats](/stats)
 
@@ -357,10 +356,10 @@ mostly came from search or a link.
 
 ## Community involvement
 
-- **Svelte Ambassador**: recognised by the Svelte team
-- **Svelte Society London**: co-founder and co-organiser
-- **Technical writing**: more than 240 public engineering articles
-- **Speaking**: conference talks, workshops, podcasts, and community
+- *Svelte Ambassador*: recognised by the Svelte team
+- *Svelte Society London*: co-founder and co-organiser
+- *Technical writing*: more than 240 public engineering articles
+- *Speaking*: conference talks, workshops, podcasts, and community
   events about AI engineering, coding agents, Svelte, and SvelteKit
 
 ---
@@ -386,10 +385,10 @@ For product engineering, coding-agent infrastructure, Svelte
 consulting, workshops, or speaking, use the [contact](/contact) form.
 My main public profiles are:
 
-- **GitHub**: [@spences10](https://github.com/spences10)
-- **Bluesky**:
+- *GitHub*: [@spences10](https://github.com/spences10)
+- *Bluesky*:
   [@scottspence.dev](https://bsky.app/profile/scottspence.dev)
-- **YouTube**:
+- *YouTube*:
   [Scott Spence Please](https://youtube.com/scottspenceplease)
 
 ---

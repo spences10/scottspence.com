@@ -18,7 +18,7 @@ where everything lives, because the Coolify bit is easy to miss.
 
 The app listens on port 5555 inside its container. The plan:
 
-1. Publish that port on the server's **localhost only**.
+1. Publish that port on the server's *localhost only*.
 2. Have Tailscale forward a tailnet port to that localhost port.
 3. Call the endpoint over the tailnet.
 
@@ -37,8 +37,8 @@ tailscale up --hostname=coolify
 `tailscale up` prints a login URL. Open it, sign in, and the server
 shows up in the Tailscale admin console as `coolify`.
 
-Then in the admin console, go to **Machines**, click the **...** menu
-next to the server and pick **Disable key expiry**. Otherwise the key
+Then in the admin console, go to *Machines*, click the *...* menu
+next to the server and pick *Disable key expiry*. Otherwise the key
 expires and the server drops off the tailnet until you log in again.
 
 I nearly went down the route of ACL tags for this. You don't need
@@ -52,15 +52,15 @@ else.
 This is the bit I'd forget. In Coolify:
 
 1. Open the application.
-2. On the **General** page, scroll to **Internal access** and click
-   **Edit networking**.
-3. In the **Port mappings** field, add:
+2. On the *General* page, scroll to *Internal access* and click
+   *Edit networking*.
+3. In the *Port mappings* field, add:
 
 ```text
 127.0.0.1:3101:5555
 ```
 
-4. Click **Save**, then **Redeploy** the app.
+4. Click *Save*, then *Redeploy* the app.
 
 That's `host_ip:host_port:container_port`. It publishes the
 container's port 5555 as port 3101 on the server, but only on
@@ -126,7 +126,7 @@ A request with a wrong token came back `401 Unauthorized`, which is
 what I wanted to see. The request got all the way to the app and the
 token check ran.
 
-## The gotcha: ADDRESS_HEADER
+## The gotcha: ADDRESS\_HEADER
 
 One of my other apps sits behind the Cloudflare proxy, and it had
 adapter-node's `ADDRESS_HEADER` set to `CF-Connecting-IP` so rate

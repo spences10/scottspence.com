@@ -263,9 +263,8 @@
 					Historical
 				</h2>
 				<p class="text-sm opacity-80">
-					Post traffic by month, {years[0]} to {years[
-						years.length - 1
-					]}. This year is in the stats above.
+					Post traffic by month, {years[0]} to
+					{years[years.length - 1]}. This year is in the stats above.
 				</p>
 			</div>
 
@@ -399,16 +398,17 @@
 					{/if}
 				</dl>
 				<p class="mt-4 text-xs opacity-70">
-					Showing {period_label}{#if previous_selection}, compared
-						with {format_period(previous_selection)}{/if}. Visitors
-					are counted per post per month.
+					Showing {period_label}{#if previous_selection}
+						, compared with {format_period(previous_selection)}
+					{/if}. Visitors are counted per post per month.
 				</p>
 			</div>
 
 			<!-- Skyline: every month as a tower -->
 			<div class="rounded-box bg-base-200 p-4 sm:p-6">
 				<h3 class="sr-only">
-					{metric === 'views' ? 'Views' : 'Visitors'} by month and year
+					{metric === 'views' ? 'Views' : 'Visitors'} by month and
+					year
 				</h3>
 				{#if mounted}
 					<HistoricalSkyline
@@ -430,8 +430,8 @@
 					<div class="mt-2 overflow-x-auto">
 						<table class="table table-xs">
 							<caption class="sr-only">
-								{metric === 'views' ? 'Views' : 'Visitors'} by month and
-								year
+								{metric === 'views' ? 'Views' : 'Visitors'}
+								by month and year
 							</caption>
 							<thead>
 								<tr>
@@ -446,7 +446,9 @@
 									<tr>
 										<th scope="row">{year}</th>
 										{#each month_labels as label, index (label)}
-											{@const cell = cell_for(year, index + 1)}
+											{const cell = $derived(
+												cell_for(year, index + 1),
+											)}
 											<td class="text-right tabular-nums">
 												{cell ? number_crunch(cell[metric]) : '–'}
 											</td>
@@ -474,8 +476,8 @@
 						</span>
 					</div>
 					{#if listed_posts.length > 0}
-						{@const max_value = Math.max(
-							...listed_posts.map((post) => post[metric]),
+						{const max_value = $derived(
+							Math.max(...listed_posts.map((post) => post[metric])),
 						)}
 						<ol
 							onpointerover={highlight_row}
@@ -487,12 +489,14 @@
 								<StatRowMulti
 									label={post.title}
 									prefix={`${index + 1}`}
-									previous={previous_posts
-										? (previous_posts[post.slug] ?? {
-												views: 0,
-												visitors: 0,
-											})
-										: null}
+									previous={
+										previous_posts
+											? (previous_posts[post.slug] ?? {
+													views: 0,
+													visitors: 0,
+												})
+											: null
+									}
 									{format_delta}
 									visitors={post.visitors}
 									views={post.views}
@@ -521,24 +525,30 @@
 				<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 					<div class="mb-1 px-2 text-xs">
 						<h3 class="font-semibold">
-							Top {Math.min(ridge_count, ridges.length)} posts, month by
-							month
+							Top {Math.min(ridge_count, ridges.length)} posts, month
+							by month
 						</h3>
 						<p class="opacity-80">
 							One ridge per post from the list, the top post at the
 							back.
 						</p>
 					</div>
-					{#if mounted && ridges.length > 0 && ridges[0].points.length > 1}
+					{#if
+						mounted &&
+						ridges.length > 0 &&
+						ridges[0].points.length > 1
+					}
 						<PostRidges
 							hint="Drag to turn · hover a ridge or a post in the list"
 							{ridges}
 							{metric}
-							highlighted={ridges.some(
-								(ridge) => ridge.slug === highlighted_post,
-							)
-								? highlighted_post
-								: null}
+							highlighted={
+								ridges.some(
+									(ridge) => ridge.slug === highlighted_post,
+								)
+									? highlighted_post
+									: null
+							}
 						/>
 					{:else}
 						<div class="h-64 sm:h-96"></div>

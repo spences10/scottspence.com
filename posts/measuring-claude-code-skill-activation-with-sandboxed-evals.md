@@ -104,7 +104,7 @@ the skills and hooks already set up. The harness:
 3. Writes the `.claude/settings.json` with the hook wiring
 4. Runs each of the 22 test prompts through `claude -p` with
    `--output-format stream-json`
-5. Parses the JSONL stream for `Skill()` tool_use events
+5. Parses the JSONL stream for `Skill()` tool\_use events
 6. Kills the process after 20 seconds (I only care about whether it
    _activated_ a skill, not the full response)
 
@@ -119,11 +119,11 @@ Same four hooks from the previous post, plus a new one:
 
 | Config          | How it works                                                                                                  |
 | --------------- | ------------------------------------------------------------------------------------------------------------- |
-| **none**        | No hook. Baseline control.                                                                                    |
-| **simple**      | One-line echo: "If the prompt matches skill keywords, use Skill()"                                            |
-| **forced-eval** | Multi-step bash script that tells Claude to evaluate each skill YES/NO then activate                          |
-| **llm-eval**    | Calls Haiku via the API to pre-classify which skills match, then tells Claude to activate those specific ones |
-| **type-prompt** | Native `type: "prompt"` hook (built into Claude Code's hook system) with similar instructions to forced-eval  |
+| *none* | No hook. Baseline control.                                                                                    |
+| *simple* | One-line echo: "If the prompt matches skill keywords, use Skill()"                                            |
+| *forced-eval* | Multi-step bash script that tells Claude to evaluate each skill YES/NO then activate                          |
+| *llm-eval* | Calls Haiku via the API to pre-classify which skills match, then tells Claude to activate those specific ones |
+| *type-prompt* | Native `type: "prompt"` hook (built into Claude Code's hook system) with similar instructions to forced-eval  |
 
 The `type-prompt` config is new. Instead of a shell script that echoes
 text, it uses Claude Code's native prompt hook type (apparently). This
@@ -277,7 +277,7 @@ The harness runs from a TypeScript orchestrator using the
 4. Upload a monitor script that wraps `claude -p`
 5. For each of the 22 test cases, run the monitor script with the
    query
-6. Parse JSONL stdout for Skill tool_use events
+6. Parse JSONL stdout for Skill tool\_use events
 7. Aggregate results and tear down the sandbox
 
 The monitor script is minimal:
@@ -300,7 +300,7 @@ depending on timing.
 
 ## What it cost
 
-Total spend across all runs: **$5.59**.
+Total spend across all runs: *$5.59*.
 
 | Model             | Cost  | What for                                  |
 | ----------------- | ----- | ----------------------------------------- |
@@ -330,9 +330,9 @@ concept without the keyword and it falls over.
 
 | Prompt style        | Example                                  | Baseline activation |
 | ------------------- | ---------------------------------------- | ------------------- |
-| Has keyword         | "How do I use $state in Svelte 5?"       | ~100%               |
-| Generic phrasing    | "How do form actions work in SvelteKit?" | ~20-40%             |
-| Indirect/conceptual | "My component re-renders too much"       | ~0%                 |
+| Has keyword         | "How do I use $state in Svelte 5?"       | \~100% |
+| Generic phrasing    | "How do form actions work in SvelteKit?" | \~20-40% |
+| Indirect/conceptual | "My component re-renders too much"       | \~0% |
 
 The most unreliable test cases (missed 80%+ without hooks) were things
 like `$derived`, `$effect`, `bindable props`, `load function`,
@@ -358,14 +358,14 @@ If you're on Sonnet 4.5 and your prompts are straightforward,
 honestly? You might not need a hook at all. The baseline is around 50%
 and climbing with each model release.
 
-If you want reliability, **forced-eval is the winner**. It hits 100%
+If you want reliability, *forced-eval is the winner*. It hits 100%
 on standard prompts across both runs, and it's the only hook that
 correctly avoids false positives on non-matching queries. Zero
 hallucinated skill activations. No API key required. The only downside
 is it's slightly slower because Claude has to evaluate each skill in
 its response.
 
-**llm-eval** is faster (6.4s vs 10.7s) and equally perfect on standard
+*llm-eval* is faster (6.4s vs 10.7s) and equally perfect on standard
 prompts, but it hallucinates on edge cases. If a query doesn't match
 any skill, llm-eval will still recommend one 80% of the time. That's
 fine if all your prompts are squarely within your skill domains. If
@@ -385,8 +385,8 @@ The difference shows up on edge cases. forced-eval's commitment
 mechanism (evaluate, commit, activate) gives it perfect precision:
 zero false positives on non-matching queries. llm-eval is faster but
 hallucinates skill recommendations when nothing matches. For that
-reason, **forced-eval is my recommendation**. No API key, no external
+reason, *forced-eval is my recommendation*. No API key, no external
 dependencies, 100% activation, zero false positives.
 
-The whole eval cost $5.59 across ~250 Claude invocations. Not bad for
+The whole eval cost $5.59 across \~250 Claude invocations. Not bad for
 a proper answer to "which hook actually works?"

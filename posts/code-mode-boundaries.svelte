@@ -371,9 +371,9 @@
 			Which boundaries does each call cross?
 		</h3>
 		<p class="text-pretty">
-			Search once, extract {pages}
-			{pages === 1 ? 'page' : 'pages'}, return short summaries. Pick
-			where the loop runs and watch what crosses each line.
+			Search once, extract {pages} {pages === 1 ? 'page' : 'pages'},
+			return short summaries. Pick where the loop runs and watch what
+			crosses each line.
 		</p>
 	</header>
 
@@ -381,7 +381,7 @@
 		<legend class="sr-only">Where the loop runs</legend>
 		<div class="modes" role="presentation">
 			{#each modes as m (m.id)}
-				<label class="mode" class:selected={mode === m.id}>
+				<label class={['mode', { selected: mode === m.id }]}>
 					<input
 						class="sr-only"
 						type="radio"
@@ -390,9 +390,9 @@
 						bind:group={mode}
 					/>
 					<span class="font-semibold">{m.name}</span>
-					<span class="text-sm opacity-75"
-						>Loop runs in {nodes[m.runs_at].name}</span
-					>
+					<span class="text-sm opacity-75">
+						Loop runs in {nodes[m.runs_at].name}
+					</span>
 				</label>
 			{/each}
 		</div>
@@ -408,9 +408,13 @@
 	>
 		{#each nodes as node, i (node.id)}
 			<div
-				class="node"
-				class:runs={current_mode.runs_at === i}
-				class:busy={busy_nodes.has(i)}
+				class={[
+					'node',
+					{
+						runs: current_mode.runs_at === i,
+						busy: busy_nodes.has(i),
+					},
+				]}
 			>
 				{#if current_mode.runs_at === i}
 					<div class="runs-badge">
@@ -423,8 +427,12 @@
 			{#if i < 3}
 				<div class="wire" data-wire={i}>
 					<div class="line"></div>
-					{#each active.filter((p) => p.wire === i) as p (p.start + p.kind + p.dir)}
-						{@const prog = Math.min(1, now - p.start)}
+					{#each
+						active.filter((p) => p.wire === i) as p (p.start +
+						p.kind +
+						p.dir)
+					}
+						{const prog = $derived(Math.min(1, now - p.start))}
 						<span
 							class="packet"
 							data-kind={p.kind}
@@ -435,9 +443,9 @@
 					{/each}
 					<div class="tally tabular-nums">
 						<span class="text-lg font-semibold">{crossed[i]}</span>
-						<span class="text-xs opacity-75"
-							>{crossed[i] === 1 ? 'crossing' : 'crossings'}</span
-						>
+						<span class="text-xs opacity-75">
+							{crossed[i] === 1 ? 'crossing' : 'crossings'}
+						</span>
 					</div>
 				</div>
 			{/if}
@@ -449,11 +457,12 @@
 			class="flex flex-wrap items-baseline justify-between gap-x-4"
 		>
 			<span class="font-medium">In the model’s context</span>
-			<span class="text-sm tabular-nums opacity-75"
-				>{context_raw} full {context_raw === 1 ? 'result' : 'results'} ·
+			<span class="text-sm tabular-nums opacity-75">
+				{context_raw} full
+				{context_raw === 1 ? 'result' : 'results'} ·
 				{context_summary}
-				{context_summary === 1 ? 'summary' : 'summaries'}</span
-			>
+				{context_summary === 1 ? 'summary' : 'summaries'}
+			</span>
 		</div>
 		<div class="context-stack mt-2" aria-hidden="true">
 			{#each context as p, k (k)}
@@ -486,9 +495,9 @@
 		class="caption mt-4 min-h-12 rounded-lg bg-base-200 px-4 py-3"
 		aria-live={stepping ? 'polite' : 'off'}
 	>
-		<span class="font-medium tabular-nums"
-			>Step {Math.min(Math.ceil(now), total)} / {total}</span
-		>
+		<span class="font-medium tabular-nums">
+			Step {Math.min(Math.ceil(now), total)} / {total}
+		</span>
 		· {caption}
 	</p>
 
@@ -522,11 +531,10 @@
 			for="code-mode-boundaries-pages"
 			class="grid gap-2 font-medium"
 		>
-			<span
-				>Pages to extract: <output class="tabular-nums"
-					>{pages}</output
-				></span
-			>
+			<span>
+				Pages to extract:
+				<output class="tabular-nums">{pages}</output>
+			</span>
 			<input
 				class="range w-full range-sm"
 				id="code-mode-boundaries-pages"
@@ -574,10 +582,10 @@
 			</thead>
 			<tbody>
 				{#each comparison as row (row.id)}
-					<tr class:bg-base-200={row.id === mode}>
-						<th scope="row" class="font-medium whitespace-nowrap"
-							>{row.name}</th
-						>
+					<tr class={{ 'bg-base-200': row.id === mode }}>
+						<th scope="row" class="font-medium whitespace-nowrap">
+							{row.name}
+						</th>
 						<td>{row.model_turns}</td>
 						<td>{row.crossings[1]}</td>
 						<td>{row.crossings[2] / 2}</td>
@@ -596,9 +604,9 @@
 	</p>
 
 	<details class="mt-5 border-t border-base-content/20 pt-4">
-		<summary class="min-h-12 cursor-pointer font-medium"
-			>What this simplifies</summary
-		>
+		<summary class="min-h-12 cursor-pointer font-medium">
+			What this simplifies
+		</summary>
 		<ul class="mt-3 grid list-disc gap-3 pl-5 text-sm">
 			<li>
 				A step is one hop across one line. Steps show dependency

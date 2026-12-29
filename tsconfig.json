@@ -4,6 +4,12 @@
 		"sourceMap": true,
 		"strict": true
 	},
-	"include": ["src", "e2e", "*"],
+	"contentMappers": [
+		{
+			"package": "@sveltejs/ts-content-mapper",
+			"include": ["src/**/*", "posts/**/*"]
+		}
+	],
+	"include": ["src", "posts", "e2e", "*"],
 	"exclude": ["src/service-worker"]
 }

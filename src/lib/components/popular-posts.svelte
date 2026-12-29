@@ -12,8 +12,10 @@
 	const popular_posts_query = get_popular_posts();
 </script>
 
-{#await popular_posts_query then popular_posts}
-	{@const posts = popular_posts[selected_period].slice(0, 4)}
+<svelte:boundary>
+	{#snippet pending()}{/snippet}
+	{const popular_posts = $derived(await popular_posts_query)}
+	{const posts = $derived(popular_posts[selected_period].slice(0, 4))}
 	{#if posts.length}
 		<div class="xs:-mx-30 m-0 mb-20 lg:-mx-40">
 			<p class="mb-8 text-xl">
@@ -34,11 +36,12 @@
 					class="select w-40 border border-secondary select-sm"
 				>
 					<option value="popular_posts_daily">Views today</option>
-					<option value="popular_posts_monthly"
-						>Views this month</option
-					>
-					<option value="popular_posts_yearly">Views this year</option
-					>
+					<option value="popular_posts_monthly">
+						Views this month
+					</option>
+					<option value="popular_posts_yearly">
+						Views this year
+					</option>
 				</select>
 			</p>
 
@@ -53,7 +56,8 @@
 							track_click({
 								event_name: `popular post click: ${post.title}`,
 								path: page.url.pathname,
-							})}
+							})
+						}
 						class="h-full"
 					>
 						<aside
@@ -75,4 +79,4 @@
 			</div>
 		</div>
 	{/if}
-{/await}
+</svelte:boundary>
