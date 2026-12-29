@@ -1,4 +1,4 @@
-import { Octokit } from '@octokit/rest';
+import { request } from '@octokit/request';
 
 export interface DateRange {
 	from: Date;
@@ -74,7 +74,11 @@ export async function fetch_github_activity(
 	token: string,
 	date_range?: DateRange,
 ): Promise<GitHubActivity> {
-	const octokit = new Octokit({ auth: token });
+	// Octokit strips a `token ` or `bearer ` prefix before sending.
+	const auth_token = token.replace(/^(token|bearer) +/i, '');
+	const github = request.defaults({
+		headers: { authorization: `Bearer ${auth_token}` },
+	});
 
 	const range = date_range || get_default_date_range();
 	const from_iso = range.from.toISOString();
@@ -89,7 +93,7 @@ export async function fetch_github_activity(
 	);
 
 	// Get authenticated user info
-	const { data: user } = await octokit.rest.users.getAuthenticated();
+	const { data: user } = await github('GET /user');
 	const username = user.login;
 
 	console.log(`Fetching activity for user: ${username}`);
@@ -114,7 +118,10 @@ export async function fetch_github_activity(
 
 		try {
 			const [owner, repo] = repo_full_name.split('/');
-			const { data } = await octokit.rest.repos.get({ owner, repo });
+			const { data } = await github('GET /repos/{owner}/{repo}', {
+				owner,
+				repo,
+			});
 			repo_privacy_cache.set(repo_full_name, data.private);
 			return data.private;
 		} catch (error) {
@@ -132,13 +139,15 @@ export async function fetch_github_activity(
 		// Search commits across ALL repos (including orgs) - much faster!
 		console.log('Searching commits...');
 		const commit_query = `author:${username} author-date:${from_date}..${to_date}`;
-		const { data: commit_results } =
-			await octokit.rest.search.commits({
+		const { data: commit_results } = await github(
+			'GET /search/commits',
+			{
 				q: commit_query,
 				per_page: 100,
 				sort: 'author-date',
 				order: 'desc',
-			});
+			},
+		);
 
 		for (const item of commit_results.items) {
 			const repo_name = item.repository.full_name;
@@ -158,7 +167,7 @@ export async function fetch_github_activity(
 		// Search PRs across ALL repos
 		console.log('Searching pull requests...');
 		const pr_query = `author:${username} created:${from_date}..${to_date} is:pr`;
-		const pr_response = await octokit.request('GET /search/issues', {
+		const pr_response = await github('GET /search/issues', {
 			q: pr_query,
 			per_page: 100,
 			sort: 'created',
@@ -190,15 +199,12 @@ export async function fetch_github_activity(
 		// Search issues across ALL repos (excluding PRs)
 		console.log('Searching issues...');
 		const issue_query = `author:${username} created:${from_date}..${to_date} is:issue`;
-		const issue_response = await octokit.request(
-			'GET /search/issues',
-			{
-				q: issue_query,
-				per_page: 100,
-				sort: 'created',
-				order: 'desc',
-			},
-		);
+		const issue_response = await github('GET /search/issues', {
+			q: issue_query,
+			per_page: 100,
+			sort: 'created',
+			order: 'desc',
+		});
 		const issue_results = issue_response.data;
 
 		for (const item of issue_results.items) {
@@ -224,20 +230,21 @@ export async function fetch_github_activity(
 
 		// For releases, only fetch from owned repos (can't release to others' repos)
 		console.log('Fetching releases from owned repos...');
-		const { data: repos } =
-			await octokit.rest.repos.listForAuthenticatedUser({
-				sort: 'updated',
-				per_page: 100,
-			});
+		const { data: repos } = await github('GET /user/repos', {
+			sort: 'updated',
+			per_page: 100,
+		});
 
 		for (const repo of repos) {
 			try {
-				const { data: repo_releases } =
-					await octokit.rest.repos.listReleases({
+				const { data: repo_releases } = await github(
+					'GET /repos/{owner}/{repo}/releases',
+					{
 						owner: repo.owner.login,
 						repo: repo.name,
 						per_page: 100,
-					});
+					},
+				);
 
 				// Cache repo privacy
 				repo_privacy_cache.set(repo.full_name, repo.private);
