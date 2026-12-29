@@ -24,6 +24,7 @@ const highlight = create_highlight({
 
 function compile_document(source: string, filename = 'post.md') {
 	return compile_markdown(enrich_metadata(source, filename), {
+		heading_ids: mdsvex_config.heading_ids,
 		parse_plugins: mdsvex_config.parse_plugins,
 		components: [
 			{ specifier: '#lib/markdown/components.ts', names: ['pre'] },

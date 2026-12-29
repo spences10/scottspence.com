@@ -1,53 +1,35 @@
-import GithubSlugger from 'github-slugger';
 import type { MdsvexOptions } from 'mdsvex';
+import { heading_slug } from 'mdsvex/compile';
 import type { Plugin } from 'vite-plus';
 import { highlight_options } from './src/lib/markdown/highlighter.ts';
 import { enrich_metadata } from './src/lib/markdown/metadata.ts';
 
 const extensions = ['.svelte.md', '.md', '.svx'];
-const slugger = new GithubSlugger();
 
 const config = {
+	// Keep the legacy IDs for inline code in headings.
+	heading_ids: {
+		slug: (text: string) =>
+			heading_slug(
+				text
+					.replaceAll('<', '&lt;')
+					.replaceAll('>', '&gt;')
+					.replaceAll('{', '&#123;')
+					.replaceAll('}', '&#125;'),
+			),
+	},
 	extensions,
 	components: '#lib/markdown/components.ts',
 	highlight: highlight_options,
 	parse_plugins: [
 		{
 			sequential: true,
-			// Every prepared document starts with frontmatter. The parser
-			// does not dispatch root handlers, so reset heading IDs here.
-			frontmatter: {
-				parse() {
-					slugger.reset();
-				},
-			},
 			heading: {
 				parse(node) {
-					const link = node.wrap_inner('link');
-					return () => {
-						// Keep existing anchors: 0.x slugged inline-code entities.
-						function heading_text(current = link): string {
-							if (current.type === 'code_span') {
-								return current.text_content
-									.replaceAll('&', '&amp;')
-									.replaceAll('<', '&lt;')
-									.replaceAll('>', '&gt;')
-									.replaceAll('{', '&#123;')
-									.replaceAll('}', '&#125;');
-							}
-							let child = current.first_child;
-							if (!child) return current.text_content;
-							let text = '';
-							while (child) {
-								text += heading_text(child);
-								child = child.next;
-							}
-							return text;
-						}
-						const id = slugger.slug(heading_text());
-						node.attrs.id = id;
-						link.attrs.href = `#${id}`;
-					};
+					const id = node.attrs.id;
+					if (id) {
+						node.wrap_inner('link').attrs.href = `#${id}`;
+					}
 				},
 			},
 			link: {

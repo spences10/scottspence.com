@@ -2,10 +2,10 @@ import { fromHtml } from 'hast-util-from-html';
 import { sanitize } from 'hast-util-sanitize';
 import { toHtml } from 'hast-util-to-html';
 import { toText } from 'hast-util-to-text';
+import { render_html } from 'mdsvex/runtime';
 import path from 'node:path';
 import truncate_html from 'truncate-html';
 import { parse, stringify } from 'yaml';
-import { render_pfm } from './render.ts';
 
 const frontmatter_pattern = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/;
 
@@ -19,7 +19,7 @@ export function enrich_metadata(source: string, filename: string) {
 		? source.slice(frontmatter[0].length)
 		: source;
 	const preview_tree = sanitize(
-		fromHtml(render_pfm(body), { fragment: true }),
+		fromHtml(render_html(body), { fragment: true }),
 	);
 	if (preview_tree.type !== 'root') {
 		throw new Error(`Expected a preview fragment in ${filename}`);

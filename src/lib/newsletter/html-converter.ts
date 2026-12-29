@@ -1,8 +1,8 @@
 import { fromHtml } from 'hast-util-from-html';
 import { defaultSchema, sanitize } from 'hast-util-sanitize';
 import { toHtml } from 'hast-util-to-html';
+import { render_html } from 'mdsvex/runtime';
 import { parse } from 'yaml';
-import { render_pfm } from '../markdown/render.ts';
 
 interface ParsedNewsletter {
 	frontmatter: Record<string, unknown>;
@@ -31,7 +31,7 @@ function parse_markdown(markdown: string): ParsedNewsletter {
  * Convert markdown content to HTML email-safe format
  */
 function markdown_to_html(markdown: string): string {
-	const tree = fromHtml(render_pfm(markdown), { fragment: true });
+	const tree = fromHtml(render_html(markdown), { fragment: true });
 	// Keep authored email styles, but never send scripts or event handlers.
 	return toHtml(
 		sanitize(tree, {
