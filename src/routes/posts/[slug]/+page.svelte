@@ -243,7 +243,9 @@
 					</span>
 				</a>
 			{/each}
-			{#if differenceInDays(new Date(), new Date(data.meta.date)) < 31}
+			{#if
+				differenceInDays(new Date(), new Date(data.meta.date)) < 31
+			}
 				<span
 					class="badge cursor-pointer badge-sm font-bold text-secondary-content shadow-md transition badge-secondary hover:bg-accent hover:text-accent-content"
 				>
@@ -258,11 +260,16 @@
 		<IsPrivateBanner />
 	{/if}
 
-	{#if differenceInYears(new Date(), new Date(data.meta.date)) >= 1 || data.meta.updated}
+	{#if
+		differenceInYears(new Date(), new Date(data.meta.date)) >= 1 ||
+		data.meta.updated
+	}
 		<UpdatedBanner
-			updated={data.meta.updated === undefined
-				? data.meta.date
-				: data.meta.updated}
+			updated={
+				data.meta.updated === undefined
+					? data.meta.date
+					: data.meta.updated
+			}
 			date={data.meta.date}
 		/>
 	{/if}

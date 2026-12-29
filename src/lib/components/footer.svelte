@@ -52,7 +52,8 @@
 					track_click({
 						event_name: link.slug,
 						path: page.url.pathname,
-					})}
+					})
+				}
 				class="link text-primary-content link-hover"
 			>
 				{link.title}
@@ -77,8 +78,8 @@
 <div class="divider m-0 bg-primary divider-secondary"></div>
 <div class="bg-primary p-4 text-primary-content">
 	<p class="text-center">
-		Copyright &copy; 2017 - {`${new Date().getFullYear()}`} - All rights
-		reserved
+		Copyright &copy; 2017 - {`${new Date().getFullYear()}`} - All
+		rights reserved
 		{name}
 	</p>
 </div>

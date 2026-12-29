@@ -101,7 +101,8 @@
 					Popular posts in {current_year}
 				</h2>
 				<p class="text-sm opacity-80">
-					The {top_posts.length} most read posts this year, month by month.
+					The {top_posts.length} most read posts this year, month by
+					month.
 				</p>
 			</div>
 
@@ -141,7 +142,8 @@
 				<div class="mt-2 overflow-x-auto">
 					<table class="table table-xs">
 						<caption class="sr-only">
-							{metric_label} by month for the most read posts of
+							{metric_label}
+							by month for the most read posts of
 							{current_year}
 						</caption>
 						<thead>

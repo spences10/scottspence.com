@@ -246,7 +246,14 @@
 				/>
 				<!-- Back to front: each curtain stands in its own row, so
 				     the farther rows are drawn first -->
-				{#each [...ridges].sort( (a, b) => (matrix ? matrix.d * (context.yScale(a.slug) - context.yScale(b.slug)) : 0) ) as ridge (ridge.slug)}
+				{#each
+					[...ridges].sort((a, b) =>
+						matrix
+							? matrix.d *
+								(context.yScale(a.slug) - context.yScale(b.slug))
+							: 0,
+					) as ridge (ridge.slug)
+				}
 					{@const faded = active !== null && active !== ridge.slug}
 					<LinearGradient stops={fill_stops} vertical>
 						{#snippet children({ gradient })}

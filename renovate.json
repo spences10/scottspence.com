@@ -22,11 +22,7 @@
 		},
 		{
 			"description": "Managed by Vite+'s bundled Vitest version; upgrade through vp migrate, not independent runner or plugin bumps.",
-			"matchPackageNames": [
-				"vitest",
-				"@vitest/browser",
-				"@vitest/browser-playwright"
-			],
+			"matchPackageNames": ["vitest", "@vitest/browser-playwright"],
 			"enabled": false
 		},
 		{

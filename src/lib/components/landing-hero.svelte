@@ -38,7 +38,8 @@
 					here.
 				</p>
 				<p class="mb-5 text-pretty">
-					Check out that massive picture of my <a
+					Check out that massive picture of my
+					<a
 						href="https://www.cockneyrhymingslang.co.uk/slang/boat_race"
 						target="_blank"
 						rel="nofollow noopener noreferrer"
@@ -62,7 +63,8 @@
 						track_click({
 							event_name: 'contact button click',
 							path: page.url.pathname,
-						})}
+						})
+					}
 					class="btn mb-5 w-full rounded-box text-primary-content! shadow-xl btn-md btn-primary hover:text-primary-content lg:btn-lg"
 				>
 					Get in Touch

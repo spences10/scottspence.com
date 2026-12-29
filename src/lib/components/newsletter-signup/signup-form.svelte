@@ -116,9 +116,11 @@
 						</div>
 						<input
 							type="submit"
-							class={$button_disabled
-								? 'loading loading-spinner text-secondary'
-								: 'btn btn-secondary'}
+							class={
+								$button_disabled
+									? 'loading loading-spinner text-secondary'
+									: 'btn btn-secondary'
+							}
 							value="sign me up!"
 							disabled={$button_disabled || !turnstile_token}
 						/>

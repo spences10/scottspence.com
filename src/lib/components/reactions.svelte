@@ -85,9 +85,9 @@
 <div class="all-prose">
 	<p>
 		There's a
-		<a href={resolve('reactions-leaderboard')}
-			>reactions leaderboard</a
-		>
+		<a href={resolve('reactions-leaderboard')}>
+			reactions leaderboard
+		</a>
 		you can check out too.
 	</p>
 </div>

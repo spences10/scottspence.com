@@ -174,7 +174,9 @@
 				)}
 
 				<div role="status">
-					{#if command_palette_state.searching && related.length === 0}
+					{#if
+						command_palette_state.searching && related.length === 0
+					}
 						<div class="p-4 text-center text-base-content/50">
 							Finding related posts...
 						</div>

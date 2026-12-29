@@ -33,9 +33,7 @@
 				{#if pricing_state.is_gbp}
 					<div class="mb-4">
 						<label for="ir35_toggle" class="label">
-							<span class="text-base font-medium">
-								IR35 Status:
-							</span>
+							<span class="text-base font-medium">IR35 Status:</span>
 						</label>
 						<div class="flex items-center gap-3">
 							<span
@@ -59,9 +57,10 @@
 						</div>
 						<p class="mt-1 text-xs text-base-content/60">
 							{#if pricing_state.ir35_inside}
-								Inside IR35: {pricing_state.data.pricing_config
-									.ir35_uplift_pct}% uplift applied to cover
-								employer's NI and tax obligations
+								Inside IR35:
+								{pricing_state.data.pricing_config.ir35_uplift_pct}%
+								uplift applied to cover employer's NI and tax
+								obligations
 							{:else}
 								Outside IR35: standard contractor rate via limited
 								company

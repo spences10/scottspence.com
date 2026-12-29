@@ -253,7 +253,15 @@
 	<div class="flex flex-wrap items-center gap-2">
 		<!-- Period selector -->
 		<div class="join">
-			{#each ['today', 'yesterday', 'week', 'month', 'year'] as period (period)}
+			{#each
+				[
+					'today',
+					'yesterday',
+					'week',
+					'month',
+					'year',
+				] as period (period)
+			}
 				<button
 					class="btn join-item btn-sm {selected_stats_period ===
 					period
@@ -261,7 +269,8 @@
 						: ''}"
 					aria-pressed={selected_stats_period === period}
 					onclick={() =>
-						(selected_stats_period = period as StatsPeriod)}
+						(selected_stats_period = period as StatsPeriod)
+					}
 				>
 					{period_labels[period as StatsPeriod]}
 				</button>
@@ -451,7 +460,10 @@
 					})}.
 				</p>
 			{/if}
-			{#if period_stats.filter_mode === 'bots' && ['week', 'month', 'year'].includes(period_stats.period)}
+			{#if
+				period_stats.filter_mode === 'bots' &&
+				['week', 'month', 'year'].includes(period_stats.period)
+			}
 				<p class="mt-1 text-xs opacity-70">
 					Pages and breakdowns for bots only cover the last 2 days.
 				</p>
@@ -476,7 +488,9 @@
 					<div class="mb-2 flex items-center gap-4 text-xs">
 						<span class="opacity-80">UTC</span>
 						{#if show_chart_3d}
-							{#each [...audiences].reverse() as audience (audience.key)}
+							{#each
+								[...audiences].reverse() as audience (audience.key)
+							}
 								<span class="flex items-center gap-1">
 									<span
 										class="inline-block h-2 w-4 rounded"
@@ -490,7 +504,9 @@
 								role="group"
 								aria-label="Chart metric"
 							>
-								{#each ['views', 'visitors'] as const as metric (metric)}
+								{#each
+									['views', 'visitors'] as const as metric (metric)
+								}
 									<button
 										class="btn join-item capitalize btn-xs {metric_3d !==
 										metric
@@ -513,7 +529,8 @@
 								Visitors
 							</span>
 							<span class="flex items-center gap-1">
-								<span class="inline-block h-2 w-4 rounded bg-primary"
+								<span
+									class="inline-block h-2 w-4 rounded bg-primary"
 								></span>
 								Views
 							</span>
@@ -535,8 +552,10 @@
 						<PeriodChart3d
 							bind:this={chart_3d_ref}
 							series={audience_series}
-							hourly={selected_stats_period === 'today' ||
-								selected_stats_period === 'yesterday'}
+							hourly={
+								selected_stats_period === 'today' ||
+								selected_stats_period === 'yesterday'
+							}
 							raised={view_3d}
 							on_flat={() => (show_chart_3d = false)}
 						/>
@@ -591,7 +610,8 @@
 													: v.toLocaleDateString('en-GB', {
 															day: 'numeric',
 															month: 'short',
-														})}
+														})
+											}
 											classes={{
 												tickLabel:
 													'!stroke-transparent fill-[var(--color-base-content)] opacity-70',
@@ -653,7 +673,10 @@
 													class="text-xs font-medium text-base-content/70"
 												>
 													{#if point}
-														{#if selected_stats_period === 'today' || selected_stats_period === 'yesterday'}
+														{#if
+															selected_stats_period === 'today' ||
+															selected_stats_period === 'yesterday'
+														}
 															{point.date.toLocaleTimeString(
 																'en-GB',
 																{
@@ -713,8 +736,9 @@
 		{#snippet panel_header(title: string, first = 'Visitors')}
 			<div class="mb-1 flex items-center gap-3 px-2 text-xs">
 				<h2 class="flex-1 font-semibold">{title}</h2>
-				<span class="w-14 text-right opacity-80 sm:w-20">{first}</span
-				>
+				<span class="w-14 text-right opacity-80 sm:w-20">
+					{first}
+				</span>
 				<span class="w-14 text-right opacity-80 sm:w-20">Views</span>
 			</div>
 		{/snippet}
@@ -767,9 +791,11 @@
 						{#each page_rows as page}
 							<StatRowMulti
 								label={page.path}
-								previous={pages_tab.id === 'pages'
-									? previous_for(previous?.pages, page.path)
-									: null}
+								previous={
+									pages_tab.id === 'pages'
+										? previous_for(previous?.pages, page.path)
+										: null
+								}
 								{format_delta}
 								visitors={page.visitors}
 								views={page.views}
@@ -817,7 +843,11 @@
 			class:opacity-60={period_loading}
 		>
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.countries.length > 0}
+				{#if
+					show_chart_3d &&
+					mounted &&
+					period_stats.countries.length > 0
+				}
 					<BreakdownTowers
 						title="Countries"
 						rows={period_stats.countries.slice(0, 8).map((c) => ({
@@ -857,7 +887,9 @@
 			</div>
 
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.browsers.length > 0}
+				{#if
+					show_chart_3d && mounted && period_stats.browsers.length > 0
+				}
 					<BreakdownTowers
 						title="Browsers"
 						rows={period_stats.browsers.slice(0, 6).map((b) => ({
@@ -895,7 +927,9 @@
 			</div>
 
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
-				{#if show_chart_3d && mounted && period_stats.devices.length > 0}
+				{#if
+					show_chart_3d && mounted && period_stats.devices.length > 0
+				}
 					<BreakdownTowers
 						title="Devices"
 						rows={period_stats.devices.map((d) => ({
@@ -1009,11 +1043,10 @@
 					{/each}
 				</ul>
 				<p class="mt-2 px-2 text-xs opacity-70">
-					Overall: {engagement_stats.total_clicks} clicks / {number_crunch(
-						engagement_stats.total_human_views,
-					)} views = {engagement_stats.overall_engagement_rate.toFixed(
-						1,
-					)}% engagement
+					Overall: {engagement_stats.total_clicks} clicks /
+					{number_crunch(engagement_stats.total_human_views)} views =
+					{engagement_stats.overall_engagement_rate.toFixed(1)}%
+					engagement
 				</p>
 			</div>
 		{/if}

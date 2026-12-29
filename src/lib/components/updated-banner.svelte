@@ -31,7 +31,7 @@
 					<DateDistance date={new Date(date)} /> ago.
 				</span>
 				If there's anything in here which doesn't make sense,
-				<a class="link" href="/contact"> please get in touch.</a>
+				<a class="link" href="/contact">please get in touch.</a>
 			</span>
 		</div>
 	</div>
@@ -45,15 +45,14 @@
 				Hey! Thanks for stopping by! Just a word of warning, this post
 				is
 				<span class="font-bold italic">
-					<DateDistance date={new Date(date)} /> old, {differenceInYears(
-						new Date(Date.now()),
-						new Date(date),
-					) >= 4
+					<DateDistance date={new Date(date)} /> old,
+					{differenceInYears(new Date(Date.now()), new Date(date)) >=
+					4
 						? 'wow!'
 						: '.'}
 				</span>
-				If there's technical information in here it's more than likely out
-				of date.
+				If there's technical information in here it's more than likely
+				out of date.
 			</span>
 		</div>
 	</div>

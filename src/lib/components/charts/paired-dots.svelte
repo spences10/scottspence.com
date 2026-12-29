@@ -27,7 +27,8 @@
 	class="not-prose"
 	bind:clientWidth={width}
 	role="img"
-	aria-label={title +
+	aria-label={
+		title +
 		' ' +
 		unit +
 		'. ' +
@@ -44,12 +45,11 @@
 					' ' +
 					r.b,
 			)
-			.join('; ')}
+			.join('; ')
+	}
 >
 	<p class="font-semibold">{title}</p>
-	<p class="text-sm">
-		● {first} · ◆ {second} · {unit}
-	</p>
+	<p class="text-sm">● {first} · ◆ {second} · {unit}</p>
 	<Chart
 		axis={false}
 		grid={false}
@@ -97,17 +97,17 @@
 						transform={`rotate(45 ${x(row.b)} ${y})`}
 						fill="var(--color-secondary)"
 					/>
-					<text x={x(row.a)} y={y + 20} text-anchor="middle"
-						>{row.a.toFixed(decimals)}</text
-					>
-					<text x={x(row.b)} y={y + 20} text-anchor="middle"
-						>{row.b.toFixed(decimals)}</text
-					>
+					<text x={x(row.a)} y={y + 20} text-anchor="middle">
+						{row.a.toFixed(decimals)}
+					</text>
+					<text x={x(row.b)} y={y + 20} text-anchor="middle">
+						{row.b.toFixed(decimals)}
+					</text>
 				{/each}
 				<text x={x(0)} y={height - 12}>0</text>
-				<text x={x(max)} y={height - 12} text-anchor="end"
-					>{max} {unit}</text
-				>
+				<text x={x(max)} y={height - 12} text-anchor="end">
+					{max} {unit}
+				</text>
 			</g>
 		{/snippet}
 	</Chart>

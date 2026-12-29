@@ -37,7 +37,8 @@
 				handle_sort_change(
 					(e?.target as HTMLSelectElement)
 						?.value as keyof ReactionEntry,
-				)}
+				)
+			}
 		>
 			<option value="total_count">Total Reactions</option>
 			{#each reactions as reaction}
@@ -78,8 +79,10 @@
 							<span class="text-accent">
 								<span
 									class="-mr-1 text-xs"
-									style="vertical-align: top;">#</span
+									style="vertical-align: top;"
 								>
+									#
+								</span>
 								{page.rank}
 							</span>
 						{/if}

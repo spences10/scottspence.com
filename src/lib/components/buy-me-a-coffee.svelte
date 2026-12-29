@@ -8,6 +8,6 @@
 			src="https://s3.amazonaws.com/appforest_uf/f1638866811059x775730535897205800/buymeacoffee-crypto.png"
 			alt="Buy Me A Coffee"
 			style="height: 60px !important;width: 60px !important;"
-		/></a
-	>
+		/>
+	</a>
 </div>

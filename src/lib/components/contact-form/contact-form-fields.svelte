@@ -75,8 +75,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="name">Name</label
+				for="name"
 			>
+				Name
+			</label>
 			<div class="validator-required validator">
 				<input
 					type="text"
@@ -92,8 +94,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="email">Email</label
+				for="email"
 			>
+				Email
+			</label>
 
 			<div class="validator-email validator-required validator">
 				<input
@@ -112,8 +116,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="reason">Reason</label
+				for="reason"
 			>
+				Reason
+			</label>
 			<div class="validator-required validator">
 				<select
 					id="reason"
@@ -132,8 +138,10 @@
 		<fieldset class="w-full">
 			<label
 				class="label-text text-sm text-primary-content"
-				for="message">Message</label
+				for="message"
 			>
+				Message
+			</label>
 			<div class="validator-required validator">
 				<textarea
 					id="message"

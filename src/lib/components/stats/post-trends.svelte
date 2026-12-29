@@ -243,26 +243,28 @@
 						]}
 						grid={false}
 						padding={chart_padding}
-						annotations={spans_tracking_change
-							? [
-									{
-										type: 'line',
-										x: TRACKING_CHANGE,
-										label: 'New tracking',
-										labelXOffset: 4,
-										labelYOffset: 4,
-										props: {
-											line: {
-												class: 'stroke-base-content/40',
-												dashArray: [2, 2],
-											},
-											label: {
-												class: 'fill-base-content/60 text-xs',
+						annotations={
+							spans_tracking_change
+								? [
+										{
+											type: 'line',
+											x: TRACKING_CHANGE,
+											label: 'New tracking',
+											labelXOffset: 4,
+											labelYOffset: 4,
+											props: {
+												line: {
+													class: 'stroke-base-content/40',
+													dashArray: [2, 2],
+												},
+												label: {
+													class: 'fill-base-content/60 text-xs',
+												},
 											},
 										},
-									},
-								]
-							: []}
+									]
+								: []
+						}
 						props={{
 							xAxis: {
 								format: month_tick,

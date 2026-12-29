@@ -42,12 +42,13 @@
 	{#if legend}
 		<div class="mt-2 flex flex-wrap gap-4 text-sm">
 			{#each series as s (s.key)}
-				<span class="inline-flex items-center gap-1"
-					><span
+				<span class="inline-flex items-center gap-1">
+					<span
 						class="size-3 rounded-sm"
 						style:background-color={s.color}
-					></span>{s.label}</span
-				>
+					></span
+					>{s.label}
+				</span>
 			{/each}
 		</div>
 	{/if}

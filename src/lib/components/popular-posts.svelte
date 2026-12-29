@@ -34,11 +34,12 @@
 					class="select w-40 border border-secondary select-sm"
 				>
 					<option value="popular_posts_daily">Views today</option>
-					<option value="popular_posts_monthly"
-						>Views this month</option
-					>
-					<option value="popular_posts_yearly">Views this year</option
-					>
+					<option value="popular_posts_monthly">
+						Views this month
+					</option>
+					<option value="popular_posts_yearly">
+						Views this year
+					</option>
 				</select>
 			</p>
 
@@ -53,7 +54,8 @@
 							track_click({
 								event_name: `popular post click: ${post.title}`,
 								path: page.url.pathname,
-							})}
+							})
+						}
 						class="h-full"
 					>
 						<aside

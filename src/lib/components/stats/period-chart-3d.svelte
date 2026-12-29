@@ -207,7 +207,8 @@
 							placement="left"
 							format={(key: string) =>
 								shown.current.find((item) => item.key === key)
-									?.label ?? ''}
+									?.label ?? ''
+							}
 							tickLabelProps={{ viewport: true }}
 							classes={{ tickLabel: tick_label }}
 						/>
@@ -219,7 +220,14 @@
 						classes={{ tickLabel: tick_label }}
 					/>
 					<!-- Back to front: each curtain stands in its own row -->
-					{#each [...rows_by_series].sort( (a, b) => (matrix ? matrix.d * (context.yScale(a.key) - context.yScale(b.key)) : 0) ) as item (item.key)}
+					{#each
+						[...rows_by_series].sort((a, b) =>
+							matrix
+								? matrix.d *
+									(context.yScale(a.key) - context.yScale(b.key))
+								: 0,
+						) as item (item.key)
+					}
 						<!-- The flat chart's fill: the colour fading out
 						     towards the floor -->
 						<LinearGradient

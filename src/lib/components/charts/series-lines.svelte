@@ -40,14 +40,16 @@
 >
 	<p class="font-semibold">{title}</p>
 	<div class="flex flex-wrap gap-4 text-sm">
-		{#each series as s (s.key)}<span
-				class="inline-flex items-center gap-1"
-				><span
+		{#each series as s (s.key)}
+			<span class="inline-flex items-center gap-1">
+				<span
 					class="w-5 border-t-2"
 					style:border-color={s.color}
 					style:border-top-style={s.dash ? 'dashed' : 'solid'}
-				></span>{s.label}</span
-			>{/each}
+				></span
+				>{s.label}
+			</span>
+		{/each}
 	</div>
 	<LineChart
 		ssr

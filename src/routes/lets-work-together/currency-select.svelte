@@ -13,7 +13,9 @@
 		class="select w-full rounded-box text-sm select-sm"
 	>
 		<option class="text-base-content" value="GBP">GBP</option>
-		{#each Object.keys(pricing_state.data.exchange_rates || {}) as currency}
+		{#each
+			Object.keys(pricing_state.data.exchange_rates || {}) as currency
+		}
 			<option class="text-base-content" value={currency}>
 				{currency}
 			</option>

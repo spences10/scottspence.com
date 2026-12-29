@@ -63,8 +63,9 @@
 		{#each data as row (row.label)}
 			<tr>
 				<th scope="row" class="whitespace-nowrap">{row.label}</th>
-				<td class="text-right tabular-nums">{row.anthropic ?? '—'}</td
-				>
+				<td class="text-right tabular-nums">
+					{row.anthropic ?? '—'}
+				</td>
 				<td class="text-right tabular-nums">{row.openai ?? '—'}</td>
 			</tr>
 		{/each}

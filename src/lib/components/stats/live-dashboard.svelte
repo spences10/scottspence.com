@@ -44,7 +44,9 @@
 							.map((p) => p.visitors),
 					)}
 					<ul>
-						{#each live_stats.top_paths.slice(0, 5) as page (page.path)}
+						{#each
+							live_stats.top_paths.slice(0, 5) as page (page.path)
+						}
 							<li
 								animate:flip={{ duration }}
 								transition:slide={{ duration }}

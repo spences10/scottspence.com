@@ -28,9 +28,8 @@
 		appearances?
 	</p>
 	<p>
-		You can fill in the contact form here or just send an email to <a
-			href="mailto:contact@scottspence.com">my email address</a
-		>.
+		You can fill in the contact form here or just send an email to
+		<a href="mailto:contact@scottspence.com">my email address</a>.
 	</p>
 	<ContactForm />
 </div>
