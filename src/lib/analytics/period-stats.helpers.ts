@@ -25,6 +25,168 @@ export type PeriodStats = {
 	browsers: { browser: string; views: number; visitors: number }[];
 	devices: { device_type: string; views: number; visitors: number }[];
 	referrers: { referrer: string; views: number; visitors: number }[];
+	previous: PeriodComparison | null;
+	// Only for periods still covered by raw events (today, yesterday)
+	visits: VisitStats | null;
+	// First day the referrer, country, browser and device breakdowns
+	// cover, when that's later than the period start
+	breakdowns_since: string | null;
+};
+
+/**
+ * A visit: one visitor's page views with no gap longer than
+ * VISIT_TIMEOUT_MS between them
+ */
+export type VisitRow = {
+	visitor_hash: string;
+	pages: number;
+	duration_ms: number;
+	entry_path: string;
+	exit_path: string;
+};
+
+export type VisitStats = {
+	visits: number;
+	// Share of visits with a single page view, 0-100
+	bounce_rate: number;
+	// Averaged over visits with more than one page view, since a
+	// single page view has no measurable duration
+	avg_duration_ms: number;
+	// `views` here is the number of visits entering/exiting on the page
+	entry_pages: { path: string; views: number; visitors: number }[];
+	exit_pages: { path: string; views: number; visitors: number }[];
+};
+
+export const VISIT_TIMEOUT_MS = 30 * 60 * 1000;
+
+const rank_visit_pages = (
+	rows: VisitRow[],
+	key: 'entry_path' | 'exit_path',
+	limit: number,
+) => {
+	const pages = new Map<
+		string,
+		{ views: number; visitors: Set<string> }
+	>();
+	for (const row of rows) {
+		const page = pages.get(row[key]) ?? {
+			views: 0,
+			visitors: new Set<string>(),
+		};
+		page.views++;
+		page.visitors.add(row.visitor_hash);
+		pages.set(row[key], page);
+	}
+	return [...pages.entries()]
+		.map(([path, page]) => ({
+			path,
+			views: page.views,
+			visitors: page.visitors.size,
+		}))
+		.sort((a, b) => b.visitors - a.visitors || b.views - a.views)
+		.slice(0, limit);
+};
+
+/**
+ * Summarise visits into bounce rate, time on site and entry/exit pages
+ */
+export const summarise_visits = (
+	rows: VisitRow[],
+	limit = 10,
+): VisitStats => {
+	const engaged = rows.filter((row) => row.pages > 1);
+	return {
+		visits: rows.length,
+		bounce_rate:
+			rows.length > 0
+				? ((rows.length - engaged.length) / rows.length) * 100
+				: 0,
+		avg_duration_ms:
+			engaged.length > 0
+				? engaged.reduce((sum, row) => sum + row.duration_ms, 0) /
+					engaged.length
+				: 0,
+		entry_pages: rank_visit_pages(rows, 'entry_path', limit),
+		exit_pages: rank_visit_pages(rows, 'exit_path', limit),
+	};
+};
+
+/**
+ * Format a duration as mm:ss
+ */
+export const format_duration = (ms: number): string => {
+	const total_seconds = Math.round(Math.abs(ms) / 1000);
+	const minutes = Math.floor(total_seconds / 60);
+	const seconds = total_seconds % 60;
+	return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+};
+
+export type PeriodCounts = { views: number; visitors: number };
+
+/**
+ * Stats for the period before the selected one, keyed for delta lookups
+ * A null total or breakdown means there is nothing comparable to diff
+ */
+export type PeriodComparison = {
+	label: string;
+	views: number | null;
+	unique_visitors: number | null;
+	pages: Record<string, PeriodCounts>;
+	countries: Record<string, PeriodCounts> | null;
+	browsers: Record<string, PeriodCounts> | null;
+	devices: Record<string, PeriodCounts> | null;
+	referrers: Record<string, PeriodCounts> | null;
+	visits: { bounce_rate: number; avg_duration_ms: number } | null;
+};
+
+/**
+ * Turn keyed count rows into a lookup
+ */
+export const to_counts_lookup = (
+	rows: { key: string; views: number; visitors: number }[],
+): Record<string, PeriodCounts> =>
+	Object.fromEntries(
+		rows.map(({ key, views, visitors }) => [
+			key,
+			{ views, visitors },
+		]),
+	);
+
+/**
+ * Change against the previous period, or null when it can't be compared
+ */
+export const get_delta = (
+	current: number,
+	previous: number | null | undefined,
+): number | null => (previous == null ? null : current - previous);
+
+/**
+ * Dates covering the window before one of `days` full days plus today
+ * so far: the `days` dates before `start_date`, plus `day_fraction` of
+ * the date before those. `to_date` is exclusive.
+ */
+export const get_previous_window = (
+	start_date: string,
+	days: number,
+	day_fraction: number,
+): {
+	partial_date: string;
+	partial_weight: number;
+	from_date: string;
+	to_date: string;
+} => {
+	const shift = (offset: number) => {
+		const date = new Date(start_date + 'T00:00:00Z');
+		date.setUTCDate(date.getUTCDate() - offset);
+		return date.toISOString().split('T')[0];
+	};
+	const partial_date = shift(days + 1);
+	return {
+		partial_date,
+		partial_weight: Math.min(Math.max(day_fraction, 0), 1),
+		from_date: partial_date,
+		to_date: start_date,
+	};
 };
 
 /**
@@ -110,6 +272,9 @@ export const format_period_stats = (
 	browsers: { browser: string; views: number; visitors: number }[],
 	devices: { device_type: string; views: number; visitors: number }[],
 	referrers: { referrer: string; views: number; visitors: number }[],
+	previous: PeriodComparison | null = null,
+	visits: VisitStats | null = null,
+	breakdowns_since: string | null = null,
 ): PeriodStats => ({
 	period,
 	period_label: get_period_label(period),
@@ -123,4 +288,7 @@ export const format_period_stats = (
 	browsers,
 	devices,
 	referrers,
+	previous,
+	visits,
+	breakdowns_since,
 });

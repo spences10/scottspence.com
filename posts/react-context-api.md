@@ -18,7 +18,7 @@ Let's use the React Context API to change theme in an app!
 
 This is what it will look like by the end of this post:
 
-![theme switching in react app](https://thepracticaldev.s3.amazonaws.com/i/zmp2k4r128poj1gsws61.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/zmp2k4r128poj1gsws61.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/zmp2k4r128poj1gsws61.mp4" aria-label="theme switching in react app"></video>
 
 ## But first, some *context*! 🤣
 
@@ -35,7 +35,7 @@ out the links provided.
 
 I've previously gone over implementing the React Context API in \[my
 Gatsby blog\] which I documented as I did it; you can see [how that
-went here](https://scottspence.com/posts/react-context-api/).
+went here](https://scottspence.com/posts/react-context-api).
 
 > ### Explain the Context API to me.
 >
@@ -45,7 +45,7 @@ went here](https://scottspence.com/posts/react-context-api/).
 ## What we're doing...
 
 For this post we're going to extend the example we created for
-[styled-components getting started](https://scottspence.com/posts/styled-components/) as it has the majority of the code
+[styled-components getting started](https://medium.com/styled-components/styled-components-getting-started-c9818acbcbbd) as it has the majority of the code
 we'll need to get started with the React Context API.
 
 We're going to extend that example to manage the theme state of the
@@ -94,7 +94,7 @@ use the Context API in an application.
 [Open a React CodeSandbox](https://codesandbox.io/s/new) and add `styled-components` as a
 dependency:
 
-![codesandbox initial](https://thepracticaldev.s3.amazonaws.com/i/d49drafvtvz3ws2br9vs.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/d49drafvtvz3ws2br9vs.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/d49drafvtvz3ws2br9vs.mp4" aria-label="codesandbox initial"></video>
 
 ### File structure
 
@@ -128,13 +128,13 @@ API.
 Here you can see my sketchy typing as I create the directories and add
 in the `App.js` component.
 
-![codesandbox 1](https://thepracticaldev.s3.amazonaws.com/i/oyxpggt00q754iv1azp0.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/oyxpggt00q754iv1azp0.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/oyxpggt00q754iv1azp0.mp4" aria-label="codesandbox 1"></video>
 
 We can then remove the `style.css` file and reference in
 `src/index.js` as we're going to be styling with styled-components 💅
 and then use our `App.js` component:
 
-![codesandbox 2](https://thepracticaldev.s3.amazonaws.com/i/yyne3q36jc0zca2ld89u.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/yyne3q36jc0zca2ld89u.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/yyne3q36jc0zca2ld89u.mp4" aria-label="codesandbox 2"></video>
 
 Ok, so the reason why I have abstracted the `App.js` component out of
 the `src/index.js` file is so that when we come to using the Context
@@ -145,7 +145,7 @@ API we can add it to the highest level in our app, which is
 
 So this isn't really the Create React App, as we're using CodeSandbox
 instead, I have gone over the basic styling used in the
-[styled-components getting started](https://scottspence.com/posts/styled-components/) post so it's time to refer to that
+[styled-components getting started](https://medium.com/styled-components/styled-components-getting-started-c9818acbcbbd) post so it's time to refer to that
 to mimic the styles we need.
 
 That means what we're going to do, rather than go into depth on the
@@ -154,7 +154,7 @@ React App appearance, we're going to re-use components, so there's
 going to be a bit of copy pasting involved now.
 
 The Create React App boilerplate code has one file that we go over
-styling in the [styled-components getting started](https://scottspence.com/posts/styled-components/) post which is the
+styling in the [styled-components getting started](https://medium.com/styled-components/styled-components-getting-started-c9818acbcbbd) post which is the
 `App.js` file, the others are left or deleted, the basic style of
 `App.js` is:
 
@@ -217,7 +217,7 @@ Button
 could be used for layout with CSS Grid or Flexbox, in our case we're
 going to align the text center.
 
-![codesandbox 3](https://thepracticaldev.s3.amazonaws.com/i/uc08zkkf4ay1hq8pkt3w.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/uc08zkkf4ay1hq8pkt3w.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/uc08zkkf4ay1hq8pkt3w.mp4" aria-label="codesandbox 3"></video>
 
 Straightforward enough, right? Now the majority of the rest of the
 components will use the styled-components [`ThemeProvider`](https://www.styled-components.com/docs/advanced#theming) which is
@@ -289,7 +289,7 @@ injectGlobal`
 `;
 ```
 
-![codesandbox 4](https://thepracticaldev.s3.amazonaws.com/i/qnxbteccbaw92jbwsq9c.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/qnxbteccbaw92jbwsq9c.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/qnxbteccbaw92jbwsq9c.mp4" aria-label="codesandbox 4"></video>
 
 Ok, so nothing really happening there apart from setting up the styles
 for use later.
@@ -323,7 +323,7 @@ there won't be any change until the `ThemeProvider` is passed the
 `ThemeProvider` component so that any component encapsulated by the
 `ThemeProvider` is able to receive `theme` props.
 
-![codesandbox 5](https://thepracticaldev.s3.amazonaws.com/i/nuyaw29uoex6qcluf8va.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/nuyaw29uoex6qcluf8va.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/nuyaw29uoex6qcluf8va.mp4" aria-label="codesandbox 5"></video>
 
 `AppTitle` is going to be a h1 so:
 
@@ -366,12 +366,12 @@ const AppLogo = styled.img`
 `;
 ```
 
-![codesandbox 6](https://thepracticaldev.s3.amazonaws.com/i/pxe3fb5zqvprvtjthq5b.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/pxe3fb5zqvprvtjthq5b.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/pxe3fb5zqvprvtjthq5b.mp4" aria-label="codesandbox 6"></video>
 
 ### Shared components
 
 Shared components are covered in the [styled-components getting
-started](https://scottspence.com/posts/styled-components/) guide if you need more information, for this example we're
+started](https://medium.com/styled-components/styled-components-getting-started-c9818acbcbbd) guide if you need more information, for this example we're
 going to bring in the final couple of components as shared ones for
 the `StyledHyperLink` and `Button` in `src/Shared.js` add the
 following:
@@ -432,7 +432,7 @@ export const StyledHyperLink = styled.a`
 
 Then import the components like any other:
 
-![codesandbox 7](https://thepracticaldev.s3.amazonaws.com/i/ipi1kdmy83ieiw6sppog.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/ipi1kdmy83ieiw6sppog.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/ipi1kdmy83ieiw6sppog.mp4" aria-label="codesandbox 7"></video>
 
 The last three components for now, `AppIntro`, `Underline` and
 `StyledHyperLink`:
@@ -458,7 +458,7 @@ const StyledHyperLink = SHL.extend`
 `;
 ```
 
-![codesandbox 8](https://thepracticaldev.s3.amazonaws.com/i/smm6hpg2w71sxm6nf3ln.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/smm6hpg2w71sxm6nf3ln.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/smm6hpg2w71sxm6nf3ln.mp4" aria-label="codesandbox 8"></video>
 
 Add them in under the `AppLogo` styled component and then we can add
 the rest of the components into the `App` function `return`, so, ready
@@ -519,7 +519,7 @@ Sorry for the code wall! Right paste that in under the closing
 `</AppHeader>` tag and we should have the base of what we're going to
 theme!
 
-![codesandbox 9](https://thepracticaldev.s3.amazonaws.com/i/zfcnihvmyvb9my5dn11x.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/zfcnihvmyvb9my5dn11x.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/zfcnihvmyvb9my5dn11x.mp4" aria-label="codesandbox 9"></video>
 
 Ok? How's it looking?
 
@@ -648,11 +648,11 @@ export class SiteThemeProvider extends React.Component {
 
 Ok, it's been a while since I've added a gif, time for another one!
 
-![codesandbox 10](https://thepracticaldev.s3.amazonaws.com/i/n2qbxs7cbf7w5opqcri2.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/n2qbxs7cbf7w5opqcri2.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/n2qbxs7cbf7w5opqcri2.mp4" aria-label="codesandbox 10"></video>
 
 And bring in the `themes` and add state:
 
-![codesandbox 11](https://thepracticaldev.s3.amazonaws.com/i/y6n32p1gshah5ex747mu.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/y6n32p1gshah5ex747mu.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/y6n32p1gshah5ex747mu.mp4" aria-label="codesandbox 11"></video>
 
 Now we can add in a function to the provider to change the theme state
 based on what has been selected via the `handleThemeChange` event
@@ -712,12 +712,12 @@ about to make.
 
 Let's go through adding in the function and adding that to the state:
 
-![codesandbox 12](https://thepracticaldev.s3.amazonaws.com/i/3bh3bwi4ekb24uowvm65.gif)
+<video controls muted loop playsinline preload="none" width="1410" height="844" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/3bh3bwi4ekb24uowvm65.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/3bh3bwi4ekb24uowvm65.mp4" aria-label="codesandbox 12"></video>
 
 And now we can add the theme provider to `src/index.js` so anything
 lower in the dependency tree can access it via a consumer.
 
-![codesandbox 13](https://thepracticaldev.s3.amazonaws.com/i/p8nibx8ecfildi92jscm.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/p8nibx8ecfildi92jscm.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/p8nibx8ecfildi92jscm.mp4" aria-label="codesandbox 13"></video>
 
 ### Add the theme select
 
@@ -786,7 +786,7 @@ const ThemeSelect = (props) => {
 export default ThemeSelect;
 ```
 
-![codesandbox 14](https://thepracticaldev.s3.amazonaws.com/i/43e15llsi8uhlmi1z1ut.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/43e15llsi8uhlmi1z1ut.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/43e15llsi8uhlmi1z1ut.mp4" aria-label="codesandbox 14"></video>
 
 So from this we can list the this themes available to us in the
 `themes` object. But that's it, the function to handle the theme
@@ -827,7 +827,7 @@ const ThemeSelect = props => {
 export default ThemeSelect
 ```
 
-![codesandbox 15](https://thepracticaldev.s3.amazonaws.com/i/1qq4hc2zqa50t0t2vi5v.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/1qq4hc2zqa50t0t2vi5v.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/1qq4hc2zqa50t0t2vi5v.mp4" aria-label="codesandbox 15"></video>
 
 Currently this isn't going to change the theme because we have that
 hardcoded into the styled-components `ThemeProvider`, what we want to
@@ -843,7 +843,7 @@ Then in the `App` component we can import our
 `SiteThemeContext` state and pass that to the styled-components
 `ThemeProvider`.
 
-![codesandbox 16](https://thepracticaldev.s3.amazonaws.com/i/jn5u8bzuvufpa56c9ta7.gif)
+<video controls muted loop playsinline preload="none" width="1512" height="864" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/jn5u8bzuvufpa56c9ta7.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/jn5u8bzuvufpa56c9ta7.mp4" aria-label="codesandbox 16"></video>
 
 ### Want to know more?
 
@@ -851,8 +851,8 @@ As mentioned at the start of this article a great resource is
 [@leighchalliday](https://twitter.com/leighchalliday) and [his YouTube channel](https://www.youtube.com/channel/UCWPY8W-FAZ2HdDiJp2RC_sQ) where you can find his
 [great use case](https://www.youtube.com/watch?v=yzQ_XulhQFw) for the React Context API.
 
-There's also the [React community on spectrum](https://spectrum.chat/react) and [styled-components
-on spectrum](https://spectrum.chat/styled-components).
+There's also the [React community on spectrum](https://web.archive.org/web/20181003010227/https://spectrum.chat/react) and [styled-components
+on spectrum](https://web.archive.org/web/20180928100722/https://spectrum.chat/styled-components).
 
 [Example code](https://codesandbox.io/s/5vl16n5oxp) of the walkthrough is available on [CodeSandbox](https://codesandbox.io).
 

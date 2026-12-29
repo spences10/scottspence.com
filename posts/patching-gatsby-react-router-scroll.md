@@ -9,7 +9,7 @@ This is a very specific issue myself and anyone that uses Gatsby and
 React router for navigating between headers in their Gatsby sites.
 
 The issue has been [documented](https://github.com/gatsbyjs/gatsby/issues/25778) several times now and the advice I
-have followed is to add a [resolutions to my `package.json` file](https://scottspence.com/posts/smooth-scroll-toc-gatsby/#not-scrolling-to-id).
+have followed is to add a [resolutions to my `package.json` file](https://scottspence.com/posts/smooth-scroll-toc-gatsby#not-scrolling-to-id).
 
 <!-- cSpell:ignore lukekarrys -->
 
@@ -20,7 +20,7 @@ I decided to use patch package again after seeing a [comment](https://github.com
 
 ## Fix broken node modules, instantly
 
-I've documented this [in the past](https://scottspence.com/posts/patching-packages/) and I think this is a great way to
+I've documented this [in the past](https://scottspence.com/posts/patching-packages) and I think this is a great way to
 fix the issue yourself until the package maintainer gets round to
 fixing it for everyone else.
 

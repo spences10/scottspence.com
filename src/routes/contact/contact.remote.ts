@@ -1,11 +1,12 @@
 import { command, getRequestEvent } from '$app/server';
+import { get_client_ip } from '#lib/analytics/utils.js';
 import {
 	EMAIL_APP_TO_ADDRESS,
 	RESEND_API_KEY,
 	RESEND_FROM_EMAIL,
 	TURNSTILE_SECRET_KEY,
 } from '$app/env/private';
-import { ratelimit } from '#lib/redis/index.js';
+import { ratelimit } from '#lib/server/rate-limit.js';
 import * as v from 'valibot';
 
 const contact_schema = v.object({
@@ -107,10 +108,7 @@ export const submit_contact = command(
 			data,
 		);
 		const { request } = getRequestEvent();
-		const ip =
-			request.headers.get('x-forwarded-for')?.split(',')[0] ||
-			request.headers.get('x-real-ip') ||
-			'unknown';
+		const ip = get_client_ip(request) ?? 'unknown';
 		console.log('[submit_contact] Client IP:', ip);
 
 		// Verify Turnstile token
@@ -120,7 +118,7 @@ export const submit_contact = command(
 		}
 
 		// Check rate limit
-		const rate_limit_attempt = await ratelimit.limit(ip);
+		const rate_limit_attempt = ratelimit.limit(ip);
 		console.log(
 			'[submit_contact] Rate limit check:',
 			rate_limit_attempt.success,

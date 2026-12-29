@@ -33,7 +33,7 @@ why you should be using one. The workshop consisted of us defining our
 CMS content model with pen and paper before creating them in the
 GraphCMS UI for use with the Moltin eCommerce API
 
-<Tweet tweetLink="notrab/status/1148587457866358784" />
+<Tweet tweet_link="notrab/status/1148587457866358784" />
 
 ### Technical difficulties
 
@@ -59,12 +59,12 @@ Middlesbrough.
 
 <!-- cSpell:ignore kmelve -->
 
-<Tweet tweetLink="kmelve/status/1148664935305699328" />
+<Tweet tweet_link="kmelve/status/1148664935305699328" />
 
 [@danfascia](https://twitter.com/danfascia) did a great talk on how healthcare tech is benefiting
 from JAMstack methodologies.
 
-<YouTube youTubeId="n1ca0cQAr_4" />
+<YouTube youtube_id="n1ca0cQAr_4" />
 
 ## Wednesday - 2019-07-10
 
@@ -73,7 +73,7 @@ from JAMstack methodologies.
 First up we had some apologies from Phil Hawksworth on behalf of Chris
 Coyer as Chris couldn't make it. We sent him a get well soon message.
 
-<Tweet tweetLink="philhawksworth/status/1148929743342972928" />
+<Tweet tweet_link="philhawksworth/status/1148929743342972928" />
 
 <!-- cSpell:ignore Drasner -->
 
@@ -128,7 +128,7 @@ JAMstack helps me sleep at night!
 Una was super jazzed about Houdini, you could do some pretty neat css
 tricks with it.
 
-[https://extra-css.netlify.com/](https://extra-css.netlify.com/)
+<https://extra-css.netlify.app/>
 
 <!-- cSpell:ignore simona,cotin -->
 
@@ -152,7 +152,7 @@ from multiple servers. Optimize further by only including the
 characters you need. Use css, assets, fonts directly in the HTML to
 eliminate needing additional requests.
 
-Here's the repo: [https://github.com/GoogleChromeLabs/proxx](https://github.com/GoogleChromeLabs/proxx)
+Here's the repo: <https://github.com/GoogleChromeLabs/proxx>
 
 ### Hot!
 
@@ -163,9 +163,9 @@ between talks situated directly in front of the A/C units.
 
 <!-- cSpell:ignore peduarte -->
 
-<Tweet tweetLink="spences10/status/1148927111526268928" />
-<Tweet tweetLink="peduarte/status/1148923305254096896" />
-<Tweet tweetLink="spences10/status/1148914884039577600" />
+<Tweet tweet_link="spences10/status/1148927111526268928" />
+<Tweet tweet_link="peduarte/status/1148923305254096896" />
+<Tweet tweet_link="spences10/status/1148914884039577600" />
 
 ## That's it folks!
 

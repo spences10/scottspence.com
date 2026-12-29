@@ -13,11 +13,8 @@ Buttondown over to Resend. I wanted to reach out to tell you this
 before I start sending the regular newsletter.
 
 So, *if you're not interested in receiving these emails from me
-anymore, absolutely no worries.* Here's the link to unsubscribe.
-
-<div style="text-align: center; margin: 24px 0;">
-  <a href="&#123;&#123;&#123;RESEND_UNSUBSCRIBE_URL&#125;&#125;&#125;" style="display: inline-block; padding: 12px 28px; background-color: #0066cc; color: white; text-decoration: none; border-radius: 4px; font-weight: 600; font-size: 16px;">Unsubscribe</a>
-</div>
+anymore, absolutely no worries.* There's an unsubscribe link at the
+bottom of every email.
 
 Still here? Brilliant!
 

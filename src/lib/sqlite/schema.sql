@@ -244,6 +244,42 @@ CREATE TABLE IF NOT EXISTS
     UNIQUE (pathname, date)
   );
 
+-- Daily breakdown rollups (permanent, humans only)
+-- dimension: 'referrer' (normalised source or 'Direct'), 'country',
+-- 'browser' or 'device'
+CREATE TABLE IF NOT EXISTS
+  analytics_daily_breakdown (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    dimension TEXT NOT NULL CHECK (
+      dimension IN ('referrer', 'country', 'browser', 'device')
+    ),
+    value TEXT NOT NULL,
+    views INTEGER NOT NULL DEFAULT 0,
+    unique_visitors INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (date, dimension, value)
+  );
+
+-- Referrers per post per day (permanent, humans only)
+CREATE TABLE IF NOT EXISTS
+  analytics_daily_referrers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    pathname TEXT NOT NULL,
+    referrer TEXT NOT NULL,
+    views INTEGER NOT NULL DEFAULT 0,
+    unique_visitors INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (date, pathname, referrer)
+  );
+
+-- Daily bot totals (permanent)
+CREATE TABLE IF NOT EXISTS
+  analytics_daily_bots (
+    date TEXT PRIMARY KEY,
+    views INTEGER NOT NULL DEFAULT 0,
+    unique_visitors INTEGER NOT NULL DEFAULT 0
+  );
+
 -- Click events for tracking user interactions (replaces Fathom.trackEvent)
 CREATE TABLE IF NOT EXISTS
   click_events (
@@ -254,6 +290,15 @@ CREATE TABLE IF NOT EXISTS
     path TEXT NOT NULL,
     created_at INTEGER NOT NULL
   );
+
+-- Heartbeat seen for a visitor on a path, so JavaScript ran
+CREATE TABLE IF NOT EXISTS
+  analytics_js_pings (
+    visitor_hash TEXT NOT NULL,
+    path TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (visitor_hash, path)
+  ) WITHOUT ROWID;
 
 -- GitHub Activity tables for newsletter generation
 CREATE TABLE IF NOT EXISTS
@@ -337,8 +382,11 @@ CREATE INDEX IF NOT EXISTS idx_github_releases_repo ON github_releases (repo);
 CREATE INDEX IF NOT EXISTS idx_events_rollup ON analytics_events (created_at, path, is_bot);
 CREATE INDEX IF NOT EXISTS idx_events_visitor ON analytics_events (created_at, visitor_hash);
 CREATE INDEX IF NOT EXISTS idx_daily_date ON analytics_daily (date);
+CREATE INDEX IF NOT EXISTS idx_breakdown_dimension_date ON analytics_daily_breakdown (dimension, date);
+CREATE INDEX IF NOT EXISTS idx_daily_referrers_path ON analytics_daily_referrers (pathname, date);
 CREATE INDEX IF NOT EXISTS idx_clicks_event ON click_events (event_name, created_at);
 CREATE INDEX IF NOT EXISTS idx_clicks_path ON click_events (path, created_at);
+CREATE INDEX IF NOT EXISTS idx_js_pings_created ON analytics_js_pings (created_at);
 
 -- Enable WAL mode for better concurrent access
 PRAGMA journal_mode = WAL;

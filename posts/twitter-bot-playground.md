@@ -1228,7 +1228,7 @@ const Tabletop = require('tabletop');
 const bot = new Twit(config);
 ```
 
-On your [`Google spreadsheet`](https:/sheets.google.com) you'll need to have a header defined
+On your [`Google spreadsheet`](https://sheets.google.com) you'll need to have a header defined
 and then add your links, we'll use the following for an example:
 
 ```

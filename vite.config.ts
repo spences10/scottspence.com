@@ -3,10 +3,14 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { mdsvex } from 'mdsvex';
+import { writeFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { defineConfig } from 'vite-plus';
 import { playwright } from 'vite-plus/test/browser-playwright';
 import mdsvexConfig, { site_metadata } from './mdsvex.config.ts';
 import { code_block_warning_filter } from './src/lib/markdown/highlighter.ts';
+
+const node_adapter = adapter();
 
 const mdsvex_plugins = mdsvex(mdsvexConfig);
 // next.1 also matches asset queries. Keep raw Markdown for publishing feeds
@@ -46,16 +50,45 @@ export default defineConfig(({ command }) => ({
 			},
 		},
 	},
+	environments: {
+		ssr: {
+			build: {
+				rolldownOptions: {
+					input: {
+						'scheduler-worker': 'src/lib/server/scheduler-worker.ts',
+					},
+				},
+			},
+		},
+	},
 	plugins: [
 		tailwindcss(),
 		site_metadata,
 		mdsvex_plugins,
 		sveltekit({
-			adapter: adapter(),
 			dynamicCompileOptions({ filename, code }) {
 				if (/\.(?:md|svx)$/.test(filename)) {
 					return { warningFilter: code_block_warning_filter(code) };
 				}
+			},
+			adapter: {
+				...node_adapter,
+				async adapt(builder) {
+					await node_adapter.adapt(builder);
+					const initializer =
+						builder.createInstrumentationInitializer({
+							outputDirectory: 'build/server',
+							serverDirectory: 'build/server',
+						});
+					// Initialise dynamic env before importing task modules. Do not
+					// initialise the HTTP server or its analytics timer in the worker.
+					writeFileSync(
+						'build/scheduler.js',
+						`import './server/${basename(initializer)}';\n` +
+							`const { start_worker } = await import('./server/scheduler-worker.js');\n` +
+							`start_worker();\n`,
+					);
+				},
 			},
 			compilerOptions: {
 				experimental: {

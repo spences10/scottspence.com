@@ -11,7 +11,7 @@ me and hopefully others.
 
 I've found a lot of the examples here on [Svelte Mastery](https://www.youtube.com/channel/UCg6SQd5jnWo5Y70rZD9SQFA)
 
-There's also the Svelte docs with [interactive tutorials](https://svelte.dev/tutorial/basics) which I'm
+There's also the Svelte docs with [interactive tutorials](https://svelte.dev/tutorial/svelte/welcome-to-svelte) which I'm
 going through.
 
 As Svelte looks really similar to html styling is done pretty much the

@@ -6,7 +6,7 @@ is_private: false
 ---
 
 This is a follow up on the post I did about [Getting Started with
-Linaria](https://scottspence.com/posts/linaria-getting-started/)
+Linaria](https://scottspence.com/posts/linaria-getting-started)
 
 The starter I worked on last time I made into a template so it can be
 used as the base of this project.

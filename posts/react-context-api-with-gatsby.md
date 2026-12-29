@@ -361,7 +361,7 @@ Now if we have a look at the `state` in the React dev tools we can see
 the font changing with the selection of the theme change, much like in
 the [styled-components 💅 getting started](https://scottspence.com/posts/styled-components) post.
 
-![theme switching](https://thepracticaldev.s3.amazonaws.com/i/r1b8qgu6lm5xjjondse7.gif)
+<video controls muted loop playsinline preload="none" width="1092" height="1000" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/r1b8qgu6lm5xjjondse7.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/r1b8qgu6lm5xjjondse7.mp4" aria-label="theme switching"></video>
 
 Ok, success 💯 now onto the background switching/transition thingy.
 

@@ -377,7 +377,7 @@ This is with Tailwind and daisyUI classes.
 				alt={`Cover image for ${title}`}
 			/>
 		</figure>
-		<div class="card-body prose">
+		<div class="prose card-body">
 			<h2 class="title">{title}</h2>
 			<p>{excerpt}</p>
 			<div class="mb-5 flex justify-center space-x-2">
@@ -434,7 +434,7 @@ This is with Tailwind and daisyUI classes.
 				alt={`Cover image for ${title}`}
 			/>
 		</figure>
-		<div class="card-body prose">
+		<div class="prose card-body">
 			<h2 class="title">{title}</h2>
 			<p>{excerpt}</p>
 			<div class="mb-5 flex justify-center space-x-2">
@@ -600,13 +600,13 @@ Here's what the rest of the `posts/[slug].svelte` file looks like:
 	/>
 	<span class="flex flex-grow flex-col pl-4">
 		<span class="title-font font-medium">{name}</span>
-		<span class="text-secondary mt-0.5 text-xs tracking-widest"
+		<span class="mt-0.5 text-xs tracking-widest text-secondary"
 			>{authorTitle}</span
 		>
 	</span>
 </a>
 
-<p class="text-secondary text-xs font-semibold tracking-widest">
+<p class="text-xs font-semibold tracking-widest text-secondary">
 	{new Date(date).toDateString()}
 </p>
 
@@ -712,15 +712,13 @@ Going over to the index page of the project now I can see the
 
 <!-- cSpell:ignore kitqlinfo -->
 
-\[![kitql-kitqlinfo-component-initial](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194979/scottspence.com/kitql-kitqlinfo-component-initial.png)\]
-[kitql-kitqlinfo-component-initial](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194979/scottspence.com/kitql-kitqlinfo-component-initial.png)
+[![kitql-kitqlinfo-component-initial](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194979/scottspence.com/kitql-kitqlinfo-component-initial.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194979/scottspence.com/kitql-kitqlinfo-component-initial.png)
 
 If I click on the store name in the component it expands out with the
 store data with options to reset the current store and options for
 where to query the data from:
 
-\[![kitql-kitqlinfo-component-expanded](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194980/scottspence.com/kitql-kitqlinfo-component-expanded.png)\]
-[kitql-kitqlinfo-component-expanded](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194980/scottspence.com/kitql-kitqlinfo-component-expanded.png)
+[![kitql-kitqlinfo-component-expanded](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194980/scottspence.com/kitql-kitqlinfo-component-expanded.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1648194980/scottspence.com/kitql-kitqlinfo-component-expanded.png)
 
 Super neat!
 
@@ -801,7 +799,7 @@ list of all the available themes in daisyUI:
 <div>
 	<select
 		data-choose-theme
-		class="select select-bordered select-primary bg-base-100 select-xs text-base-content pr-9"
+		class="select-bordered select bg-base-100 pr-9 text-base-content select-xs select-primary"
 	>
 		<option disabled selected>Theme</option>
 		<option value="acid">Acid</option>
@@ -846,7 +844,7 @@ of note here, aesthetics only:
 
 ```svelte
 <footer
-	class="bg-primary footer text-base-content footer-center p-10"
+	class="footer footer-center bg-primary p-10 text-base-content"
 >
 	<div class="grid grid-flow-col gap-4">
 		<a class="link link-hover" href="/">About us</a>
@@ -962,23 +960,23 @@ for anything being passed into the component.
 	export let pages;
 </script>
 
-<div class="navbar bg-neutral text-neutral-content mb-10 shadow-lg">
-	<div class="navbar-start mx-2 px-2">
+<div class="navbar mb-10 bg-neutral text-neutral-content shadow-lg">
+	<div class="mx-2 navbar-start px-2">
 		<a sveltekit:prefetch href="/">
 			<span class="text-lg font-bold"> KitQL with GraphCMS </span>
 		</a>
 	</div>
-	<div class="navbar-center mx-2 px-2">
+	<div class="mx-2 navbar-center px-2">
 		<div class="flex items-stretch">
 			<a
 				sveltekit:prefetch
-				class="btn btn-ghost btn-sm rounded-btn"
+				class="rounded-btn btn btn-ghost btn-sm"
 				href={`/`}>Home</a
 			>
 			{#each pages as { title, slug }}
 				<a
 					sveltekit:prefetch
-					class="btn btn-ghost btn-sm rounded-btn"
+					class="rounded-btn btn btn-ghost btn-sm"
 					href={`/${slug}`}>{title}</a
 				>
 			{/each}
@@ -1040,7 +1038,7 @@ I've already linked the resources but will put them here for ease of
 access:
 
 - Follow [JYC](https://twitter.com/jycouet) on Twitter for daily updates on the KitQL project
-- [KitQL Docs](https://kitql.vercel.app/docs)
+- [KitQL Docs](https://www.kitql.dev/docs)
 - [Explainer video by JYC](https://www.youtube.com/watch?v=6pH4fnFN70w)
 - [KitQL All In](https://github.com/jycouet/kitql/tree/main/packages/all-in)
 

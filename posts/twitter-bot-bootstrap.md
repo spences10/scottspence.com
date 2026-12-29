@@ -13,7 +13,7 @@ There are some really useful Twitter bots out there that do some
 pretty cool stuff they don't all spam current hashtags and follow
 users relentlessly.
 
-![rust bird](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/rust-bird.jpg)
+![rust bird](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/rust-bird.jpg)
 
 <!-- cSpell:ignore twisst -->
 
@@ -41,7 +41,7 @@ also sentiment detection used under the [#100DaysOfCode](https://www.freecodecam
 hashtag where the bot will tweet you with encouraging words if you
 post a tweet with negative sentiment.
 
-![100 days of code tweet](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/100daysofcodetweet.png)
+![100 days of code tweet](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/100daysofcodetweet.png)
 
 One question I'm asked in job interviews quite often is "what do you
 get out of working with technology?". My answer, "I like to automate
@@ -91,7 +91,7 @@ further detail on configuration on Heroku
 ## Setup twitter
 
 Set up an application on the Twitter account you want to favourite and
-retweet from via: [https://apps.twitter.com/app/new](https://apps.twitter.com/app/new)
+retweet from via: <https://apps.twitter.com/app/new>
 
 As an example I'll configure the old [@DroidScott](https://twitter.com/droidscott) twitter account I
 have so you can follow along.
@@ -100,7 +100,7 @@ Straight forward enough for the twitter application, just make sure
 you add your phone number to your Twitter account before clicking the
 *Create your Twitter application* button.
 
-![twitter application setup](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/twitter-application-setup.png)
+![twitter application setup](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/twitter-application-setup.png)
 
 You should now be in the 'Application Management' section where you
 will need to take a note of your keys, you should have your 'Consumer
@@ -116,7 +116,7 @@ bot.
 For this I'm just going to say use [Cloud9](https://c9.io/) as you can be up and
 running in minutes with one of the pre made Node.js environments.
 
-![cloud 9 node env](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/c9-node-env.png)
+![cloud 9 node env](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/c9-node-env.png)
 
 ## Set up the bot
 
@@ -134,7 +134,7 @@ $ git clone https://github.com/spences10/twitter-bot-bootstrap
 
 The environment project tree should look something like this.
 
-![project structure](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/project-structure.png)
+![project structure](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/project-structure.png)
 
 ## Node dependencies
 
@@ -161,13 +161,13 @@ Onto the Twitter keys, now you'll need to add these to the `config.js`
 file and you can then add some keywords into the `strings.js` file for
 what you want to search on.
 
-![c9 strings config](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/c9-strings-config.png)
+![c9 strings config](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/c9-strings-config.png)
 
 Then add the username of the Twitter account you are using to the
 `tweetNow` function in the `bot.js` file, this will ensure your bot
 doesn't reply to itself when it has been followed by a user.
 
-![c9 strings config1](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/c9-strings-config1.png)
+![c9 strings config1](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/c9-strings-config1.png)
 
 This step isn't strictly necessary if this account isn't going to be
 following any users.
@@ -175,11 +175,11 @@ following any users.
 That should be it, go to the terminal and enter `npm start` you should
 get some output:
 
-![bot output](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/bot-output.png)
+![bot output](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/bot-output.png)
 
 Check the Twitter account:
 
-![twitter account](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/twitter-account.png)
+![twitter account](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/twitter-account.png)
 
 ## Heroku
 
@@ -191,17 +191,17 @@ If you haven't done so already set up a [Heroku account](https://signup.heroku.c
 dashboard, in the next screen name the app it if you want, then click
 *Create App*.
 
-![heroku create new app](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-create-new-app.png)
+![heroku create new app](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-create-new-app.png)
 
 You'll be presented with your app dashboard and instructions for the
 deployment method.
 
-![heroku deploy](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-deploy.png)
+![heroku deploy](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-deploy.png)
 
 Your app name should be displayed on the top of your dashboard, you'll
 need this when logging in with the Heroku CLI.
 
-![heroku app name](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-app-name.png)
+![heroku app name](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-app-name.png)
 
 ## Heroku CLI
 
@@ -233,7 +233,7 @@ $ git push heroku master
 
 You should get build output on the terminal.
 
-![heroku build](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-build.png)
+![heroku build](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-build.png)
 
 Then check the output with.
 
@@ -309,13 +309,13 @@ this repo then you can just enter `twitter-bot-bootstrap` and
 *Search* you can then click the *Connect* button, you can then
 auto deploy from GitHub.
 
-![heroku connect github](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-connect-github.png)
+![heroku connect github](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-connect-github.png)
 
 ## Heroku troubleshooting
 
 What do you mean it crashed!?
 
-![heroku crash](https://now-images-wine.now.sh/2017/twitter-bot-bootstrap/heroku-crash.png)
+![heroku crash](https://now-images-wine.vercel.app/2017/twitter-bot-bootstrap/heroku-crash.png)
 
 Ok, I found that sometimes the `worker` is set as `web` and it crashes
 out, try setting the `worker` again with:

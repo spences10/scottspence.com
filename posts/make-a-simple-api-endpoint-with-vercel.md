@@ -36,7 +36,7 @@ my space where I write stuff for future me. If it helps anyone else
 then that's a win too!
 
 I'm currently in the middle of rebuilding this site and the question
-came up, what do I call it? [A digital garden](https://scottspence.com/posts/a-digital-garden/)? I'm all for this
+came up, what do I call it? [A digital garden](https://scottspence.com/posts/a-digital-garden)? I'm all for this
 movement but there are also a lot more people that have no idea what
 the term is.
 
@@ -64,7 +64,7 @@ one! 😂 An endpoint to go get that from rather than moving around the
 script from project to project.
 
 It's the simple script from that project that is now an endpoint on
-Vercel. Hitting the URL [https://random-blog-name.vercel.app/api](https://random-blog-name.vercel.app/api) will
+Vercel. Hitting the URL <https://random-blog-name.vercel.app/api> will
 give you a response like this:
 
 <!-- cSpell:ignore datebook -->
@@ -232,7 +232,7 @@ want more control over how you publish to vercel check out the CLI
 documentation, it's a really powerful tool.
 
 Ok I now have an endpoint for a random password, going to
-[https://random-password-generator-ten.vercel.app/api](https://random-password-generator-ten.vercel.app/api) will give a
+<https://random-password-generator-ten.vercel.app/api> will give a
 response like this:
 
 ```json
@@ -315,7 +315,7 @@ Done!!
 As with most of my posts now I've added a video detailing the
 process...
 
-<YouTube youTubeId="xPLrHMGYpq4" />
+<YouTube youtube_id="xPLrHMGYpq4" />
 
 ## Code examples
 

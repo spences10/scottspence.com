@@ -87,7 +87,7 @@ you dear reader. 😊
 
 I'll add the plugin to the `gatsby-config.js`, at the time of writing
 this plugin name was what's recommended in the [Chakra UI
-documentation](https://chakra-ui.com/docs/getting-started#gatsby) and shouldn't be confused with the [Gatsby
+documentation](https://v2.chakra-ui.com/getting-started) and shouldn't be confused with the [Gatsby
 documentation](https://www.gatsbyjs.com/plugins/gatsby-plugin-chakra-ui/).
 
 ```js
@@ -107,7 +107,7 @@ can also delete the `layout.css` file as it's not needed.
 
 So that I can access the Chakra UI Theme provider throughout the
 project I'm going to add the `<ChakraProvider>` as [high up in the
-React component tree](https://scottspence.com/posts/globally-style-gatsby-styled-components/#place-globalstyle-at-the-top-of-the-react-tree-) as possible.
+React component tree](https://scottspence.com/posts/globally-style-gatsby-styled-components#place-globalstyle-at-the-top-of-the-react-tree-) as possible.
 
 I can do this by using the Gatsby [`wrapPageElement`](https://www.gatsbyjs.com/docs/browser-apis/#wrapPageElement) API in both the
 `gatsby-browser.ja` and the `gatsby-ssr.js` files.
@@ -246,7 +246,7 @@ const Header = ({ siteTitle }) => (
 Notice that the `<header>` tag and the `<div>` tags are now both
 Chakra UI `<Box>` components?
 
-They're both using the Chakra UI [`as`](https://chakra-ui.com/docs/features/style-props#the-as-prop) prop, this is a feature that
+They're both using the Chakra UI [`as`](https://v2.chakra-ui.com/docs/styled-system/style-props#the-as-prop) prop, this is a feature that
 allows you to pass an HTML tag or component to be rendered. Pretty
 neat right?
 
@@ -293,7 +293,7 @@ return (
 );
 ```
 
-You may notice the addition of the [`fontSize`](https://chakra-ui.com/docs/typography/text#changing-the-font-size) prop added to the
+You may notice the addition of the [`fontSize`](https://v2.chakra-ui.com/docs/components/text#changing-the-font-size) prop added to the
 footer, I'll be using this a bit more when editing the pages.
 
 There's also additional props for the link component, I added the
@@ -443,7 +443,7 @@ const UsingTypescript: React.FC<PageProps<DataProps>> = ({
 
 ## Here's a video detailing the process
 
-<YouTube youTubeId="hXM9Ju_NIpU" />
+<YouTube youtube_id="hXM9Ju_NIpU" />
 
 ## Recap and wrap up!
 
@@ -472,10 +472,10 @@ Follow me on [Twitter](https://twitter.com/spences10) or [Ask Me Anything](https
 
 These are literally all linking to the Chakra UI documentation:
 
-- [Chakra UI typography heading](https://chakra-ui.com/docs/typography/heading)
-- [Chakra UI components/link](https://chakra-ui.com/docs/navigation/link)
-- [https://chakra-ui.com/docs/navigation/link](https://chakra-ui.com/docs/navigation/link)
-- [Chakra UI The `as` prop](https://chakra-ui.com/docs/features/style-props#the-as-prop)
-- [Chakra UI style-props](https://chakra-ui.com/docs/features/style-props)
-- [Chakra UI theming theme](https://chakra-ui.com/docs/theming/theme)
-- [Chakra UI theming colors](https://chakra-ui.com/docs/theming/theme#colors)
+- [Chakra UI typography heading](https://v2.chakra-ui.com/docs/components/heading)
+- [Chakra UI components/link](https://v2.chakra-ui.com/docs/components/link)
+- <https://v2.chakra-ui.com/docs/components/link>
+- [Chakra UI The `as` prop](https://v2.chakra-ui.com/docs/styled-system/style-props#the-as-prop)
+- [Chakra UI style-props](https://v2.chakra-ui.com/docs/styled-system/style-props)
+- [Chakra UI theming theme](https://v2.chakra-ui.com/docs/styled-system/theme)
+- [Chakra UI theming colors](https://v2.chakra-ui.com/docs/styled-system/theme#colors)

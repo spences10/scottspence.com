@@ -11,7 +11,7 @@ I was directed to direnv by Chris Biscardi when I was trying to use
 some environment variables in my Toast site.
 
 In the past I have always reached for dotenv so taking a look at other
-[Toast sites](https://scottspence.com/posts/notes-on-toast/#resources) I couldn't find any that used it so I reached out to
+[Toast sites](https://scottspence.com/posts/notes-on-toast#resources) I couldn't find any that used it so I reached out to
 Chris and he mentioned direnv.
 
 I found a really useful video from [Vlad](https://www.youtube.com/watch?v=YkxoGRpHcVQ) detailing the setup which

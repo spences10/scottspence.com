@@ -96,6 +96,7 @@ srcset
 stopwords
 synthwave
 tabindex
+tailnet
 testid
 themeprovider
 timezone
@@ -104,6 +105,7 @@ trustywolf
 tscconfig
 tweebot
 typeof
+unhold
 uniques
 unist
 upower

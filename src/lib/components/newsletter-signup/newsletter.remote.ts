@@ -1,4 +1,5 @@
 import { command, getRequestEvent } from '$app/server';
+import { get_client_ip } from '#lib/analytics/utils.js';
 import {
 	RESEND_API_KEY,
 	RESEND_AUDIENCE_ID,
@@ -6,7 +7,7 @@ import {
 	TURNSTILE_SECRET_KEY,
 } from '$app/env/private';
 import { encrypt } from '#lib/crypto.js';
-import { ratelimit } from '#lib/redis/index.js';
+import { ratelimit } from '#lib/server/rate-limit.js';
 import * as v from 'valibot';
 
 const newsletter_schema = v.object({
@@ -45,10 +46,7 @@ export const subscribe_to_newsletter = command(
 	newsletter_schema,
 	async (data) => {
 		const { request } = getRequestEvent();
-		const ip =
-			request.headers.get('x-forwarded-for')?.split(',')[0] ||
-			request.headers.get('x-real-ip') ||
-			'unknown';
+		const ip = get_client_ip(request) ?? 'unknown';
 
 		// Verify Turnstile token
 		const is_valid = await verify_turnstile(data.turnstile_token, ip);
@@ -57,7 +55,7 @@ export const subscribe_to_newsletter = command(
 		}
 
 		// Check rate limit
-		const rate_limit_attempt = await ratelimit.limit(ip);
+		const rate_limit_attempt = ratelimit.limit(ip);
 		if (!rate_limit_attempt.success) {
 			const time_remaining = Math.floor(
 				(rate_limit_attempt.reset - new Date().getTime()) / 1000,

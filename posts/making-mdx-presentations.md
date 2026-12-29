@@ -49,7 +49,7 @@ for MDX Deck in Gatsby Theme MDX Deck.
 
 For a _really_ good example of using MDX Deck as a theme inside of a
 Gatsby project check out [Sam Larsen-Disney](https://twitter.com/SamLarsenDisney)'s site, [sld.codes](https://sld.codes/) and
-the [presentations](https://sld.codes/presentations) pages inside there. Each presentation is it's own
+the [presentations](https://web.archive.org/web/20210305030849/https://sld.codes/presentations/) pages inside there. Each presentation is it's own
 MDX Deck slide deck. 🤯
 
 ## The OG!
@@ -65,7 +65,7 @@ wonder if it was [still supported](https://github.com/jxnblk/mdx-deck/issues/765
 
 We get it, Jackson's a busy guy and OSS is, well OSS. So after I was
 lined up to do talk about [Spreading the jamstack](https://www.youtube.com/watch?v=L7_z8rcbFPg) at [Scale By the
-Bay](https://www.scale.bythebay.io/) I opted for something with a touch more features to use, this is
+Bay](https://web.archive.org/web/20210301215626/https://www.scale.bythebay.io/) I opted for something with a touch more features to use, this is
 when I discovered Next MDX Deck when [Monica Powell](https://github.com/M0nica/migrating-to-mdx) did a talk at MDX
 conf.
 
@@ -84,7 +84,7 @@ to making slides for a presentation.
 
 No doubt Sarah's presentation is going to be 🔥
 
-<Tweet tweetLink="sarah_edo/status/1357708732847644678" />
+<Tweet tweet_link="sarah_edo/status/1357708732847644678" />
 
 So whilst I was looking at doing my slides for the [MMT Tech Meetup](https://www.linkedin.com/events/mmttechmeetup-gatsbyjs-feb20216762857247988031488/) I
 decided _not_ to go with Next MDX Deck and went about trying to find

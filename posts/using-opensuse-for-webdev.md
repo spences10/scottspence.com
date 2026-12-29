@@ -38,7 +38,7 @@ Ubuntu/Debian and `up` or `update` in openSUSE are equivalent to
 ## Install dev tools
 
 I've recently become a fan of using Zsh over Fish, I made [notes on
-it](https://scottspence.com/posts/zsh-and-oh-my-zsh/) and also done a stream on a [full customisation](https://www.youtube.com/watch?v=4cp-GcZxB-g).
+it](https://scottspence.com/posts/zsh-and-oh-my-zsh) and also done a stream on a [full customisation](https://www.youtube.com/watch?v=4cp-GcZxB-g).
 
 I'll start with adding in Zsh:
 

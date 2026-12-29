@@ -15,7 +15,7 @@ so after stalling with my progress on the freeCodeCamp(🔥) zipline for
 a Wikipedia viewer I decided to give the Twitter bot a try and managed
 to create it and add it to [Heroku](https://heroku.com) 🎉"
 
-![twitter logo](https://now-images-wine.now.sh/2017/twitter-mctwitbot/twitter-bird.png)
+![twitter logo](https://now-images-wine.vercel.app/2017/twitter-mctwitbot/twitter-bird.png)
 
 This app didn't work as well as expected though 😦, so I then decided
 to take a look at [@amanhimself](https://twitter.com/amanhimself)'s Twitter bot he had created for the
@@ -87,7 +87,7 @@ $ git push heroku master
 The final command will build the app on Heroku for you with output
 like this:
 
-![heroku-build](https://now-images-wine.now.sh/2017/twitter-mctwitbot/heroku-build.png)
+![heroku-build](https://now-images-wine.vercel.app/2017/twitter-mctwitbot/heroku-build.png)
 
 > I know this isn't standard practice for GitHub and I am in the
 > process of understanding how to branch and use Pull Requests so bear
@@ -104,7 +104,7 @@ After getting the bare bones set up on part 1 I then got to playing
 around with the timings and the query strings used by the bot, this is
 where things started to go a bit [off-piste](https://en.oxforddictionaries.com/definition/us/off-piste)
 
-![heroku-error-output](https://now-images-wine.now.sh/2017/twitter-mctwitbot/heroku-error-output.png)
+![heroku-error-output](https://now-images-wine.vercel.app/2017/twitter-mctwitbot/heroku-error-output.png)
 
 For quite a while I couldn't understand why I was getting so many
 errors, with a whole lot of `console.log(var)` throughout the code I
@@ -203,7 +203,7 @@ That's it for now, I still have a weird bug where if I follow someone
 and then someone else follows me the bot decides to tweet back to
 itself!
 
-![yes-tweet-yourself](https://now-images-wine.now.sh/2017/twitter-mctwitbot/yes-tweet-yourself.png)
+![yes-tweet-yourself](https://now-images-wine.vercel.app/2017/twitter-mctwitbot/yes-tweet-yourself.png)
 
 ### Coming up
 

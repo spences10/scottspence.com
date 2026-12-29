@@ -6,24 +6,51 @@
 		value: number;
 		max_value: number;
 		href?: string;
+		prefix?: string;
+		icon?: string;
+		label_class?: string;
 	}
 
-	let { label, value, max_value, href }: Props = $props();
+	let {
+		label,
+		value,
+		max_value,
+		href,
+		prefix,
+		icon,
+		label_class = '',
+	}: Props = $props();
+
+	const bar_width = $derived(
+		max_value > 0 ? (value / max_value) * 100 : 0,
+	);
 </script>
 
-<li class="relative flex items-center justify-between gap-2 py-1.5">
+<div class="relative flex h-9 items-center gap-3 px-2 text-sm">
 	<div
-		class="absolute inset-y-0 left-0 rounded bg-primary/20"
-		style="width: {(value / max_value) * 100}%"
+		class="absolute inset-y-0.5 left-0 rounded bg-current opacity-10 transition-[width] duration-300 motion-reduce:transition-none"
+		style="width: {bar_width}%"
 	></div>
-	<span class="relative min-w-0 flex-1 truncate text-sm">
+	<span class="relative flex min-w-0 flex-1 items-center gap-2">
+		{#if icon}
+			<svg
+				viewBox="0 0 24 24"
+				class="size-4 shrink-0 fill-current opacity-80"
+				aria-hidden="true"
+			>
+				<path d={icon} />
+			</svg>
+		{/if}
+		{#if prefix}
+			<span aria-hidden="true">{prefix}</span>
+		{/if}
 		{#if href}
-			<a {href} class="link capitalize link-hover">{label}</a>
+			<a {href} class="truncate link-hover {label_class}">{label}</a>
 		{:else}
-			<span class="capitalize">{label}</span>
+			<span class="truncate {label_class}">{label}</span>
 		{/if}
 	</span>
-	<span class="relative badge badge-ghost tabular-nums">
+	<span class="relative shrink-0 text-right tabular-nums">
 		{number_crunch(value)}
 	</span>
-</li>
+</div>

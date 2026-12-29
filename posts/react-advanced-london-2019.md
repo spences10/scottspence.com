@@ -27,12 +27,12 @@ To help with this he prescribed the IMDOPE system!
 
 <!-- cSpell:disable -->
 
-- *I*dentify that a problem exists
-- *M*easure your timings
-- *D*evelop a plan
-- *O*pen dev tools
-- *P*lay around until its better
-- *E*njoy newly performant app
+- <strong>I</strong>dentify that a problem exists
+- <strong>M</strong>easure your timings
+- <strong>D</strong>evelop a plan
+- <strong>O</strong>pen dev tools
+- <strong>P</strong>lay around until its better
+- <strong>E</strong>njoy newly performant app
 
 <!-- cSpell:enable -->
 
@@ -96,7 +96,7 @@ more time" vocoder example! Dope!
 
 <!-- cSpell:ignore svxxt -->
 
-<YouTube youTubeId="t8svxxtUTl8" />
+<YouTube youtube_id="t8svxxtUTl8" />
 
 ## Sean Wang - React (with hooks) from scratch
 
@@ -160,7 +160,7 @@ The only dependency used in the code was Babel with this [fetch
 example](https://codesandbox.io/s/reactadvanced-final-uwrx0) where the we're using state and reading from a resource which
 suspends (or caches) as needed.
 
-<YouTube youTubeId="dFO4m7Y-yhs" />
+<YouTube youtube_id="dFO4m7Y-yhs" />
 
 <!-- cSpell:ignore Vojtech,Miksu -->
 
@@ -174,11 +174,11 @@ He details the options available and why they implemented their own
 
 <!-- cSpell:ignore mtsa,RSCONF -->
 
-<YouTube youTubeId="y_XkQ2qMTSA" />
+<YouTube youtube_id="y_XkQ2qMTSA" />
 
 Here's the same talk from RSCONF 2019:
 
-<YouTube youTubeId="373pc0AbR9M" />
+<YouTube youtube_id="373pc0AbR9M" />
 
 ## Daniel Irvine - Don't Let Your Unit Tests Slow You Down
 
@@ -236,7 +236,7 @@ Library's lock you into _their_ way of testing things.
 
 <!-- cSpell:ignore DXRDQ -->
 
-<YouTube youTubeId="1vDXRDQ9aJE" />
+<YouTube youtube_id="1vDXRDQ9aJE" />
 
 After this talk I was off to the React Native hall to go see some of
 the lightening talks as I knew one of the speakers.
@@ -342,7 +342,7 @@ const FormLabel = styled.label(
 
 Pretty neat stuff!
 
-<YouTube youTubeId="Dd-Y9K7IKmk" />
+<YouTube youtube_id="Dd-Y9K7IKmk" />
 
 ## Emma Brillhart - A More Readable React Codebase Using TypeScript, GraphQL, and Hooks
 
@@ -354,10 +354,10 @@ better navigation, less technical debt.
 
 <!-- cSpell:ignore Ggie -->
 
-<YouTube youTubeId="nkJbGgieALI" />
+<YouTube youtube_id="nkJbGgieALI" />
 
 Complete playlist of all the talks on YouTube [here](https://www.youtube.com/playlist?list=PLNBNS7NRGKMH7yfpYQD4TrFV25SMOCIPM).
 
 Check the [hashtag](https://twitter.com/hashtag/ReactAdvanced) on Twitter and also [my coverage](https://twitter.com/search?q=reactadvanced%20spences10&f=live) on Twitter.
 
-[https://twitter.com/search?q=spences10%20reactadvanced&f=live](https://twitter.com/search?q=spences10%20reactadvanced&f=live)
+<https://twitter.com/search?q=spences10%20reactadvanced&f=live>

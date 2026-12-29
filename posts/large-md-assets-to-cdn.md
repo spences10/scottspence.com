@@ -37,7 +37,7 @@ of output, but it helped identify large assets in folders. That
 ## Markdown file structure
 
 I have become quite particular about my Markdown as of late and like
-to [structure things in a certain](https://scottspence.com/posts/add-tracking-links-to-your-markdown/#the-other-problem-for-me-anyway-) way. I started to do this with the
+to [structure things in a certain](https://scottspence.com/posts/add-tracking-links-to-your-markdown#the-other-problem-for-me-anyway-) way. I started to do this with the
 images and gifs that are in here as well.
 
 So, as an example this:

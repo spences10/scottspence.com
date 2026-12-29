@@ -36,20 +36,20 @@ update the table accordingly.
 The ✔️ is a yes you get that pro or con, the ❌ is no you don't get
 that pro or con.
 
-| Pros/Cons | Blogging Platform | Own Blog |
-| --- | --- | --- |
-| Free Hosting | ✔️ | ✔️ |
-| Built-in community features | ✔️ | ❌ |
-| Often free or low-cost | ✔️ | ✔️ |
-| Easy to set up and use | ✔️ | ❌ |
-| Customisation options | ❌ | ✔️ |
-| Control over monetization | ✔️ | ✔️ |
-| Ownership of content and data | ✔️ | ✔️ |
-| Governed by Terms of Service | ✔️ | ✔️ |
-| More work to build a community | ✔️ | ✔️ |
-| Technical skills to set up | ❌ | ✔️ |
-| More responsibilities | ❌ | ✔️ |
-| Save time on maintenance | ✔️ | ❌ |
+| Pros/Cons                      | Blogging Platform | Own Blog |
+| ------------------------------ | ----------------- | -------- |
+| Free Hosting                   | ✔️                | ✔️       |
+| Built-in community features    | ✔️                | ❌       |
+| Often free or low-cost         | ✔️                | ✔️       |
+| Easy to set up and use         | ✔️                | ❌       |
+| Customisation options          | ❌                | ✔️       |
+| Control over monetization      | ✔️                | ✔️       |
+| Ownership of content and data  | ✔️                | ✔️       |
+| Governed by Terms of Service   | ✔️                | ✔️       |
+| More work to build a community | ✔️                | ✔️       |
+| Technical skills to set up     | ❌                | ✔️       |
+| More responsibilities          | ❌                | ✔️       |
+| Save time on maintenance       | ✔️                | ❌       |
 
 Pretty cool! Pretty table out of the way, let's get into the details.
 
@@ -101,7 +101,7 @@ of spam.
 
 <!-- cSpell:ignore hashnode -->
 
-\[![spam-messages-on-hashnode](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673703390/scottspence.com/spam-messages-on-hashnode.jpg)\] [spam-messages-on-hashnode](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673703390/scottspence.com/spam-messages-on-hashnode.jpg)
+[![spam-messages-on-hashnode](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673703390/scottspence.com/spam-messages-on-hashnode.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1673703390/scottspence.com/spam-messages-on-hashnode.jpg)
 
 If you want to have people notified of when you post something new on
 your blog you can use an RSS feed so that people can subscribe to your
@@ -437,4 +437,4 @@ Backups are important, so, if GitHub and Vercel decide to shut up shop
 tomorrow I can start hosting my blog on a Raspberry pi on my kitchen
 windowsill 😂.
 
-\[\]:[https://startafuckingblog.com/#posse-every-fucking-thing](https://startafuckingblog.com/#posse-every-fucking-thing)
+\[\]:<https://web.archive.org/web/20230204083232/https://startafuckingblog.com/#posse-every-fucking-thing>

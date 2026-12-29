@@ -48,7 +48,7 @@ a few things.
 <!-- cSpell:ignore gatehub -->
 
 You'll need a web monetised wallet that supports web monetisation,
-although there are wallets that support the [Interledger Protocol](https://interledger.org/developer-tools/get-started/set-up)
+although there are wallets that support the [Interledger Protocol](https://interledger.org/developers/get-started/)
 (ILP) it only appears that [Uphold](https://uphold.com/) and [GateHub](https://gatehub.net/) support web
 monetisation.
 

@@ -31,7 +31,7 @@ available from the Dockerhub container image.
 
 From the GitHub page I can click on the image to download it. For me
 at the time of writing that file is
-[`fedora-35.20211125-x86_64.tar.xz`](https://github.com/fedora-cloud/docker-brew-fedora/tree/35/x86_64).
+[`fedora-35.20211125-x86_64.tar.xz`](https://github.com/fedora-cloud/docker-brew-fedora).
 
 The download is a `*.tar.xz` file, I need to extract this so it's a
 `*.tar` file, I'll use 7zip to do that.
@@ -267,7 +267,7 @@ You might see a warning in a new shell now like this:
 (upower:185): UPower-WARNING **: 18:38:44.618: Cannot connect to upower: Could not connect: No such file or directory
 ```
 
-There's a post on [Miguel Alex Cantu](http://blog.miguelalexcantu.com/2020/12/fixing-upower-warning-wslzshspaceship.html)'s blog about this issue, there's
+There's a post on [Miguel Alex Cantu](https://web.archive.org/web/20220518100235/http://blog.miguelalexcantu.com/2020/12/fixing-upower-warning-wslzshspaceship.html)'s blog about this issue, there's
 a spaceship config option for it.
 
 You need to add the following to your `~/.zshrc`:

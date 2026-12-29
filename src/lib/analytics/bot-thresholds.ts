@@ -31,6 +31,18 @@ export const BOT_THRESHOLDS = {
 
 	/** Aggregate UA detection - direct-only scrapers */
 	MIN_VISITORS_FOR_DIRECT_ONLY: 15,
+
+	/**
+	 * Stale desktop Chrome - majors behind the day's current version.
+	 * Chrome ships every 4 weeks, so 6 majors is roughly 6 months.
+	 * Oct 2026: visitors on Chrome 124-131 made zero link clicks, and a
+	 * bot fleet on Chrome 146 (10 behind) slipped past a limit of 12.
+	 * 6 keeps real Chrome 150 visitors (6 behind 156) out of the flag.
+	 */
+	STALE_CHROME_MAJOR_VERSIONS: 6,
+
+	/** Min referred human visitors on one Chrome major to trust it as current */
+	MIN_VISITORS_FOR_CURRENT_CHROME: 30,
 } as const;
 
 export type BotThresholds = typeof BOT_THRESHOLDS;

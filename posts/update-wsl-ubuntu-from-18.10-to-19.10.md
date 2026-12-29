@@ -20,7 +20,7 @@ the process back then.
 
 ## 📺 Here's a video detailing the process.
 
-<YouTube youTubeId="IErQ4RnzPOg" />
+<YouTube youtube_id="IErQ4RnzPOg" />
 
 ## Check the current Ubuntu version
 
@@ -48,7 +48,7 @@ To start the upgrade I enter the terminal command
 sudo do-release-upgrade
 ```
 
-![do-release-upgrade](https://help.ubuntu.com/lts/serverguide/installing-upgrading.html)
+![do-release-upgrade](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1614858539/scottspence.com/02.do-release-upgrade-805fa66fa97906724e4644eceacbae5b.png)
 
 This will prompt me if my `release-upgrades` file isn't set to
 `normal`.
@@ -56,7 +56,7 @@ This will prompt me if my `release-upgrades` file isn't set to
 ## Set release upgrades to normal
 
 Open the `release-upgrades` file path to edit, in this example I'm
-using [Nano](https://help.ubuntu.com/community/Nano) to edit the file.
+using [Nano](https://web.archive.org/web/20200324015855/https://help.ubuntu.com/community/Nano) to edit the file.
 
 ```bash
 sudo nano /etc/update-manager/release-upgrades
@@ -75,7 +75,7 @@ To save the file in Nano I use Ctrl+o to write out the file, confirm
 ## Do the release upgrade, for realsies
 
 Now the `release-upgrades` file is set to `normal` I can do the
-[do-release-upgrade](https://help.ubuntu.com/lts/serverguide/installing-upgrading.html).
+[do-release-upgrade](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1614858539/scottspence.com/02.do-release-upgrade-805fa66fa97906724e4644eceacbae5b.png).
 
 ![release-upgrade-for-realsies](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1614858537/scottspence.com/04.release-upgrade-for-realsies-a48e73b6af82c743301d46ca098e03d1.png)
 

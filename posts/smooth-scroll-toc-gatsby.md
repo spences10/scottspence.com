@@ -22,7 +22,7 @@ In the process I'm also setting up the Gatsby starter with MDX.
 
 I like using styled-components for my styling and would like to use
 them in this example, so I'm going to clone the Gatsby starter I made
-in a [previous post](https://scottspence.com/posts/globally-style-gatsby-styled-components/).
+in a [previous post](https://scottspence.com/posts/globally-style-gatsby-styled-components).
 
 ## Clone the Gatsby Default Starter with styled-components
 
@@ -56,7 +56,7 @@ touch posts/toc-example/index.mdx
 ```
 
 I'll paste in some content, I'll take from the [markdown from this
-post!](https://raw.githubusercontent.com/spences10/scottspence.com/authoring/2020/02/13/smooth-scroll-toc-gatsby/index.mdx)
+post!](https://github.com/spences10/scottspence.com)
 
 ## Configure the project to use MDX
 
@@ -228,11 +228,11 @@ I know there's a lot in there to unpack, so, if you need more detail
 check out the sections in the "[Build a coding blog from scratch with
 Gatsby and MDX](https://scottspence.com/posts/build-an-mdx-blog)", listed here:
 
-- [Index page posts query](https://scottspence.com/posts/build-an-mdx-blog/#index-page-posts-query)
-- [Slugs and Paths](https://scottspence.com/posts/build-an-mdx-blog/#slugs-and-paths)
-- [Link Paths](https://scottspence.com/posts/build-an-mdx-blog/#link-paths)
-- [Adding a Blog Post Template](https://scottspence.com/posts/build-an-mdx-blog/#adding-a-blog-post-template)
-- [Build out Blog Post Template](https://scottspence.com/posts/build-an-mdx-blog/#build-out-blog-post-template)
+- [Index page posts query](https://scottspence.com/posts/build-an-mdx-blog#index-page-posts-query)
+- [Slugs and Paths](https://scottspence.com/posts/build-an-mdx-blog#slugs-and-paths)
+- [Link Paths](https://scottspence.com/posts/build-an-mdx-blog#link-paths)
+- [Adding a Blog Post Template](https://scottspence.com/posts/build-an-mdx-blog#adding-a-blog-post-template)
+- [Build out Blog Post Template](https://scottspence.com/posts/build-an-mdx-blog#build-out-blog-post-template)
 
 ## Confirm the pages were created with Gatsby's built in 404 page
 
@@ -522,7 +522,7 @@ For the TOC with smooth scroll you need several things:
 <!-- cSpell:ignore behavior -->
 
 - `scroll-behavior: smooth;` added to your `html`, this is part of the
-  starter I made in a [previous post](https://scottspence.com/posts/globally-style-gatsby-styled-components/).
+  starter I made in a [previous post](https://scottspence.com/posts/globally-style-gatsby-styled-components).
 - IDs in the headings to scroll to, this is done with
   `gatsby-remark-autolink-headers`.
 - A table of contents which is provided by Gatsby MDX with
@@ -663,13 +663,13 @@ TOC.
 
 <!-- cSpell:ignore Kajhlu -->
 
-<YouTube youTubeId="Kp51KajhluE" />
+<YouTube youtube_id="Kp51KajhluE" />
 
 ## Demo and Source
 
-Source code: [https://github.com/spences10/gatsby-smooth-scroll](https://github.com/spences10/gatsby-smooth-scroll)
+Source code: <https://github.com/spences10/gatsby-smooth-scroll>
 
-Demo: [https://gatsby-smooth-scroll.vercel.app/toc-example/](https://gatsby-smooth-scroll.vercel.app/toc-example/)
+Demo: <https://gatsby-smooth-scroll.vercel.app/toc-example/>
 
 ## Not scrolling to ID
 

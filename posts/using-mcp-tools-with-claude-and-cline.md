@@ -29,7 +29,7 @@ straight up just lie to you 😅
 on this, explaining the gap there is and how biases in the training
 data can lead to incorrect results.
 
-<YouTube youTubeId='tprMklFzy44'/>
+<YouTube youtube_id='tprMklFzy44'/>
 
 The approach is essentially giving all of the Svelte 5 documentation
 to the LLM in a Claude project as the project data.
@@ -59,7 +59,7 @@ having my credits rinsed each time I used Cline in my editor.
 
 Here's a really good video on using MCP tools with Claude:
 
-<YouTube youTubeId='R-5ucM-5P5o'/>
+<YouTube youtube_id='R-5ucM-5P5o'/>
 
 There's a pinned comment detailing custom instructions for using MCP
 with Claude, that instruction set got me thinking reading through it.
@@ -266,7 +266,7 @@ prompting in Claude Desktop):
 		<input
 			type="text"
 			placeholder="Add new task..."
-			class="input input-bordered flex-grow"
+			class="input-bordered input flex-grow"
 			bind:value={new_task}
 			onkeydown={(e) => e.key === 'Enter' && add_task()}
 		/>
@@ -346,7 +346,7 @@ prompting in Claude Desktop):
 					</div>
 					<div class="flex items-center gap-2">
 						<select
-							class="select select-bordered select-sm"
+							class="select-bordered select select-sm"
 							value={task.priority}
 							onchange={(e) =>
 								update_priority(
@@ -371,7 +371,7 @@ prompting in Claude Desktop):
 		{/each}
 
 		{#if filtered_tasks.length === 0}
-			<div class="bg-base-200 rounded-lg p-8 text-center">
+			<div class="rounded-lg bg-base-200 p-8 text-center">
 				<p class="text-xl opacity-50">No tasks to show</p>
 			</div>
 		{/if}

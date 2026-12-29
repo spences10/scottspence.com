@@ -12,7 +12,7 @@ is_private: false
 
 I'm going to go over globally styling the Gatsby Default Starter with
 styled-components v5, I've done this in the [past with
-styled-components v4](https://scottspence.com/posts/gatsby-starter-to-styled-components/) but I've changed my approach and want to
+styled-components v4](https://scottspence.com/posts/gatsby-starter-to-styled-components) but I've changed my approach and want to
 document it.
 
 I'll be swapping out the styles included with a CSS reset and adding
@@ -236,7 +236,7 @@ export const wrapRootElement = wrap;
 
 Onto the main reason for this post, with the [v5 release](https://styled-components.com/releases#v5.0.0) of
 styled-components the use of `@imports` in `createGlobalStyle` isn't
-working, (that approach is [detailed here](https://scottspence.com/posts/gatsby-starter-to-styled-components/#3-global-style)) it's recommended that you
+working, (that approach is [detailed here](https://scottspence.com/posts/gatsby-starter-to-styled-components#3-global-style)) it's recommended that you
 embed these into your HTML index file, etc.
 
 > NOTE: At this time we recommend not using @import inside of
@@ -280,9 +280,9 @@ The [styled-components ThemeProvider](https://styled-components.com/docs/api#the
 your styles throughout a project.
 
 Part of the inspiration for my approach came from Sid's talk at React
-Advanced which [I wrote about](https://scottspence.com/posts/react-advanced-london-2019/#siddharth-kshetrapal---design-systems-design-system) and part from watching the Tailwind CSS
+Advanced which [I wrote about](https://scottspence.com/posts/react-advanced-london-2019#siddharth-kshetrapal---design-systems-design-system) and part from watching the Tailwind CSS
 courses from Adam Wathan on Egghead.io check out the playlist here:
-[Introduction to Tailwind and the Utility first workflow](https://egghead.io/playlists/introduction-to-tailwind-and-the-utility-first-workflow-0b697b10)
+[Introduction to Tailwind and the Utility first workflow](https://web.archive.org/web/20200810085309/https://egghead.io/playlists/introduction-to-tailwind-and-the-utility-first-workflow-0b697b10)
 
 With the ThemeProvider I can have things like colours, sizes, font
 weights in one place so that there is a consistent set of presets to
@@ -566,7 +566,7 @@ That's it for this one!
 
 ## Here's a video detailing the process 📺
 
-<YouTube youTubeId="8jlh_FyuM8c" />
+<YouTube youtube_id="8jlh_FyuM8c" />
 
 ## Thanks for reading 🙏
 
@@ -580,7 +580,7 @@ Follow me on [Twitter](https://twitter.com/spences10) or [Ask Me Anything](https
 
 - [Design Systems Design System - Siddharth Kshetrapal](https://www.youtube.com/watch?v=Dd-Y9K7IKmk&feature=emb_title)
 - [Tailwind full config](https://github.com/tailwindcss/designing-with-tailwindcss/blob/master/01-getting-up-and-running/07-customizing-your-design-system/tailwind-full.config.js)
-- [Introduction to Tailwind and the Utility first workflow](https://egghead.io/playlists/introduction-to-tailwind-and-the-utility-first-workflow-0b697b10)
+- [Introduction to Tailwind and the Utility first workflow](https://web.archive.org/web/20200810085309/https://egghead.io/playlists/introduction-to-tailwind-and-the-utility-first-workflow-0b697b10)
 - [Design and Implement Common Tailwind Components](https://egghead.io/playlists/design-and-implement-common-tailwind-components-8fbb9b19)
 - [Build a Responsive Navbar with Tailwind](https://egghead.io/playlists/build-a-responsive-navbar-with-tailwind-4d328a35)
 - [Build and Style a Dropdown in Tailwind](https://egghead.io/playlists/build-and-style-a-dropdown-in-tailwind-7f34fead)

@@ -100,6 +100,6 @@ Now I can click on the 'Go to Dashboard' button and visit the site.
 That's it, now you can have your own social links page.
 
 If you want to take it further you can add in your own socials, the
-code is available on Jamie's github [here](https://github.com/notrab/shortcuts/).
+code is available on Jamie's github [here](https://web.archive.org/web/20240215064515/https://github.com/notrab/shortcuts/).
 
 Thanks for reading!

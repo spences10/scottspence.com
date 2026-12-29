@@ -13,7 +13,7 @@ This is a guide that will cover upgrading Windows Subsystem Linux
 
 I found this post on [dev.to](https://dev.to) this weekend detailing going from
 version 18.04 to 18.10 on Ubuntu for Windows Subsystem Linux. You will
-know form [earlier posts from me](https://scottspence.com/posts/wsl-bootstrap-2019/#update-upgrade-and-autoremove) that trying to go the update route
+know form [earlier posts from me](https://scottspence.com/posts/wsl-bootstrap-2019#update-upgrade-and-autoremove) that trying to go the update route
 on WSL is time consuming and you're basically better off starting
 again.
 

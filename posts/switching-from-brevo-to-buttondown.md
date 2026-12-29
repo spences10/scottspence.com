@@ -71,7 +71,7 @@ my old GraphCMS colleague [Frederik Eychenié](https://twitter.com/feychenie) su
 from your own platform has become nearly impossible](https://cfenollosa.com/blog/after-self-hosting-my-email-for-twenty-three-years-i-have-thrown-in-the-towel-the-oligopoly-has-won.html) which was an
 interesting read.
 
-<Tweet tweetLink="spences10/status/1705661419369185746" />
+<Tweet tweet_link="spences10/status/1705661419369185746" />
 
 Several suggestions from Svelte Society community leader [Kev](https://twitter.com/kevmodrome) I'll
 list here if you're interested:

@@ -16,7 +16,7 @@ There's a few dependencies that are detailed by the Cypress CLI output
 that helps you understand what needs to be installed, there were a few
 that took a bit of searching to find but I've got it working in now.
 
-Unlike the post [I did previously](https://scottspence.com/2020/12/09/gui-with-wsl/) on doing it with Debian based WSL
+Unlike the post [I did previously](https://scottspence.com/posts/gui-with-wsl) on doing it with Debian based WSL
 instances like Ubuntu and Debian there's no need to set the
 *$DISPLAY* variable like detailed in [Nicky's post](https://nickymeuleman.netlify.app/blog/gui-on-wsl2-cypress).
 

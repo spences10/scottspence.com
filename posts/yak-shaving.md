@@ -30,7 +30,7 @@ illustrates Yak Shaving. 👇
 <!-- cSpell:ignore sehc -->
 
 <Details button_text="Expand to watch.">
-  <YouTube youTubeId="AbSehcT19u0" />
+  <YouTube youtube_id="AbSehcT19u0" />
 </Details>
 
 If you can't watch it from the video here's the description of what
@@ -95,4 +95,4 @@ it.
 
 - [Seth Godin - Don't Shave That Yak!](https://seths.blog/2005/03/dont_shave_that/)
 - [Wiktionary - Ren and Stimpy reference](https://en.wiktionary.org/wiki/yak_shaving)
-- [Jason Lengstorf - meta-work](https://www.jason.af/yak-shaving)
+- [Jason Lengstorf - meta-work](https://jason.energy/yak-shaving/)

@@ -5,7 +5,7 @@ tags: ['sveltekit', 'resource', 'how-to']
 is_private: false
 ---
 
-I came across this issue when adding [real-time analytics to my site](https://scottspence.com/posts/adding-real-time-analytics-to-my-sveltekit-site-with-fathom/),
+I came across this issue when adding [real-time analytics to my site](https://scottspence.com/posts/adding-real-time-analytics-to-my-sveltekit-site-with-fathom),
 essentially what I wanted to do was get some analytics data from a
 server endpoint and pass that to the page.
 

@@ -25,12 +25,12 @@ writing this:
 Sorry, anyways! Onwards!!
 
 As a developer, a developer of web, and someone that writes a lot in
-my [digital garden](https://scottspence.com/garden) I use Markdown on a daily basis, but what is
+my [digital garden](https://scottspence.com/posts) I use Markdown on a daily basis, but what is
 Markdown?
 
 ## Introduction: What's Markdown then?
 
-<YouTube youTubeId="kKAQhz0KxNU" />
+<YouTube youtube_id="kKAQhz0KxNU" />
 
 Essentially Markdown is a way to format your text, like you would in
 Microsoft Word but without using the toolbar to select the format for
@@ -81,7 +81,7 @@ follow along I'll be using VS Code and Prettier.
 There's also [Markdown Forge](https://www.markdownforge.com/about) by [Justin Juno](https://twitter.com/justinjunodev) which is a very handy
 tool for writing Markdown in the browser.
 
-<YouTube youTubeId="vaELw_YJF-M" />
+<YouTube youtube_id="vaELw_YJF-M" />
 
 ## Paragraphs and Text Decoration
 
@@ -138,7 +138,7 @@ the word/paragraph.
 markdownContent={`This is ~~strikethrough~~.\n\nThis is not ~strikethrough~.`}
 />
 
-<YouTube youTubeId="iTSFkvJqQlw" />
+<YouTube youtube_id="iTSFkvJqQlw" />
 
 ## Markdown Headings
 
@@ -163,7 +163,7 @@ With this way of doing Markdown headings if you put these in a
 This means you can reference the headings in a table of contents when
 there is a particularly large amount of text in the document.
 
-<YouTube youTubeId="Q01cSkVGugI" />
+<YouTube youtube_id="Q01cSkVGugI" />
 
 ## Markdown Links
 
@@ -174,14 +174,14 @@ For a raw link you want displayed you can add it as is, or surround it
 with angle brackets.
 
 <MarkdownParser rows={6}
-markdownContent={`Raw link: https://scottspence.com/garden\n\nWith angle brackets: <https://scottspence.com/garden>`}
+markdownContent={`Raw link: https://scottspence.com/posts\n\nWith angle brackets: <https://scottspence.com/posts>`}
 />
 
 To link text wrap the text you want to link in square brackets with
 parenthesis at the end with the link in there:
 
 <MarkdownParser
-markdownContent={`Check out my [digital garden](https://scottspence.com/garden) for more content.`}
+markdownContent={`Check out my [digital garden](https://scottspence.com/posts) for more content.`}
 />
 
 There is also the option to add a title to the link where hovering the
@@ -189,7 +189,7 @@ link will show the title, do this by adding the title in quotes after
 the hyperlink.
 
 <MarkdownParser
-markdownContent={`Check out my [digital garden](https://scottspence.com/garden 'check it out') for more content.`}
+markdownContent={`Check out my [digital garden](https://scottspence.com/posts 'check it out') for more content.`}
 />
 
 This way of adding links can become a bit disorienting if there are
@@ -206,7 +206,7 @@ The approach I like to take is using keys or references:
 ```markdown
 <!-- This isn't great to read -->
 
-Check out my [digital garden](https://scottspence.com/garden) for more
+Check out my [digital garden](https://scottspence.com/posts) for more
 content.
 ```
 
@@ -217,7 +217,7 @@ Check out my [digital garden][1] for more content.
 
 <!-- Links -->
 
-[1]: https://scottspence.com/garden 'add a title here'
+[1]: https://scottspence.com/posts 'add a title here'
 ```
 
 ```markdown
@@ -227,7 +227,7 @@ Check out my [digital garden] for more content.
 
 <!-- Links -->
 
-[digital garden]: https://scottspence.com/garden 'title here'
+[digital garden]: https://scottspence.com/posts 'title here'
 ```
 
 The several examples there are all valid ways to add links, also
@@ -260,7 +260,7 @@ have the ampersand removed and look like this:
 
 <!-- cSpell:ignore Knctg -->
 
-<YouTube youTubeId="Knctg-2vWRo" />
+<YouTube youtube_id="Knctg-2vWRo" />
 
 ## Markdown Images
 
@@ -306,7 +306,7 @@ using keys and references here:
 
 <!-- cSpell:ignore 7GVSEuif8_o -->
 
-<YouTube youTubeId="7GVSEuif8_o" />
+<YouTube youtube_id="7GVSEuif8_o" />
 
 ## Markdown Lists
 
@@ -368,7 +368,7 @@ bullet paragraph and the additional content to go in there:
 
 <!-- cSpell:ignore 3RMGk8Fymv4 -->
 
-<YouTube youTubeId="3RMGk8Fymv4" />
+<YouTube youtube_id="3RMGk8Fymv4" />
 
 ### Check Boxes
 
@@ -387,7 +387,7 @@ brackets indicating if it is checked or not:
 <MarkdownParser
 markdownContent={`- [ ] Check, check one\n- [x] Check two`} />
 
-<YouTube youTubeId="aqKnADsZkz0" />
+<YouTube youtube_id="aqKnADsZkz0" />
 
 ## Line Breaks
 
@@ -407,7 +407,7 @@ Line one<br/> Line two<br/> Line three<br/>
 
 <!-- cSpell:ignore hCln_m1vgww -->
 
-<YouTube youTubeId="hCln_m1vgww" />
+<YouTube youtube_id="hCln_m1vgww" />
 
 ## Horizontal Rules
 
@@ -427,7 +427,7 @@ but I'm detailing the differences here.
 Take note of the clear line between the content and the hyphens, if
 there is no clear break between the two then that will render a h1.
 
-<YouTube youTubeId="kaJG1k1X8SQ" />
+<YouTube youtube_id="kaJG1k1X8SQ" />
 
 ## Block Quotes
 
@@ -443,7 +443,7 @@ may be limitations on with the Markdown parser being used.
 <MarkdownParser
 markdownContent={`> Block Quotes Are Cool!\n>\n> **- Yo!**`} />
 
-<YouTube youTubeId="vN1e_zVbCGE" />
+<YouTube youtube_id="vN1e_zVbCGE" />
 
 ## Code Blocks
 
@@ -483,7 +483,7 @@ world!')\n\`\`\`\n`} />
 
 <!-- cSpell:ignore Hwok0c9V1Fo -->
 
-<YouTube youTubeId="Hwok0c9V1Fo" />
+<YouTube youtube_id="Hwok0c9V1Fo" />
 
 ## Markdown Tables
 
@@ -532,8 +532,8 @@ in the table, colon on the left (`| :--- |`), left aligned, colon on
 the right (`| ---: |`), right aligned, colon either side `| :---: |`
 centred, here's an example table:
 
-| col 1 | col 2 | col3 |
-| :--- | :---: | ---: |
+| col 1       |    col 2    |        col3 |
+| :---------- | :---------: | ----------: |
 | col 1 row 1 | col 2 row 1 | col 3 row 1 |
 | col 1 row 2 | col 2 row 2 | col 3 row 2 |
 
@@ -553,7 +553,7 @@ columns aren't formatted to fit it could get a bit tricky to read:
 
 <!-- cSpell:ignore x6UQpbkrmus -->
 
-<YouTube youTubeId="x6UQpbkrmus" />
+<YouTube youtube_id="x6UQpbkrmus" />
 
 ## Resources
 

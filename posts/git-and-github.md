@@ -126,7 +126,7 @@ was then successfully merged as PR [#2](https://github.com/amandeepmittal/awesom
 
 ## Resources
 
-A great resource for me was [Git-It](https://jlord.us/git-it/index.html)
+A great resource for me was [Git-It](https://github.com/jlord/git-it-electron)
 
 And obviously the [GitHub Help](https://help.github.com/) documentation.
 

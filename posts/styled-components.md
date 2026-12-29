@@ -14,7 +14,7 @@ to look something like this:
 
 This is what it will look like by the end of this post:
 
-![theme switch with styled-components](https://thepracticaldev.s3.amazonaws.com/i/5dwv10zpqa13wb4pr47l.gif)
+<video controls muted loop playsinline preload="none" width="730" height="672" poster="https://res.cloudinary.com/defkmsrpw/video/upload/so_0,q_auto,f_auto/scottspence.com/5dwv10zpqa13wb4pr47l.jpg" src="https://res.cloudinary.com/defkmsrpw/video/upload/scottspence.com/5dwv10zpqa13wb4pr47l.mp4" aria-label="theme switch with styled-components"></video>
 
 But first, preamble✨: I have always struggled with styling sites, it
 seems to be an aspect of starting web development that is either an
@@ -726,7 +726,7 @@ I have put all of the examples we have gone over here in a working
 example for you to play around with the theming and styled-components,
 enjoy.
 
-[https://codesandbox.io/s/x26q7l9vyq?from-embed](https://codesandbox.io/s/x26q7l9vyq?from-embed)
+<https://codesandbox.io/s/x26q7l9vyq?from-embed>
 
 ## Want to know more?
 
@@ -734,7 +734,7 @@ enjoy.
 
 A great resource for getting started with styled-components which
 really helped me is [Simon Vrachliotis](https://twitter.com/simonswiss)'s [egghead.io](https://egghead.io/)
-styled-components [playlist](https://egghead.io/playlists/styled-components-4169206d) which is a great foundation for starting
+styled-components [playlist](https://web.archive.org/web/20181102143113/https://egghead.io/playlists/styled-components-4169206d) which is a great foundation for starting
 out with styled-components the first lesson is for pro members but the
 rest are currently available to watch for free.
 

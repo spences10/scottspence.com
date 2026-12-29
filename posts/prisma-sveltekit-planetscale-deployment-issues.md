@@ -186,7 +186,7 @@ Overall I was super impressed with PlanetScale, I did spend the next
 couple of hours working through various issues with deployment after
 that though. More on that next!
 
-<Tweet tweetLink="spences10/status/1543344326566154242" />
+<Tweet tweet_link="spences10/status/1543344326566154242" />
 
 ## Issues deploying
 
@@ -252,7 +252,7 @@ So, it was at that point I sent the tweet mentioned earlier and I had
 
 So this is the secret sauce that got it working! These two scripts
 were what cleared it all up! This is what was in the post [Josef
-shared](https://josef.dev/posts/svelte-kit-planetscale-and-prisma-on-vercel).
+shared](https://web.archive.org/web/20211207112924/https://josef.dev/posts/svelte-kit-planetscale-and-prisma-on-vercel).
 
 ```json
 "scripts": {
@@ -276,15 +276,15 @@ Massive thanks to both for this!
 There's been a lot of references mentioned, I've gathered them all up
 here if not mentioned already:
 
-- [https://joyofcode.xyz/sveltekit-authentication-using-cookies](https://joyofcode.xyz/sveltekit-authentication-using-cookies)
-- [https://josef.dev/posts/svelte-kit-planetscale-and-prisma-on-vercel](https://josef.dev/posts/svelte-kit-planetscale-and-prisma-on-vercel)
-- [https://flaviocopes.com/prisma-fix-initialize-yet-vercel/](https://flaviocopes.com/prisma-fix-initialize-yet-vercel/)
-- [https://stackoverflow.com/q/70097108/1138354](https://stackoverflow.com/q/70097108/1138354)
-- [https://vercel.com/support/articles/why-does-my-serverless-function-work-locally-but-not-when-deployed](https://vercel.com/support/articles/why-does-my-serverless-function-work-locally-but-not-when-deployed)
-- [https://www.prisma.io/docs/guides/deployment/deployment-guides/deploying-to-vercel](https://www.prisma.io/docs/guides/deployment/deployment-guides/deploying-to-vercel)
-- [https://dev.to/prisma/how-to-setup-a-free-postgresql-database-on-heroku-1dc1](https://dev.to/prisma/how-to-setup-a-free-postgresql-database-on-heroku-1dc1)
-- [https://docs.planetscale.com/tutorials/prisma-quickstart](https://docs.planetscale.com/tutorials/prisma-quickstart)
-- [https://docs.planetscale.com/tutorials/deploy-to-vercel#deploy-to-vercel](https://docs.planetscale.com/tutorials/deploy-to-vercel#deploy-to-vercel)
+- <https://joyofcode.xyz/sveltekit-authentication-using-cookies>
+- <https://web.archive.org/web/20211207112924/https://josef.dev/posts/svelte-kit-planetscale-and-prisma-on-vercel>
+- <https://flaviocopes.com/prisma-fix-initialize-yet-vercel/>
+- <https://stackoverflow.com/q/70097108/1138354>
+- <https://vercel.com/support/articles/why-does-my-serverless-function-work-locally-but-not-when-deployed>
+- <https://www.prisma.io/docs/guides/deployment/deployment-guides/deploying-to-vercel>
+- <https://dev.to/prisma/how-to-setup-a-free-postgresql-database-on-heroku-1dc1>
+- <https://docs.planetscale.com/tutorials/prisma-quickstart>
+- <https://docs.planetscale.com/tutorials/deploy-to-vercel#deploy-to-vercel>
 
 ## Conclusion
 

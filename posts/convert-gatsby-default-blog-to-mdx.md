@@ -16,7 +16,7 @@ All the cool kids are using Gatsby and MDX in their blogs these days.
 If you already have a blog that uses Gatsby but want to move onto the
 new hotness then this is the guide for you.
 
-<YouTube youTubeId="gck4RjaX5D4" />
+<YouTube youtube_id="gck4RjaX5D4" />
 
 ## Versions:
 
@@ -85,31 +85,31 @@ all the pages and data nodes are generated.
 Change all markdown remark occurrences with MDX, that's the initial
 GraphQL query in create pages, then again in the result.
 
-![initial gatsby node changes](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/initialGatsbyNode.png)
+![initial gatsby node changes](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/initialGatsbyNode.png)
 
 Then change the `node.internal.type` in `onCreateNode` from
 `MarkdownRemark` to `Mdx`.
 
-![last gatsby node changes](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/lastGatsbyNode.png)
+![last gatsby node changes](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/lastGatsbyNode.png)
 
 ## `gatsby-config.js`
 
 Here we're going to replace `gatsby-transformer-remark` with
 `gatsby-mdx`
 
-![replace transformer remark with gatsby-mdx](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/gatsbyConfig.png)
+![replace transformer remark with gatsby-mdx](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/gatsbyConfig.png)
 
 ## `index.js`
 
 Here we're going to alter the `posts` variable to take the `Mdx`
 edges.
 
-![replace all markdown edges](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/indexPageEdges.png)
+![replace all markdown edges](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/indexPageEdges.png)
 
 The `Mdx` edges are taken from the page query, which is also altered
 to use `allMdx` in place of `allMarkdownRemark`.
 
-![index page query](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/indexPageQuery.png)
+![index page query](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/indexPageQuery.png)
 
 ## `blog-post.js`
 
@@ -117,17 +117,17 @@ Now last on the list to get MDX working is the blog post template,
 we're going to need to import `MDXRenderer` from `gatsby-mdx` we're
 going to replace `dangerouslySetInnerHTML` with this shortly.
 
-![MDX renderer](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/importMdxRenderer.png)
+![MDX renderer](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/importMdxRenderer.png)
 
 Here's where we use it, we'll come onto `post.code.body`.
 
-![replace dangerously set html](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/replaceDangerHtml.png)
+![replace dangerously set html](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/replaceDangerHtml.png)
 
 Again in the query we're replacing `markdownRemark` with `mdx` and
 this time also doing away with `html` from the query and adding in
 `code` for `body` which we're using in our render method.
 
-![blog post query](https://now-images-wine.now.sh/2019/convert-gatsby-default-blog-to-mdx/blogPostQuery.png)
+![blog post query](https://now-images-wine.vercel.app/2019/convert-gatsby-default-blog-to-mdx/blogPostQuery.png)
 
 ## Now we're using MDX!
 

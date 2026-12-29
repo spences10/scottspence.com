@@ -35,7 +35,7 @@ From *Adam Wathan:*
 }
 ```
 
-<Tweet tweetLink="adamwathan/status/959078631434731521" />
+<Tweet tweet_link="adamwathan/status/959078631434731521" />
 
 ## Images
 
@@ -54,7 +54,7 @@ From *Steve Schoger:*
 
 ![circle images](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1614858540/scottspence.com/circleImages-30b19bb25510c6ba66ef181a3023ebac.jpg)
 
-<Tweet tweetLink="steveschoger/status/950764423643320320" />
+<Tweet tweet_link="steveschoger/status/950764423643320320" />
 
 ## Gradients
 
@@ -68,7 +68,7 @@ Nice Gradient Swatches: [gradientmagic.com](https://www.gradientmagic.com/#)
 Animated gradients, via Chris Biscardi, example: [animated gradients
 CodeSandbox](https://codesandbox.io/s/muddy-sun-gp0el)
 
-<Tweet tweetLink="chrisbiscardi/status/1259606045858467840" />
+<Tweet tweet_link="chrisbiscardi/status/1259606045858467840" />
 
 ## Colours
 
@@ -83,7 +83,7 @@ HSLA Colour picker: [A Most Excellent HSL Color Picker](https://hslpicker.com/)
 Colour contrast picker, this will give you a selection of colours with
 a 4.5:1 ratio: [tanaguru contrast finder](https://contrast-finder.tanaguru.com/)
 
-Leet speak and colours: [bada55.io](https://bada55.io/)
+Leet speak and colours: [bada55.io](https://web.archive.org/web/20200531175355/http://bada55.io/)
 
 For getting shades of a colour I lke to use 0to255 : [0to255.com](https://www.0to255.com/)
 
@@ -95,7 +95,7 @@ Colour Space has a nice UI for creating colour pallets:
 Adobe Colour Wheel has good presets for picking colour pallets:
 [color.adobe.com](https://color.adobe.com)
 
-Automatic UI Colour Palette Generator: [palx.jxnblk.com](https://palx.jxnblk.com/)
+Automatic UI Colour Palette Generator: [palx.jxnblk.com](https://github.com/jxnblk/palx)
 
 Name a colour from hex: [color-hex.com](https://www.color-hex.com/)
 
@@ -116,11 +116,11 @@ React colour tools: [react-color-tools.surge.sh](https://react-color-tools.surge
 I've asked this question a couple of times before, *"is there a way
 to list the internal browser colours?"*
 
-<Tweet tweetLink="spences10/status/1259077547683459073" />
+<Tweet tweet_link="spences10/status/1259077547683459073" />
 
 The last time I asked [Mathias Bynens](https://twitter.com/mathias) answered!
 
-<Tweet tweetLink="mathias/status/1259120846679035904" />
+<Tweet tweet_link="mathias/status/1259120846679035904" />
 
 If you want the list go to the [the CSS3 spec](https://drafts.csswg.org/css-color/#named-colors) and run this snippet in
 the dev console:
@@ -153,11 +153,11 @@ Width for elements changing when using numbers? Check:
 
 I asked and the community of course responded!
 
-<Tweet tweetLink="spences10/status/1103650317554593793" />
+<Tweet tweet_link="spences10/status/1103650317554593793" />
 
 I also found the original tweet I saw from Wes Bos back in 2017!
 
-<Tweet tweetLink="wesbos/status/932644812582522880" />
+<Tweet tweet_link="wesbos/status/932644812582522880" />
 
 ## CSS Grid
 

@@ -32,7 +32,7 @@ SEO component for Gatsby and found a closed [GitHub PR on seo](https://github.co
 Dustin Schau with some [great notes from Andrew Welch](https://github.com/gatsbyjs/gatsby/pull/10780#issuecomment-451048608) on SEO and a
 link to a presentation he did back in 2017, great stuff.
 
-<Vimeo vimeoId="246846978" />
+<Vimeo vimeo_id="246846978" />
 
 ## Gatsby SEO
 
@@ -172,7 +172,7 @@ TSDX for [TypeScript package development](https://github.com/jaredpalmer/tsdx).
 There's still a lot to do with the component, currently I'm
 overwriting some of the tags in this project after writing a
 serverless function to generate [Open Graph Images with Gatsby and
-Now](https://scottspence.com/posts/serverless-og-images/) which uses these tags:
+Now](https://scottspence.com/posts/serverless-og-images) which uses these tags:
 
 ```jsx
 <meta property="og:image" content={ogImageUrl} />

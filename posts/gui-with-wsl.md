@@ -30,7 +30,7 @@ before. This post stayed shelved since the start of October but now
 I'm picking it up again thanks to [Nicky Meuleman](https://twitter.com/NMeuleman)'s guide on [Using
 Graphical User Interfaces like Cypress' in WSL2](https://nickymeuleman.netlify.app/blog/gui-on-wsl2-cypress) and his other post on
 [Linux on windows WSL2 ZSH Docker](https://nickymeuleman.netlify.app/blog/linux-on-windows-wsl2-zsh-docker) that post also spawned the last
-post I did on my [Notes on Zsh and Oh My Zsh](https://scottspence.com/posts/zsh-and-oh-my-zsh/) with the great section
+post I did on my [Notes on Zsh and Oh My Zsh](https://scottspence.com/posts/zsh-and-oh-my-zsh) with the great section
 he did on [setting up Zsh](https://nickymeuleman.netlify.app/blog/linux-on-windows-wsl2-zsh-docker#zsh).
 
 So, what am I doing in this post? Ripping off Nicky's content? Pretty
@@ -74,7 +74,7 @@ of Windows 10 I'd hazard a guess that it'll be available Spring/Summer
 release.
 
 If you absolutely must have this functionality yourself then I'd
-suggest giving [Windows insiders](https://insider.windows.com/en-gb/for-developers) a try. I've been on Windows insiders
+suggest giving [Windows insiders](https://www.microsoft.com/windowsinsider/) a try. I've been on Windows insiders
 in the past and would prefer to stay on the normal release schedule
 for now.
 
@@ -93,7 +93,7 @@ it, I've also made a post on when I initially set up my machine to use
 WSL in the summer.
 
 - [Linux on Windows WSL2 Zsh Docker](https://nickymeuleman.netlify.app/blog/linux-on-windows-wsl2-zsh-docker)
-- [WSL Bootstrap 2020](https://scottspence.com/posts/wsl-bootstrap-2020/)
+- [WSL Bootstrap 2020](https://scottspence.com/posts/wsl-bootstrap-2020)
 
 ## Debian install and config
 
@@ -162,7 +162,7 @@ the GUI goodness. So I'm going to forgo adding anything fancy to Zsh
 other than Oh My Zsh.
 
 If you're interested in configuring Zsh a bit more then check out the
-[Notes on Zsh and Oh My Zsh](https://scottspence.com/posts/zsh-and-oh-my-zsh/) post I made which covers a fair bit of
+[Notes on Zsh and Oh My Zsh](https://scottspence.com/posts/zsh-and-oh-my-zsh) post I made which covers a fair bit of
 customisation.
 
 ```bash
@@ -409,6 +409,6 @@ Boom! GUI running in WSL!!
 
 <!-- cSpell:ignore hhxMFVQsklI -->
 
-<YouTube youTubeId="" />
+<YouTube youtube_id="" />
 
 <!-- cSpell:ignore commandline,vcxsrv -->

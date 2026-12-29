@@ -26,8 +26,8 @@ custom domain is a nice touch but as far as I know not essential.
 
 If you want to set up a custom email address to send from, I have done
 this in the past with Zoho and you can check [Setting up a Custom
-Email with Zoho](https://scottspence.com/posts/custom-email-domain-with-now/) for details on that and also [Setting up ProtonMail
-with Vercel](https://scottspence.com/posts/setting-up-proton-mail-with-vercel/) they're both for Vercel via the Vercel CLI.
+Email with Zoho](https://scottspence.com/posts/custom-email-domain-with-now) for details on that and also [Setting up ProtonMail
+with Vercel](https://scottspence.com/posts/setting-up-proton-mail-with-vercel) they're both for Vercel via the Vercel CLI.
 
 <!-- cSpell:ignore kwes -->
 
@@ -38,7 +38,7 @@ great validation that I can use.
 Also it was what I had in place already, if you're interested in Kwes
 Forms take a look at the video here:
 
-<YouTube youTubeId="ZSFn1lnlAZw" />
+<YouTube youtube_id="ZSFn1lnlAZw" />
 
 There are also other videos from friends of mine detailing the same
 process:

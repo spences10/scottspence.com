@@ -6,10 +6,10 @@ is_private: false
 ---
 
 I spent a couple of days now questioning how and what I write after
-reading a [post from Richard Haines](https://richardhaines.dev/on-my-mind/). In his post he mentioned how he
+reading a [post from Richard Haines](https://web.archive.org/web/20200813202859/https://richardhaines.dev/on-my-mind/). In his post he mentioned how he
 stumbled across the Digital Garden idea.
 
-Richard's post led me to [Chris Biscardi's thoughts](https://www.christopherbiscardi.com/what-is-a-digital-garden) on that and in
+Richard's post led me to [Chris Biscardi's thoughts](https://web.archive.org/web/20200918162125/https://www.christopherbiscardi.com/what-is-a-digital-garden) on that and in
 turn [Joel Hooks](https://joelhooks.com/digital-garden) and his thoughts on it.
 
 Both Joel and Chris mention a post from [Amy Hoy](https://twitter.com/amyhoy) (who I've just
@@ -46,18 +46,18 @@ assets:
 - 47mb after removing images
 
 That was ok, however, I've now got the posts folder down to *4.3mb*
-after [Moving Large Markdown Assets to a CDN](https://scottspence.com/posts/large-md-assets-to-cdn/) and the project builds
+after [Moving Large Markdown Assets to a CDN](https://scottspence.com/posts/large-md-assets-to-cdn) and the project builds
 25% faster!
 
 There's still social sharing cards, now they are [generated with a
-serverless function](https://scottspence.com/posts/serverless-og-images/), which was another great learning experience!
+serverless function](https://scottspence.com/posts/serverless-og-images), which was another great learning experience!
 
 That is another thing to come out of this paradigm shift and how I'm
 going to do things in _my_ Digital Garden, a site that builds 25%
 faster than before.
 
 I'll go into more detail on this in the upcoming post [Moving from Now
-to Netlify then back to Now](https://scottspence.com/posts/moving-from-now-to-netlify/), I think the title explains a lot of what
+to Netlify then back to Now](https://scottspence.com/posts/moving-from-now-to-netlify), I think the title explains a lot of what
 the content will be on that one.
 
 ## The way it's going to be

@@ -77,7 +77,7 @@ too.
 
 <!-- cSpell:ignore Hideckies -->
 
-There's another option to use which I found on the [Blog by Hideckies](https://blog.hdks.org/Environment-Variables-in-SvelteKit-and-Vercel/)
+There's another option to use which I found on the [Blog by Hideckies](https://web.archive.org/web/20220704051543/https://blog.hdks.org/Environment-Variables-in-SvelteKit-and-Vercel/)
 in their example it's a `svelte.config.js` change:
 
 ```js

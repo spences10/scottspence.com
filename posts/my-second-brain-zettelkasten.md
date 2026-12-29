@@ -13,7 +13,7 @@ For as long as I have been learning web development (<DateDistance
 date="2016-06-15" />) I have been taking notes. Partly notes to help
 clarify my understanding of something and partly for future me.
 
-That's why I have my [digital garden](https://scottspence.com/garden), an online collection of my
+That's why I have my [digital garden](https://scottspence.com/posts), an online collection of my
 learning over the years.
 
 What is in my garden is not the full extent of the notes I have taken
@@ -47,7 +47,7 @@ history going back to [the start of 2017](https://gist.github.com/spences10/5c49
 
 As this list started to grow I also had other areas that I needed to
 keep these little one-liners to hand, git being the largest but other
-things like [how to screen snip](https://cheatsheets.xyz/mac/#screen-snip) on macOS and [kill a process](https://cheatsheets.xyz/bash/#kill-process-on-port) with
+things like [how to screen snip](https://cheatsheets.xyz/macos#screen-snip) on macOS and [kill a process](https://cheatsheets.xyz/bash/#kill-process-on-port) with
 bash, all started adding up.
 
 I moved them all into [one repository](https://github.com/spences10/cheat-sheets) for ease of access for me.

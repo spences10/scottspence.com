@@ -235,7 +235,7 @@ The error message looks something like this:
 (upower:185): UPower-WARNING **: 18:38:44.618: Cannot connect to upowerd: Could not connect: No such file or directory
 ```
 
-There's a post on [Miguel Alex Cantu](http://blog.miguelalexcantu.com/2020/12/fixing-upower-warning-wslzshspaceship.html)'s blog about this and there's a
+There's a post on [Miguel Alex Cantu](https://web.archive.org/web/20220518100235/http://blog.miguelalexcantu.com/2020/12/fixing-upower-warning-wslzshspaceship.html)'s blog about this and there's a
 spaceship config option for it.
 
 ```bash

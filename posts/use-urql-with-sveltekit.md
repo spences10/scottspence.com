@@ -11,7 +11,7 @@ can check out for URQL itself if you need to go more in depth. This
 will be covering initialising the client and making some simple
 queries with it.
 
-If you weren't aware, I did a [post on this](https://scottspence.com/posts/use-urql-with-svelte/) a while back, (or you may
+If you weren't aware, I did a [post on this](https://scottspence.com/posts/use-urql-with-svelte) a while back, (or you may
 have been directed here from that post, maybe?) but if you've been
 following SvelteKit for a while now you'll know that [things have
 changed slightly](https://github.com/sveltejs/kit/discussions/5774).
@@ -50,7 +50,7 @@ play button, this returns a list of all the characters in the API.
 
 <!-- cSpell:ignore rickandmortyapi,graphiql -->
 
-\[![rickandmortyapi-graphiql](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664657798/scottspence.com/rickandmortyapi-graphiql.png)\] [rickandmortyapi-graphiql](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664657798/scottspence.com/rickandmortyapi-graphiql.png)
+[![rickandmortyapi-graphiql](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664657798/scottspence.com/rickandmortyapi-graphiql.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664657798/scottspence.com/rickandmortyapi-graphiql.png)
 
 The other query is for a single character by ID, I can add another
 query to the explorer by clicking the plus button next to where it
@@ -85,8 +85,7 @@ that can be used, in this case it's only the `id` variable that I will
 get an option for. If I select that and add in a value, say `1` and
 then hit the play button I get the following response:
 
-\[![rickandmortyapi-graphql-single-character](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664658680/scottspence.com/rickandmortyapi-graphql-single-character.png)\]
-[rickandmortyapi-graphql-single-character](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664658680/scottspence.com/rickandmortyapi-graphql-single-character.png)
+[![rickandmortyapi-graphql-single-character](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664658680/scottspence.com/rickandmortyapi-graphql-single-character.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1664658680/scottspence.com/rickandmortyapi-graphql-single-character.png)
 
 Now I have the two queries I need to start working with the data in a
 SvelteKit project.
@@ -133,7 +132,7 @@ Now I can test everything is working by running the project with
 URQL is used on the client (the browser) so the calls to the API can
 be made in Svelte `+page.svelte` and `+layout.svelte` files.
 
-Because the the URQL client uses the [Svelte Context API](https://svelte.dev/tutorial/context-api) to
+Because the the URQL client uses the [Svelte Context API](https://svelte.dev/tutorial/svelte/context-api) to
 `setContextClient` and `getContextClient` there's no opinion as far as
 I know where it should go. Typically I'll create a client it in a
 place accessible by other pages so the most logical place (to me) is

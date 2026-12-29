@@ -8,10 +8,14 @@ import {
 	heartbeat,
 	remove_session,
 } from './active-sessions';
+import { is_blocked_referrer } from './blocked-domains';
 import {
 	extract_metadata_from_event,
 	format_live_stats_breakdown,
+	normalise_live_referrer,
 } from './live-analytics.helpers';
+import { queue_js_ping } from './queue';
+import { get_client_ip, get_visitor_hash } from './utils';
 
 /**
  * Send heartbeat - client pings every 5s to say "I'm still here"
@@ -22,11 +26,30 @@ export const send_heartbeat = command(
 	v.object({
 		session_id: v.string(),
 		path: v.string(),
+		referrer: v.optional(v.pipe(v.string(), v.maxLength(2048))),
 	}),
-	({ session_id, path }) => {
-		const metadata = extract_metadata_from_event(getRequestEvent());
+	({ session_id, path, referrer }) => {
+		const event = getRequestEvent();
+		const metadata = extract_metadata_from_event(event);
 
-		heartbeat(session_id, path, metadata);
+		// Same hash and path as the server-side page view in hooks, so
+		// the two join up: a page view with a ping ran JavaScript
+		queue_js_ping({
+			visitor_hash: get_visitor_hash(
+				get_client_ip(event.request),
+				event.request.headers.get('user-agent'),
+			),
+			path: path.toLowerCase(),
+			created_at: Date.now(),
+		});
+
+		heartbeat(session_id, path, {
+			...metadata,
+			// Blocked (spam) referrers are dropped, same as at ingestion
+			referrer: is_blocked_referrer(referrer ?? null)
+				? undefined
+				: normalise_live_referrer(referrer),
+		});
 
 		return {
 			unique_visitors: get_active_visitor_count(),

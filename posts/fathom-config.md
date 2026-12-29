@@ -151,5 +151,5 @@ export const A = (props) => {
 ```
 
 I've written before on how to [Add Analytics Tracking Links to your
-Markdown](https://scottspence.com/posts/add-tracking-links-to-your-markdown/) this still stands apart from there's no need to include
+Markdown](https://scottspence.com/posts/add-tracking-links-to-your-markdown) this still stands apart from there's no need to include
 quotes (`""`) around the `goalId`.

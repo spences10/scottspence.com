@@ -142,7 +142,7 @@ corporates. Used absolutely everywhere and the most supported
 platform.
 
 Again, bring your own hardware or buy a pre-built machine! I [built my
-own machine](https://www.scottspence.com/posts/first-time-pc-build) <DD date="2020-05-30" /> ago and it's still going strong.
+own machine](https://scottspence.com/posts/first-time-pc-build) <DD date="2020-05-30" /> ago and it's still going strong.
 
 *Development Environment Setup*
 

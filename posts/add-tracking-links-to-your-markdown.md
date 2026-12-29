@@ -12,7 +12,7 @@ is_private: false
 I'm talking Fathom Analytics again, this time about tracking link
 clicks in my Markdown.
 
-I have written about how to [track custom events](https://scottspence.com/posts/track-custom-events-with-fathom-analytics/) with Fathom
+I have written about how to [track custom events](https://scottspence.com/posts/track-custom-events-with-fathom-analytics) with Fathom
 previously and this is really an extension to that post.
 
 If you would like to try Fathom and get a £10 discount on your first
@@ -228,7 +228,7 @@ In this video detail what I've been writing about.
 
 <!-- cSpell:ignore Ihbx -->
 
-<YouTube youTubeId="0BVIhZk" />
+<YouTube youtube_id="0BVIhZk" />
 
 ## Resources 📑
 

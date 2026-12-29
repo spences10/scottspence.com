@@ -1,4 +1,5 @@
 import { command, getRequestEvent, query } from '$app/server';
+import { get_client_ip } from '#lib/analytics/utils.js';
 import {
 	BYPASS_DB_READS,
 	CACHE_DURATIONS,
@@ -7,7 +8,7 @@ import {
 	set_cache,
 } from '#lib/cache/server-cache.js';
 import { reactions } from '#lib/reactions-config.js';
-import { ratelimit } from '#lib/redis/index.js';
+import { ratelimit } from '#lib/server/rate-limit.js';
 import { sqlite_client } from '#lib/sqlite/client.js';
 import * as v from 'valibot';
 
@@ -46,13 +47,10 @@ export const submit_reaction = command(
 		try {
 			// Extract IP server-side to prevent spoofing
 			const { request } = getRequestEvent();
-			const ip =
-				request.headers.get('x-forwarded-for')?.split(',')[0] ||
-				request.headers.get('x-real-ip') ||
-				'unknown';
+			const ip = get_client_ip(request) ?? 'unknown';
 
 			// Rate limiting
-			const rate_limit_attempt = await ratelimit.limit(ip);
+			const rate_limit_attempt = ratelimit.limit(ip);
 
 			if (!rate_limit_attempt.success) {
 				const time_remaining = Math.floor(

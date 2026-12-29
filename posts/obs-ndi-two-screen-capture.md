@@ -26,23 +26,23 @@ solutions.
 
 Found this one first:
 
-<YouTube youTubeId="Nc2rPvJFwQ8" />
+<YouTube youtube_id="Nc2rPvJFwQ8" />
 
 Which seemed reasonable but I wasn't that keen on installing the whole
-suite from [NDI](https://ndi.tv/) so I did a bit more searching.
+suite from [NDI](https://ndi.video/) so I did a bit more searching.
 
 Then I found this one which doesn't need additional software outside
 of OBS:
 
 <!-- cSpell:ignore 4q1rXLcXRLM -->
 
-<YouTube youTubeId="4q1rXLcXRLM" />
+<YouTube youtube_id="4q1rXLcXRLM" />
 
 So the idea is to set up OBS on both machines and have one pipe the
 output to the other.
 
 The second option I got working after solving the [OBS Fix Display
-Capture not Working](https://scottspence.com/posts/obs-display-capture-not-working/) issue.
+Capture not Working](https://scottspence.com/posts/obs-display-capture-not-working) issue.
 
 Worked a charm, I could see the new machine on my PC where I was going
 to do the stream from to Twitch.

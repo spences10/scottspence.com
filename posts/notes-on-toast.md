@@ -34,7 +34,7 @@ No more Markdown comments, MDX doesn't support the html comments you
 could add into my MDX files so they had to go.
 
 I mainly used html comments to organise my links in my posts, see the
-[Markdown Showdown](https://scottspence.com/posts/writing-with-markdown/) for more on that if you're interested. I means
+[Markdown Showdown](https://scottspence.com/posts/writing-with-markdown) for more on that if you're interested. I means
 that the links I'd have at the bottom of a post wouldn't be labelled
 links, resources, images, etc.
 

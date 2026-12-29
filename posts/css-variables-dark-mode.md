@@ -10,7 +10,7 @@ is_private: false
 </script>
 
 I used CSS variables to make a theme switch, light and dark, I've done
-this [in the past](https://scottspence.com/posts/react-context-api/) using styled-components but not attempted it via
+this [in the past](https://scottspence.com/posts/react-context-api) using styled-components but not attempted it via
 the CSS variables route.
 
 With styled-components you defined your colour schemes or themes in a
@@ -70,7 +70,7 @@ abstract away those gradients and box shadows. Then things started to
 get a bit janky on the first render and I couldn't work out what I had
 done wrong.
 
-<Tweet tweetLink="spences10/status/1256270671539253250" />
+<Tweet tweet_link="spences10/status/1256270671539253250" />
 
 I was getting an awful flash of unstyled content, well I say unstyled
 content, it wasn't actually unstyled as the text was transparent which
@@ -93,16 +93,9 @@ and it wasn't until I found [this article](https://medium.com/fbdevclagos/how-to
 adding the fallback in the wrong place.
 
 ```css
-background: linear-gradient(
-	var(
-		--title-gradient-from,
-		$ {({theme}) => theme.colours.primary[200]}
-	),
-	var(
-		--title-gradient-to,
-		$ {({theme}) => theme.colours.primary[500]}
-	)
-);
+background: linear-gradient(var(--title-gradient-from, $ {({theme}) =>
+	theme.colours.primary[200]}), var(--title-gradient-to, $ {({theme})
+	=> theme.colours.primary[500]}));
 -webkit-background-clip: text;
 background-clip: text;
 -webkit-text-fill-color: transparent;

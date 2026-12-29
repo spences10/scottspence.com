@@ -1,25 +1,41 @@
-import { query } from '$app/server';
 import {
 	CACHE_DURATIONS,
 	get_from_cache,
 	set_cache,
 } from '#lib/cache/server-cache.js';
 import { sqlite_client } from '#lib/sqlite/client.js';
+import { query } from '$app/server';
 import * as v from 'valibot';
 import { get_blocked_domains_array } from './blocked-domains';
 import { BOT_THRESHOLDS } from './bot-thresholds';
 import {
+	get_breakdowns_since,
+	type BreakdownDimension,
+} from './breakdown-rollup';
+import {
 	format_period_stats,
 	get_period_boundaries,
+	get_previous_window,
+	summarise_visits,
+	to_counts_lookup,
+	VISIT_TIMEOUT_MS,
 	type FilterMode,
+	type PeriodComparison,
+	type PeriodCounts,
 	type PeriodStats,
 	type StatsPeriod,
+	type VisitRow,
+	type VisitStats,
 } from './period-stats.helpers';
 import { aggregate_referrers } from './referrer-normalisation';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Re-export types for consumers
 export type {
 	FilterMode,
+	PeriodComparison,
+	PeriodCounts,
 	PeriodStats,
 	StatsPeriod,
 } from './period-stats.helpers';
@@ -61,6 +77,470 @@ const get_behaviour_bot_hashes = (
 		hashes.add(r.visitor_hash as string),
 	);
 	return hashes;
+};
+
+/**
+ * Build the bot WHERE clause for a filter mode
+ * - humans: excludes flagged bots AND behaviour bots
+ * - bots: only detected bots (flagged + behaviour)
+ * - all: no filtering
+ */
+const build_bot_filter = (
+	mode: FilterMode,
+	bot_hashes: string[],
+): { bot_condition: string; bot_args: (string | number)[] } => {
+	const placeholders = bot_hashes.map(() => '?').join(',');
+	if (mode === 'humans') {
+		return bot_hashes.length > 0
+			? {
+					bot_condition: `AND is_bot = 0 AND visitor_hash NOT IN (${placeholders})`,
+					bot_args: bot_hashes,
+				}
+			: { bot_condition: 'AND is_bot = 0', bot_args: [] };
+	}
+	if (mode === 'bots') {
+		return bot_hashes.length > 0
+			? {
+					bot_condition: `AND (is_bot = 1 OR visitor_hash IN (${placeholders}))`,
+					bot_args: bot_hashes,
+				}
+			: { bot_condition: 'AND is_bot = 1', bot_args: [] };
+	}
+	return { bot_condition: '', bot_args: [] };
+};
+
+/**
+ * Referrers from raw events: Direct plus normalised sources
+ * (groups Google variants, filters internal and blocked domains)
+ */
+const get_raw_referrers = (
+	start: number,
+	end: number,
+	bot_condition: string,
+	bot_args: (string | number)[],
+): { referrer: string; views: number; visitors: number }[] => {
+	// Direct traffic (null/empty referrer)
+	const direct_result = sqlite_client.execute({
+		sql: `SELECT
+			COUNT(*) as views,
+			COUNT(DISTINCT visitor_hash) as visitors
+		FROM analytics_events
+		WHERE created_at >= ? AND created_at < ?
+			${bot_condition}
+			AND (referrer IS NULL OR referrer = '')`,
+		args: [start, end, ...bot_args],
+	});
+	const direct_stats = {
+		referrer: 'Direct',
+		views: (direct_result.rows[0]?.views as number) ?? 0,
+		visitors: (direct_result.rows[0]?.visitors as number) ?? 0,
+	};
+
+	// Fetch more than we need since grouping will consolidate
+	const blocked_domains = get_blocked_domains_array();
+	const blocked_placeholders = blocked_domains
+		.map(() => `AND referrer NOT LIKE ?`)
+		.join(' ');
+	const blocked_args = blocked_domains.map((d) => `%${d}%`);
+	const referrers_result = sqlite_client.execute({
+		sql: `SELECT
+			referrer,
+			COUNT(*) as views,
+			COUNT(DISTINCT visitor_hash) as visitors
+		FROM analytics_events
+		WHERE created_at >= ? AND created_at < ?
+			${bot_condition}
+			AND referrer IS NOT NULL
+			AND referrer != ''
+			${blocked_placeholders}
+		GROUP BY referrer
+		ORDER BY visitors DESC
+		LIMIT 100`,
+		args: [start, end, ...bot_args, ...blocked_args],
+	});
+	const raw_referrers = referrers_result.rows as {
+		referrer: string;
+		views: number;
+		visitors: number;
+	}[];
+
+	return [direct_stats, ...aggregate_referrers(raw_referrers)].sort(
+		(a, b) => b.visitors - a.visitors,
+	);
+};
+
+/**
+ * Group raw events by a column into a lookup of views and visitors
+ */
+const get_raw_counts_by = (
+	column: 'path' | 'country' | 'browser' | 'device_type',
+	start: number,
+	end: number,
+	bot_condition: string,
+	bot_args: (string | number)[],
+): Record<string, PeriodCounts> => {
+	const result = sqlite_client.execute({
+		sql: `SELECT
+			${column} as key,
+			COUNT(*) as views,
+			COUNT(DISTINCT visitor_hash) as visitors
+		FROM analytics_events
+		WHERE created_at >= ? AND created_at < ?
+			${bot_condition}
+			AND ${column} IS NOT NULL
+			AND ${column} != ''
+		GROUP BY ${column}`,
+		args: [start, end, ...bot_args],
+	});
+	return to_counts_lookup(
+		result.rows as { key: string; views: number; visitors: number }[],
+	);
+};
+
+type BreakdownColumn = 'country' | 'browser' | 'device_type';
+
+const DIMENSION_FOR: Record<BreakdownColumn, BreakdownDimension> = {
+	country: 'country',
+	browser: 'browser',
+	device_type: 'device',
+};
+
+/**
+ * Breakdown counts from the daily rollup between two dates (end
+ * exclusive). An optional partial day is weighted, as the previous
+ * window comparisons do for pages.
+ */
+const get_rollup_breakdown = (
+	dimension: BreakdownDimension,
+	from_date: string,
+	until_date: string,
+	partial: { date: string; weight: number } | null = null,
+): Record<string, PeriodCounts> => {
+	const blocked =
+		dimension === 'referrer' ? get_blocked_domains_array() : [];
+	const result = sqlite_client.execute({
+		sql: `SELECT value as key,
+			SUM(views * CASE WHEN date = ? THEN ? ELSE 1 END) as views,
+			SUM(unique_visitors * CASE WHEN date = ? THEN ? ELSE 1 END) as visitors
+		FROM analytics_daily_breakdown
+		WHERE dimension = ? AND date >= ? AND date < ?
+			${blocked.map(() => 'AND value NOT LIKE ?').join(' ')}
+		GROUP BY value`,
+		args: [
+			partial?.date ?? '',
+			partial?.weight ?? 1,
+			partial?.date ?? '',
+			partial?.weight ?? 1,
+			dimension,
+			from_date,
+			until_date,
+			...blocked.map((d) => `%${d}%`),
+		],
+	});
+	return to_counts_lookup(
+		(
+			result.rows as {
+				key: string;
+				views: number;
+				visitors: number;
+			}[]
+		).map((row) => ({
+			key: row.key,
+			views: Math.round(row.views),
+			visitors: Math.round(row.visitors),
+		})),
+	);
+};
+
+/**
+ * Add one counts lookup into another, returning rows sorted by visitors
+ */
+const merge_counts = (
+	...lookups: Record<string, PeriodCounts>[]
+): { key: string; views: number; visitors: number }[] => {
+	const merged = new Map<string, PeriodCounts>();
+	for (const lookup of lookups) {
+		for (const [key, counts] of Object.entries(lookup)) {
+			const existing = merged.get(key) ?? { views: 0, visitors: 0 };
+			merged.set(key, {
+				views: existing.views + counts.views,
+				visitors: existing.visitors + counts.visitors,
+			});
+		}
+	}
+	return [...merged]
+		.map(([key, counts]) => ({ key, ...counts }))
+		.sort((a, b) => b.visitors - a.visitors);
+};
+
+/**
+ * Visits from raw page views: a visitor's views are split into visits
+ * wherever the gap between them exceeds VISIT_TIMEOUT_MS
+ */
+const get_visit_stats = (
+	start: number,
+	end: number,
+	bot_condition: string,
+	bot_args: (string | number)[],
+): VisitStats => {
+	const result = sqlite_client.execute({
+		sql: `WITH page_views AS (
+			SELECT id, visitor_hash, path, created_at,
+				LAG(created_at) OVER (
+					PARTITION BY visitor_hash ORDER BY created_at, id
+				) AS previous_at
+			FROM analytics_events
+			WHERE created_at >= ? AND created_at < ?
+				AND event_type = 'page_view'
+				${bot_condition}
+		),
+		numbered AS (
+			SELECT id, visitor_hash, path, created_at,
+				SUM(previous_at IS NULL OR created_at - previous_at > ?) OVER (
+					PARTITION BY visitor_hash ORDER BY created_at, id
+				) AS visit_number
+			FROM page_views
+		)
+		SELECT DISTINCT
+			visitor_hash,
+			visit_number,
+			COUNT(*) OVER visit AS pages,
+			MAX(created_at) OVER visit - MIN(created_at) OVER visit AS duration_ms,
+			FIRST_VALUE(path) OVER (
+				PARTITION BY visitor_hash, visit_number ORDER BY created_at, id
+			) AS entry_path,
+			FIRST_VALUE(path) OVER (
+				PARTITION BY visitor_hash, visit_number
+				ORDER BY created_at DESC, id DESC
+			) AS exit_path
+		FROM numbered
+		WINDOW visit AS (PARTITION BY visitor_hash, visit_number)`,
+		args: [start, end, ...bot_args, VISIT_TIMEOUT_MS],
+	});
+	return summarise_visits(result.rows as VisitRow[]);
+};
+
+/**
+ * Stats for the period before the selected one, used for deltas
+ *
+ * - today: the same time window yesterday, from raw events (all breakdowns)
+ * - yesterday: the day before, from the daily rollup (humans only)
+ * - week/month/year: the preceding window, from rollups (humans only)
+ *
+ * Returns null where there is nothing comparable to diff against
+ */
+const get_previous_stats = (
+	period: StatsPeriod,
+	mode: FilterMode,
+	current: { start: number; end: number },
+	breakdowns_since: string | null,
+): PeriodComparison | null => {
+	if (period === 'today') {
+		const start = current.start - DAY_MS;
+		const end = current.end - DAY_MS;
+		const { bot_condition, bot_args } = build_bot_filter(mode, [
+			...get_behaviour_bot_hashes(start, end),
+		]);
+		const totals = sqlite_client.execute({
+			sql: `SELECT
+				COUNT(*) as views,
+				COUNT(DISTINCT visitor_hash) as unique_visitors
+			FROM analytics_events
+			WHERE created_at >= ? AND created_at < ? ${bot_condition}`,
+			args: [start, end, ...bot_args],
+		}).rows[0];
+		const by = (
+			column: 'path' | 'country' | 'browser' | 'device_type',
+		) =>
+			get_raw_counts_by(column, start, end, bot_condition, bot_args);
+
+		const visits = get_visit_stats(
+			start,
+			end,
+			bot_condition,
+			bot_args,
+		);
+
+		return {
+			label: 'the same time yesterday',
+			visits: {
+				bounce_rate: visits.bounce_rate,
+				avg_duration_ms: visits.avg_duration_ms,
+			},
+			views: (totals?.views as number) ?? 0,
+			unique_visitors: (totals?.unique_visitors as number) ?? 0,
+			pages: by('path'),
+			countries: by('country'),
+			browsers: by('browser'),
+			devices: by('device_type'),
+			referrers: to_counts_lookup(
+				get_raw_referrers(start, end, bot_condition, bot_args).map(
+					({ referrer, ...counts }) => ({ key: referrer, ...counts }),
+				),
+			),
+		};
+	}
+
+	// Rollups only hold human traffic per page
+	if (mode !== 'humans') return null;
+
+	const to_date = (ms: number) =>
+		new Date(ms).toISOString().split('T')[0];
+	const no_breakdowns = {
+		countries: null,
+		browsers: null,
+		devices: null,
+		referrers: null,
+		visits: null,
+	};
+
+	if (period === 'yesterday') {
+		const result = sqlite_client.execute({
+			sql: `SELECT pathname as key, views, unique_visitors as visitors
+			FROM analytics_daily WHERE date = ?`,
+			args: [to_date(current.start - DAY_MS)],
+		});
+		const rows = result.rows as {
+			key: string;
+			views: number;
+			visitors: number;
+		}[];
+		if (rows.length === 0) return null;
+		return {
+			label: 'the day before',
+			views: rows.reduce((sum, row) => sum + row.views, 0),
+			// The rollup has per-page uniques only, which can't be summed
+			// into the site-wide distinct count yesterday shows
+			unique_visitors: null,
+			pages: to_counts_lookup(rows),
+			...no_breakdowns,
+		};
+	}
+
+	// Breakdowns compare only once the rollup covers the whole previous
+	// window, otherwise every value would show as new
+	const breakdowns_for = (
+		from_date: string,
+		until_date: string,
+		partial: { date: string; weight: number } | null = null,
+	) =>
+		breakdowns_since != null && breakdowns_since <= from_date
+			? {
+					countries: get_rollup_breakdown(
+						'country',
+						from_date,
+						until_date,
+						partial,
+					),
+					browsers: get_rollup_breakdown(
+						'browser',
+						from_date,
+						until_date,
+						partial,
+					),
+					devices: get_rollup_breakdown(
+						'device',
+						from_date,
+						until_date,
+						partial,
+					),
+					referrers: get_rollup_breakdown(
+						'referrer',
+						from_date,
+						until_date,
+						partial,
+					),
+					visits: null,
+				}
+			: no_breakdowns;
+
+	let rows: { key: string; views: number; visitors: number }[];
+	let breakdowns: Pick<
+		PeriodComparison,
+		'countries' | 'browsers' | 'devices' | 'referrers' | 'visits'
+	>;
+	if (period === 'year') {
+		const start_month = new Date(current.start);
+		const previous_month = new Date(start_month);
+		previous_month.setUTCFullYear(
+			previous_month.getUTCFullYear() - 1,
+		);
+		rows = sqlite_client.execute({
+			sql: `SELECT pathname as key,
+				SUM(views) as views,
+				SUM(unique_visitors) as visitors
+			FROM analytics_monthly
+			WHERE year_month >= ? AND year_month < ?
+			GROUP BY pathname`,
+			args: [
+				previous_month.toISOString().slice(0, 7),
+				start_month.toISOString().slice(0, 7),
+			],
+		}).rows as typeof rows;
+		breakdowns = breakdowns_for(
+			to_date(previous_month.getTime()),
+			to_date(start_month.getTime()),
+		);
+	} else {
+		// The selected window is N full days plus today so far, so the
+		// previous one is the N days before it plus the same share of
+		// the day before those
+		const days = period === 'week' ? 7 : 30;
+		const today_start = new Date(
+			to_date(current.end) + 'T00:00:00Z',
+		).getTime();
+		const {
+			partial_date,
+			partial_weight,
+			from_date,
+			to_date: until,
+		} = get_previous_window(
+			to_date(current.start),
+			days,
+			(current.end - today_start) / DAY_MS,
+		);
+		rows = sqlite_client.execute({
+			sql: `SELECT pathname as key,
+				SUM(views * CASE WHEN date = ? THEN ? ELSE 1 END) as views,
+				SUM(unique_visitors * CASE WHEN date = ? THEN ? ELSE 1 END) as visitors
+			FROM analytics_daily
+			WHERE date >= ? AND date < ?
+			GROUP BY pathname`,
+			args: [
+				partial_date,
+				partial_weight,
+				partial_date,
+				partial_weight,
+				from_date,
+				until,
+			],
+		}).rows as typeof rows;
+		breakdowns = breakdowns_for(from_date, until, {
+			date: partial_date,
+			weight: partial_weight,
+		});
+	}
+
+	if (rows.length === 0) return null;
+	const rounded = rows.map((row) => ({
+		key: row.key,
+		views: Math.round(row.views),
+		visitors: Math.round(row.visitors),
+	}));
+	return {
+		label:
+			period === 'week'
+				? 'the previous 7 days'
+				: period === 'month'
+					? 'the previous 30 days'
+					: 'the previous 12 months',
+		views: Math.round(rows.reduce((sum, row) => sum + row.views, 0)),
+		unique_visitors: Math.round(
+			rows.reduce((sum, row) => sum + row.visitors, 0),
+		),
+		pages: to_counts_lookup(rounded),
+		...breakdowns,
+	};
 };
 
 /**
@@ -108,31 +588,10 @@ export const get_period_stats = query(
 		const bot_hashes = [...behaviour_bots];
 
 		// Build WHERE clause based on filter mode
-		let bot_condition: string;
-		let bot_args: (string | number)[] = [];
-
-		if (mode === 'humans') {
-			// Exclude flagged bots AND behaviour bots
-			if (bot_hashes.length > 0) {
-				const placeholders = bot_hashes.map(() => '?').join(',');
-				bot_condition = `AND is_bot = 0 AND visitor_hash NOT IN (${placeholders})`;
-				bot_args = bot_hashes;
-			} else {
-				bot_condition = 'AND is_bot = 0';
-			}
-		} else if (mode === 'bots') {
-			// Include only bots (flagged OR behaviour)
-			if (bot_hashes.length > 0) {
-				const placeholders = bot_hashes.map(() => '?').join(',');
-				bot_condition = `AND (is_bot = 1 OR visitor_hash IN (${placeholders}))`;
-				bot_args = bot_hashes;
-			} else {
-				bot_condition = 'AND is_bot = 1';
-			}
-		} else {
-			// All - no filtering
-			bot_condition = '';
-		}
+		const { bot_condition, bot_args } = build_bot_filter(
+			mode,
+			bot_hashes,
+		);
 
 		// For longer periods, use rollup tables + today's raw events
 		// Rollup data is bot-filtered (is_bot = 0) — for 'all' mode we
@@ -213,36 +672,59 @@ export const get_period_stats = query(
 			};
 		}
 
-		// Bot totals (always calculate for display)
-		let bot_totals = { views: 0, visitors: 0 };
-		if (bot_hashes.length > 0) {
+		// Bot totals (always calculate for display). Longer periods read
+		// the daily bot rollup plus today's raw events, since raw events
+		// only reach back two days
+		const long_period =
+			period === 'week' || period === 'month' || period === 'year';
+		const raw_bots = (from: number) => {
 			const placeholders = bot_hashes.map(() => '?').join(',');
-			const bot_result = sqlite_client.execute({
+			const row = sqlite_client.execute({
 				sql: `SELECT
 					COUNT(*) as views,
 					COUNT(DISTINCT visitor_hash) as visitors
 				FROM analytics_events
 				WHERE created_at >= ? AND created_at < ?
-				AND (is_bot = 1 OR visitor_hash IN (${placeholders}))`,
-				args: [start, end, ...bot_hashes],
-			});
+				AND ${
+					bot_hashes.length > 0
+						? `(is_bot = 1 OR visitor_hash IN (${placeholders}))`
+						: 'is_bot = 1'
+				}`,
+				args: [from, end, ...bot_hashes],
+			}).rows[0];
+			return {
+				views: (row?.views as number) ?? 0,
+				visitors: (row?.visitors as number) ?? 0,
+			};
+		};
+
+		let bot_totals: { views: number; visitors: number };
+		if (long_period) {
+			const rolled = sqlite_client.execute({
+				sql: `SELECT COALESCE(SUM(views), 0) as views,
+					COALESCE(SUM(unique_visitors), 0) as visitors
+				FROM analytics_daily_bots WHERE date >= ? AND date < ?`,
+				args: [
+					new Date(start).toISOString().split('T')[0],
+					today_date,
+				],
+			}).rows[0];
+			const today_bots = raw_bots(today_utc_start);
 			bot_totals = {
-				views: (bot_result.rows[0]?.views as number) ?? 0,
-				visitors: (bot_result.rows[0]?.visitors as number) ?? 0,
+				views: ((rolled?.views as number) ?? 0) + today_bots.views,
+				visitors:
+					((rolled?.visitors as number) ?? 0) + today_bots.visitors,
 			};
 		} else {
-			// Just flagged bots
-			const bot_result = sqlite_client.execute({
-				sql: `SELECT
-					COUNT(*) as views,
-					COUNT(DISTINCT visitor_hash) as visitors
-				FROM analytics_events
-				WHERE created_at >= ? AND created_at < ? AND is_bot = 1`,
-				args: [start, end],
-			});
-			bot_totals = {
-				views: (bot_result.rows[0]?.views as number) ?? 0,
-				visitors: (bot_result.rows[0]?.visitors as number) ?? 0,
+			bot_totals = raw_bots(start);
+		}
+
+		// Bots-only totals come from the same count, so the headline
+		// matches the bot figure on the filter
+		if (long_period && mode === 'bots') {
+			totals = {
+				views: bot_totals.views,
+				unique_visitors: bot_totals.visitors,
 			};
 		}
 
@@ -343,120 +825,130 @@ export const get_period_stats = query(
 			}[];
 		}
 
-		// Countries
-		const countries_result = sqlite_client.execute({
-			sql: `SELECT
-				country,
-				COUNT(*) as views,
-				COUNT(DISTINCT visitor_hash) as visitors
-			FROM analytics_events
-			WHERE created_at >= ? AND created_at < ?
-				${bot_condition}
-				AND country IS NOT NULL
-				AND country != ''
-			GROUP BY country
-			ORDER BY visitors DESC`,
-			args: [start, end, ...bot_args],
-		});
-		const countries = countries_result.rows as {
+		// Countries, browsers, devices and referrers. Longer periods read
+		// the daily breakdown rollup plus today's raw events, as pages
+		// do; raw events alone only reach back two days
+		const since = get_breakdowns_since(sqlite_client);
+		let countries: {
 			country: string;
 			views: number;
 			visitors: number;
 		}[];
-
-		// Browsers
-		const browsers_result = sqlite_client.execute({
-			sql: `SELECT
-				browser,
-				COUNT(*) as views,
-				COUNT(DISTINCT visitor_hash) as visitors
-			FROM analytics_events
-			WHERE created_at >= ? AND created_at < ?
-				${bot_condition}
-				AND browser IS NOT NULL
-			GROUP BY browser
-			ORDER BY visitors DESC
-			LIMIT 5`,
-			args: [start, end, ...bot_args],
-		});
-		const browsers = browsers_result.rows as {
+		let browsers: {
 			browser: string;
 			views: number;
 			visitors: number;
 		}[];
-
-		// Devices
-		const devices_result = sqlite_client.execute({
-			sql: `SELECT
-				device_type,
-				COUNT(*) as views,
-				COUNT(DISTINCT visitor_hash) as visitors
-			FROM analytics_events
-			WHERE created_at >= ? AND created_at < ?
-				${bot_condition}
-				AND device_type IS NOT NULL
-			GROUP BY device_type
-			ORDER BY visitors DESC`,
-			args: [start, end, ...bot_args],
-		});
-		const devices = devices_result.rows as {
+		let devices: {
 			device_type: string;
 			views: number;
 			visitors: number;
 		}[];
-
-		// Direct traffic (null/empty referrer)
-		const direct_result = sqlite_client.execute({
-			sql: `SELECT
-				COUNT(*) as views,
-				COUNT(DISTINCT visitor_hash) as visitors
-			FROM analytics_events
-			WHERE created_at >= ? AND created_at < ?
-				${bot_condition}
-				AND (referrer IS NULL OR referrer = '')`,
-			args: [start, end, ...bot_args],
-		});
-		const direct_stats = {
-			referrer: 'Direct',
-			views: (direct_result.rows[0]?.views as number) ?? 0,
-			visitors: (direct_result.rows[0]?.visitors as number) ?? 0,
-		};
-
-		// Referrers - fetch raw, then normalise/aggregate in JS
-		// Fetch more than we need since grouping will consolidate
-		const blocked_domains = get_blocked_domains_array();
-		const blocked_placeholders = blocked_domains
-			.map(() => `AND referrer NOT LIKE ?`)
-			.join(' ');
-		const blocked_args = blocked_domains.map((d) => `%${d}%`);
-		const referrers_result = sqlite_client.execute({
-			sql: `SELECT
-				referrer,
-				COUNT(*) as views,
-				COUNT(DISTINCT visitor_hash) as visitors
-			FROM analytics_events
-			WHERE created_at >= ? AND created_at < ?
-				${bot_condition}
-				AND referrer IS NOT NULL
-				AND referrer != ''
-				${blocked_placeholders}
-			GROUP BY referrer
-			ORDER BY visitors DESC
-			LIMIT 100`,
-			args: [start, end, ...bot_args, ...blocked_args],
-		});
-		const raw_referrers = referrers_result.rows as {
+		let referrers: {
 			referrer: string;
 			views: number;
 			visitors: number;
 		}[];
-		// Normalise and aggregate (groups Google variants, filters internal)
-		const aggregated = aggregate_referrers(raw_referrers);
-		// Combine with Direct and take top 10
-		const all_referrers = [direct_stats, ...aggregated]
-			.sort((a, b) => b.visitors - a.visitors)
-			.slice(0, 10);
-		const referrers = all_referrers;
+		let breakdowns_since: string | null = null;
+
+		if (use_rollup) {
+			const start_date = new Date(start).toISOString().split('T')[0];
+			const today_bot_filter = mode === 'all' ? '' : 'AND is_bot = 0';
+			const rows_for = (column: BreakdownColumn) =>
+				merge_counts(
+					get_rollup_breakdown(
+						DIMENSION_FOR[column],
+						start_date,
+						today_date,
+					),
+					get_raw_counts_by(
+						column,
+						today_utc_start,
+						end,
+						today_bot_filter,
+						[],
+					),
+				);
+
+			countries = rows_for('country').map(({ key, ...counts }) => ({
+				country: key,
+				...counts,
+			}));
+			browsers = rows_for('browser')
+				.slice(0, 5)
+				.map(({ key, ...counts }) => ({ browser: key, ...counts }));
+			devices = rows_for('device_type').map(({ key, ...counts }) => ({
+				device_type: key,
+				...counts,
+			}));
+			referrers = merge_counts(
+				get_rollup_breakdown('referrer', start_date, today_date),
+				to_counts_lookup(
+					get_raw_referrers(
+						today_utc_start,
+						end,
+						today_bot_filter,
+						[],
+					).map(({ referrer, ...counts }) => ({
+						key: referrer,
+						...counts,
+					})),
+				),
+			)
+				.slice(0, 10)
+				.map(({ key, ...counts }) => ({ referrer: key, ...counts }));
+		} else {
+			const by = (column: BreakdownColumn) =>
+				merge_counts(
+					get_raw_counts_by(
+						column,
+						start,
+						end,
+						bot_condition,
+						bot_args,
+					),
+				);
+			countries = by('country').map(({ key, ...counts }) => ({
+				country: key,
+				...counts,
+			}));
+			browsers = by('browser')
+				.slice(0, 5)
+				.map(({ key, ...counts }) => ({ browser: key, ...counts }));
+			devices = by('device_type').map(({ key, ...counts }) => ({
+				device_type: key,
+				...counts,
+			}));
+			referrers = get_raw_referrers(
+				start,
+				end,
+				bot_condition,
+				bot_args,
+			).slice(0, 10);
+		}
+
+		// Say so when the rollups start after a longer period does
+		const period_start_date = new Date(start)
+			.toISOString()
+			.split('T')[0];
+		if (long_period && (since == null || since > period_start_date)) {
+			breakdowns_since = since ?? today_date;
+		}
+
+		// Previous period, for the deltas shown next to each number
+		const previous = get_previous_stats(
+			period as StatsPeriod,
+			mode,
+			{ start, end },
+			since,
+		);
+
+		// Bounce rate, time on site and entry/exit pages need raw events,
+		// which only cover today and yesterday
+		const visits =
+			period === 'today' || period === 'yesterday'
+				? get_visit_stats(start, end, bot_condition, bot_args)
+				: null;
 
 		const result = format_period_stats(
 			period as StatsPeriod,
@@ -468,6 +960,9 @@ export const get_period_stats = query(
 			browsers,
 			devices,
 			referrers,
+			previous,
+			visits,
+			breakdowns_since,
 		);
 
 		// Cache the result

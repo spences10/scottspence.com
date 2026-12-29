@@ -13,7 +13,7 @@ yesterday! 😂
 to see what effect they have.
 
 I got the idea from [this repo](https://github.com/picturepan2/instagram.css), which in turn got the idea from [Una
-Kravets](https://una.im/CSSgram/).
+Kravets](https://una.github.io/CSSgram/).
 
 Essentially, it applies the [CSS filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter) class to the image using one
 of the filters from the [list](https://github.com/picturepan2/instagram.css/blob/master/dist/instagram.css), like this:

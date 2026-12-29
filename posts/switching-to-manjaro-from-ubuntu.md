@@ -14,7 +14,7 @@ I switched from Ubuntu to Manjaro Linux, here's how it went.
 So for a while now I've been using Ubuntu, from when my old Asus
 Transformer Pro decided that it didn't like running windows any more.
 
-To [my shiny new rig](https://scottspence.com/posts/first-time-pc-build/) where the first thing I installed was Ubuntu,
+To [my shiny new rig](https://scottspence.com/posts/first-time-pc-build) where the first thing I installed was Ubuntu,
 now I'm not going to pontificate on OSs and which one is the best,
 leave that for Twitter! 😂
 
@@ -42,17 +42,17 @@ continue!!
 June 9th I did an innocent Twitter poll, and got some really good
 suggestions on other Linux distros to try.
 
-<Tweet tweetLink="spences10/status/1270385153232207874" />
+<Tweet tweet_link="spences10/status/1270385153232207874" />
 
 I decided to give all the Manjaro distros a try, I tried Manjaro once
 before and was a bit overwhelmed (because it wasn't Debian) so didn't
 peruse it any farther.
 
-<Tweet tweetLink="spences10/status/1270589501732278272" />
+<Tweet tweet_link="spences10/status/1270589501732278272" />
 
 This time however I was _super_ impressed!
 
-<Tweet tweetLink="spences10/status/1281174782269161474" />
+<Tweet tweet_link="spences10/status/1281174782269161474" />
 
 Ok! Enough of the tweets! Here's how it went...
 
@@ -74,7 +74,7 @@ It was a freakishly quick install, I do have a fast SSD but it was
 something like three minutes to install after clicking 'install' on
 the Manjaro installer interface.
 
-<Tweet tweetLink="spences10/status/1283394445300375553" />
+<Tweet tweet_link="spences10/status/1283394445300375553" />
 
 ## Boot order
 
@@ -88,7 +88,7 @@ message:
 
 Not a good start 😬, it eventually booted which was a relief!
 
-<Tweet tweetLink="spences10/status/1283420540280156162" />
+<Tweet tweet_link="spences10/status/1283420540280156162" />
 
 I found out the following morning that the SSD wasn't first in the
 boot order in the Motherboard BOIS so after putting it first the
@@ -119,8 +119,8 @@ wasn't until I checked in Bash that I knew the path was working.
 
 - Useful(ish) links from SO and GH:
   - SO:
-    [https://stackoverflow.com/questions/40317578/yarn-global-command-not-working](https://stackoverflow.com/questions/40317578/yarn-global-command-not-working)
-  - GH: [https://github.com/yarnpkg/yarn/issues/5353](https://github.com/yarnpkg/yarn/issues/5353)
+    <https://stackoverflow.com/questions/40317578/yarn-global-command-not-working>
+  - GH: <https://github.com/yarnpkg/yarn/issues/5353>
 
 I found an issue on the [Yarn repo](https://github.com/yarnpkg/yarn/issues/5824) detailing the same issue, set
 this:
@@ -144,7 +144,7 @@ get in macOS with Ctrl+Command+Space so I installed Emote via a Snap!
 snap install emote
 ```
 
-Emote package details here: [https://snapcraft.io/install/emote/ubuntu](https://snapcraft.io/install/emote/ubuntu)
+Emote package details here: <https://snapcraft.io/install/emote/ubuntu>
 
 There were issues with emoji not showing in some apps, I've come
 across it before but this time there was no support in my VS Code!
@@ -201,7 +201,7 @@ uname -r
 
 So that means I should pick `linux56-virtualbox-host-modules` 😅!
 
-<Tweet tweetLink="spences10/status/1283797903203618816" />
+<Tweet tweet_link="spences10/status/1283797903203618816" />
 
 I found this info [again from the Manjaro forum](https://forum.manjaro.org/t/help-me-install-virtualbox/103458/4).
 

@@ -25,7 +25,7 @@ With the moving target that is the public beta of SvelteKit there's a
 few things that have changed recently which I want to document here.
 
 If you've not used [Svelte](https://svelte.dev) or [SvelteKit](https://kit.svelte.dev) before you can check out
-the awesome tutorial for Svelte over on [svelte.dev/tutorial](https://svelte.dev/tutorial/basics) it's got
+the awesome tutorial for Svelte over on [svelte.dev/tutorial](https://svelte.dev/tutorial/svelte/welcome-to-svelte) it's got
 everything you need. There's also [learn.svelte.dev](https://learn.svelte.dev/tutorial/welcome-to-svelte) for SvelteKit
 which is under development at the time of writing.
 
@@ -112,7 +112,7 @@ this guide. I'll give it a name (I'm calling mine 'SvelteKit example'
 very imaginative, I know 😊) then I'll click the 'Create space'
 button.
 
-\[![storyblok-create-new-space](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658756723/scottspence.com/storyblok-create-new-space.png)\] [storyblok-create-new-space](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658756723/scottspence.com/storyblok-create-new-space.png)
+[![storyblok-create-new-space](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658756723/scottspence.com/storyblok-create-new-space.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658756723/scottspence.com/storyblok-create-new-space.png)
 
 I'm then taken to the 'Content' section (in the left hand sidebar),
 from here there's a list of content, as it was a new space (start from
@@ -122,7 +122,7 @@ screen.
 You'll also notice in the sidebar toward the bottom there's a 'Switch
 to V2' button.
 
-\[![storyblok-switch-to-v2-sidebar](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658758071/scottspence.com/storyblok-switch-to-v2-sidebar.png)\] [storyblok-switch-to-v2-sidebar](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658758071/scottspence.com/storyblok-switch-to-v2-sidebar.png)
+[![storyblok-switch-to-v2-sidebar](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658758071/scottspence.com/storyblok-switch-to-v2-sidebar.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658758071/scottspence.com/storyblok-switch-to-v2-sidebar.png)
 
 I'll be using the V2 version so clicking on that will change the
 screen and take me to the 'Dashboard' in the sidebar, I can then
@@ -133,8 +133,7 @@ That takes me to the visual editor displaying *✨ Welcome to the
 Visual Editor ✨* from this welcome section I can copy the 'Access
 token' needed for accessing the Storyblok API.
 
-\[![storyblok-welcome-to-the-visual-editor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658759454/scottspence.com/storyblok-welcome-to-the-visual-editor.png)\]
-[storyblok-welcome-to-the-visual-editor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658759454/scottspence.com/storyblok-welcome-to-the-visual-editor.png)
+[![storyblok-welcome-to-the-visual-editor](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658759454/scottspence.com/storyblok-welcome-to-the-visual-editor.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658759454/scottspence.com/storyblok-welcome-to-the-visual-editor.png)
 
 There's also a 'Set up preview url' section with an input field for
 the URL of my local dev server.
@@ -189,20 +188,18 @@ Going to `https://localhost:3000/` on Edge I get a warning.
 
 <!-- cSpell:ignore isnt -->
 
-\[![storyblok-your-connection-isnt-private](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private.png)\]
-[storyblok-your-connection-isnt-private](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private.png)
+[![storyblok-your-connection-isnt-private](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private.png)
 
 From here I can click on the 'Advanced' button and select the
 'Continue to localhost (unsafe)' link.
 
-\[![storyblok-your-connection-isnt-private-advanced](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private-advanced.png)\]
-[storyblok-your-connection-isnt-private-advanced](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private-advanced.png)
+[![storyblok-your-connection-isnt-private-advanced](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private-advanced.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-your-connection-isnt-private-advanced.png)
 
 Now I have access to `https://localhost:3000/` with a persistent
 warning from Edge to show that I'm using a connection without a
 certificate (~~`https`~~).
 
-\[![storyblok-not-secure](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-not-secure.png)\] [storyblok-not-secure](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-not-secure.png)
+[![storyblok-not-secure](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-not-secure.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658761547/scottspence.com/storyblok-not-secure.png)
 
 Over to the visual editor page on Storyblok I can click on the 'Save
 and show' button now.
@@ -211,13 +208,11 @@ The live preview will update showing a `404` page on here I need to
 click on the sliders for 'Entry configuration' in the header and set
 the 'Real path' as `/`.
 
-\[![storyblok-set-visual-editor-real-path](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763198/scottspence.com/storyblok-set-visual-editor-real-path.png)\]
-[storyblok-set-visual-editor-real-path](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763198/scottspence.com/storyblok-set-visual-editor-real-path.png)
+[![storyblok-set-visual-editor-real-path](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763198/scottspence.com/storyblok-set-visual-editor-real-path.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763198/scottspence.com/storyblok-set-visual-editor-real-path.png)
 
 Clicking 'Save & Close' will now show the SvelteKit skeleton project!
 
-\[![storyblok-connect-to-local-host-success](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763672/scottspence.com/storyblok-connect-to-local-host-success.png)\]
-[storyblok-connect-to-local-host-success](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763672/scottspence.com/storyblok-connect-to-local-host-success.png)
+[![storyblok-connect-to-local-host-success](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763672/scottspence.com/storyblok-connect-to-local-host-success.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658763672/scottspence.com/storyblok-connect-to-local-host-success.png)
 
 Now I can configure Storyblok to work with my local dev server and my
 Storyblok project to show the page content type with it's nested types
@@ -313,8 +308,7 @@ STORYBLOK_STAGE=draft
 I can create additional tokens in the 'Settings' > 'Access tokens'
 section on Storyblok.
 
-\[![storyblok-settings-access-tokens](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658779775/scottspence.com/storyblok-settings-access-tokens.png)\]
-[storyblok-settings-access-tokens](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658779775/scottspence.com/storyblok-settings-access-tokens.png)
+[![storyblok-settings-access-tokens](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658779775/scottspence.com/storyblok-settings-access-tokens.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658779775/scottspence.com/storyblok-settings-access-tokens.png)
 
 Within the `env-vars.ts` file I can export the variables needed for
 the access token (`STORYBLOK_ACCESS_TOKEN`) and the stage
@@ -399,7 +393,7 @@ Josefine Schaefer and her [example code on GitHub](https://github.com/josefinesc
 
 <!-- cSpell:ignore blok -->
 
-The page component (`page.svelte`) is a [root block](https://www.storyblok.com/docs/Guides/root-blocks) content type and
+The page component (`page.svelte`) is a [root block](https://www.storyblok.com/docs/concepts/blocks) content type and
 uses a Svelte action in `storyblokEditable` to use the prop being
 passed to it (`export let blok`).
 
@@ -587,29 +581,25 @@ visual editor page and select the 'Block Library' from the sidebar.
 I can hover over the 'feature' block and click the ellipsis (`...`)
 and select 'Edit'.
 
-\[![storyblok-edit-block-schema-menu](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658865559/scottspence.com/storyblok-edit-block-schema-menu.png)\]
-[storyblok-edit-block-schema-menu](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658865559/scottspence.com/storyblok-edit-block-schema-menu.png)
+[![storyblok-edit-block-schema-menu](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658865559/scottspence.com/storyblok-edit-block-schema-menu.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1658865559/scottspence.com/storyblok-edit-block-schema-menu.png)
 
 This brings up a context menu where I can edit the feature block and
 add additional fields to it, I'm going to give the field a name of
 body and click the 'Add' button.
 
-\[![storyblok-edit-block-schema-add-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-add-field.png)\]
-[storyblok-edit-block-schema-add-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-add-field.png)
+[![storyblok-edit-block-schema-add-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-add-field.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-add-field.png)
 
 The newly created field will now show up in the list under the 'name'
 field.
 
-\[![storyblok-edit-block-schema-field-added](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-field-added.png)\]
-[storyblok-edit-block-schema-field-added](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-field-added.png)
+[![storyblok-edit-block-schema-field-added](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-field-added.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1658865559/scottspence.com/storyblok-edit-block-schema-field-added.png)
 
 Clicking on that will take me to the edit field options where I can
 select the field type. I'm going to keep it as a text field, I could
 go into using the [Storyblok `RichTextResolver`](https://github.com/storyblok/storyblok-js-client) but I think I'll
 leave that for another post.
 
-\[![storyblok-edit-block-schema-edit-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658866411/scottspence.com/storyblok-edit-block-schema-edit-field.png)\]
-[storyblok-edit-block-schema-edit-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658866411/scottspence.com/storyblok-edit-block-schema-edit-field.png)
+[![storyblok-edit-block-schema-edit-field](https://res.cloudinary.com/defkmsrpw/image/upload/v1658866411/scottspence.com/storyblok-edit-block-schema-edit-field.png)](https://res.cloudinary.com/defkmsrpw/image/upload/v1658866411/scottspence.com/storyblok-edit-block-schema-edit-field.png)
 
 Now, if I go back to the 'Content' section in the sidebar and select
 the 'Home' story, I can select the 'Grid' then 'Feature' I can see
@@ -651,8 +641,8 @@ _lot_ in the process documenting this.
 From searching around I found all these resources which helped me
 along the way:
 
-[https://www.storyblok.com/tp/add-a-headless-cms-to-svelte-in-5-minutes](https://www.storyblok.com/tp/add-a-headless-cms-to-svelte-in-5-minutes)
-[https://github.com/josefineschaefer/Storyblok-SvelteKit](https://github.com/josefineschaefer/Storyblok-SvelteKit)
-[https://github.com/storyblok/storyblok-svelte](https://github.com/storyblok/storyblok-svelte)
-[https://www.storyblok.com/docs/Guides/nestable-blocks](https://www.storyblok.com/docs/Guides/nestable-blocks)
-[https://www.storyblok.com/docs/Guides/root-blocks](https://www.storyblok.com/docs/Guides/root-blocks)
+<https://www.storyblok.com/tp/add-a-headless-cms-to-svelte-in-5-minutes>
+<https://github.com/josefineschaefer/Storyblok-SvelteKit>
+<https://github.com/storyblok/storyblok-svelte>
+<https://www.storyblok.com/docs/concepts/blocks>
+<https://www.storyblok.com/docs/concepts/blocks>

@@ -36,7 +36,7 @@ this.
 
 Get the Dockerhub container image which is what I'll be using for the
 Linux instance, this is because Fedora doesn't ship with `rootfs` so
-I'm jacking [this one from GitHub](https://github.com/fedora-cloud/docker-brew-fedora/tree/33/x86_64).
+I'm jacking [this one from GitHub](https://github.com/fedora-cloud/docker-brew-fedora).
 
 I'll download the image and put it on my C drive in a distros folder.
 
@@ -141,7 +141,7 @@ Get-ItemProperty Registry::HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\Curr
 
 <!-- cSpell:ignore HKEY_CURRENT_USER,copr,wslu -->
 
-The last piece here is to add [Copr](https://docs.pagure.org/copr.copr/index.html) for the Windows integration:
+The last piece here is to add [Copr](https://web.archive.org/web/20201109030244/https://docs.pagure.org/copr.copr/index.html) for the Windows integration:
 
 ```bash
 # in the Fedora shell
@@ -424,7 +424,7 @@ vercel login
 
 Unlike with the [Fedora Remix for WSL](https://www.microsoft.com/en-us/p/fedora-remix-for-wsl/9n6gdm4k2hnc?activetab=pivot:overviewtab) the display variable needs to
 be set in Fedora 33, so I'll go through the same process as I did in
-my [Enable GUIs WSL](https://scottspence.com/posts/gui-with-wsl/#gui-things) post. Credit to Nicky Muleman and [his post](https://nickymeuleman.netlify.app/blog/gui-on-wsl2-cypress#the-display-variable) that
+my [Enable GUIs WSL](https://scottspence.com/posts/gui-with-wsl#gui-things) post. Credit to Nicky Muleman and [his post](https://nickymeuleman.netlify.app/blog/gui-on-wsl2-cypress#the-display-variable) that
 give me the initial details.
 
 <!-- cSpell:ignore resolv -->

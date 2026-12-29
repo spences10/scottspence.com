@@ -35,7 +35,7 @@ client (the browser).
 Check out the [Interactive example](#interactive-example) for an idea of what's going on.
 
 ℹ Also Leigh has just released Next Level Next.js where you can get
-$10 off with [my affiliate link](https://courses.leighhalliday.com/next-level-next-js?coupon=SCOTT).
+$10 off with [my affiliate link](https://web.archive.org/web/20210117133444/https://courses.leighhalliday.com/next-level-next-js?coupon=SCOTT).
 
 ## Approach
 
@@ -69,7 +69,7 @@ https://serverless.vercel.app?username=spences10
 ```
 
 The code on Vercel then parses the request, takes out the `username`
-variable and passes that to a [GraphQL query in Axios](https://scottspence.com/posts/get-graphql-data-with-axios/) which returns a
+variable and passes that to a [GraphQL query in Axios](https://scottspence.com/posts/get-graphql-data-with-axios) which returns a
 JSON object. The JSON is then manipulated to use in the pie chart.
 
 ## The query
@@ -202,15 +202,13 @@ headless browser like Chromium.
 
 To do this I used Puppeteer I wanted to use Playwright but that didn't
 work on Vercel so a reverted to Puppeteer like with the [serverless
-open graph image](https://scottspence.com/posts/serverless-og-images/) project I made a while back now.
+open graph image](https://scottspence.com/posts/serverless-og-images) project I made a while back now.
 
 ## Latency
 
 Loading the image does take a while, I've added this one below the
 fold but because it's not part of Gatsby image there will be layout
 shift unless I add a default height to the `img` tag.
-
-![GitHub contributions pie chart](https://ghui.vercel.app/pie.png?username=spences10)
 
 Because this isn't being done at build time there is a noticeable
 delay in the image being served sometimes.
@@ -248,7 +246,7 @@ is taken up by Chrome AWS lambda anf d Puppeteer core.
 This didn't really bode well as I'd only finished one part of it, the
 next part will be a heat map.
 
-<Tweet tweetLink="spences10/status/1348182082808328192" />
+<Tweet tweet_link="spences10/status/1348182082808328192" />
 
 ## Colour contrast on the graph
 

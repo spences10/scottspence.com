@@ -18,7 +18,7 @@ from data.
 In this walkthrough I'm going to set up the Gatsby File System Route
 API on a project using MDX and Chakra UI.
 
-Why Chakra UI? I made a [Getting Started Chakra UI Gatsby](https://scottspence.com/posts/getting-started-chakra-ui-gatsby/) post
+Why Chakra UI? I made a [Getting Started Chakra UI Gatsby](https://scottspence.com/posts/getting-started-chakra-ui-gatsby) post
 recently and it's something I want to invest a bit more time into to
 aid me in developing faster.
 

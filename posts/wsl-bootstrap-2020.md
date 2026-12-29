@@ -34,7 +34,7 @@ content and the options in Windows are better than with Linux.
 I have done a web development set up on Windows a couple of times in
 the past:
 
-- [Windows Subsystem Linux setup](https://scottspence.com/posts/wsl-bootstrap/)
+- [Windows Subsystem Linux setup](https://scottspence.com/posts/wsl-bootstrap)
 - [Windows Web-dev bootstrap](https://scottspence.com/posts/wsl-bootstrap-2019)
 
 This time round it was just as confusing (for me) at the times before,
@@ -61,7 +61,7 @@ ever since seeing the announcement back in May 2019.
 
 <!-- cSpell:ignore windowsdev -->
 
-<Tweet tweetLink="windowsdev/status/1125484494616649728" />
+<Tweet tweet_link="windowsdev/status/1125484494616649728" />
 
 > Dramatically improved file read performance up to a 3x improvement!
 
@@ -214,7 +214,7 @@ machine, this is a fresh install so all I have installed is the
 pre-installed app that come with the installation media I created via
 the Windows media creation tool.
 
-Anyways, to keep my packages in order I'm using [Chocolatey](chocolatey.org/) the
+Anyways, to keep my packages in order I'm using [Chocolatey](https://chocolatey.org/) the
 package manager for Windows.
 
 Install for Chocolatey was again via an admin level PowerShell, the
@@ -266,7 +266,7 @@ dev are VS Code and *WSLGit*.
 WSLGit being the important one that enables the use of Git installed
 on my WSL instance to work in VS Code on Windows.
 
-Prior to this I [had to install Git on Windows](https://scottspence.com/posts/wsl-bootstrap-2019/#install-windows-git) which had it's own set
+Prior to this I [had to install Git on Windows](https://scottspence.com/posts/wsl-bootstrap-2019#install-windows-git) which had it's own set
 of problems with line endings and file permissions.
 
 Installing this via Chocolatey I haven't had any issues, it's a
@@ -601,7 +601,7 @@ Time to touch on [WSLGit](https://github.com/andy-5/wslgit) again, now that I've
 my WSL terminal I should see any changes under source control (Git)
 appear in the Git VS Code panel.
 
-I mentioned previously in the past I [had to install Git on windows](https://scottspence.com/posts/wsl-bootstrap-2019/#install-windows-git)
+I mentioned previously in the past I [had to install Git on windows](https://scottspence.com/posts/wsl-bootstrap-2019#install-windows-git)
 with WSLGit installed via Chocolatey any issues I had in the past are
 forgotten (for now).
 
@@ -662,7 +662,7 @@ source ~/.bashrc
 
 ### No Yarn binaries showing?
 
-I came across this issue when [switching to Manjaro from Ubuntu](https://scottspence.com/posts/switching-to-manjaro-from-ubuntu/#yarn) where
+I came across this issue when [switching to Manjaro from Ubuntu](https://scottspence.com/posts/switching-to-manjaro-from-ubuntu#yarn) where
 I have documented it, the following line will resolve that issue:
 
 ```bash

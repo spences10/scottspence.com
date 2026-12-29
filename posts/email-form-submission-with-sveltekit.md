@@ -49,7 +49,7 @@ account! Joy! Ok onto the how to!
 
 ## Testing the Revue endpoint
 
-Because Revue has an open API that means there's ✨[documentation](https://www.getrevue.co/api#get-/v2/lists)✨
+Because Revue has an open API that means there's ✨[documentation](https://web.archive.org/web/20210825132501/https://www.getrevue.co/api#get-/v2/lists)✨
 
 If you're following along you will need your Revue API key, you can
 find it at the bottom of the [integrations](https://www.getrevue.co/app/integrations) page.
@@ -61,8 +61,8 @@ Scroll to the bottom and look for something like this:
 
 Your API key is `2f09ecd9-6a64-4d5b-9c77-a5587cedbcf7`.
 
-Usage of the API must follow Revue's [Terms of Service](https://www.getrevue.co/terms) and [Privacy
-Policy](https://www.getrevue.co/privacy/platform).
+Usage of the API must follow Revue's [Terms of Service](https://web.archive.org/web/20210901015443/https://www.getrevue.co/terms) and [Privacy
+Policy](https://web.archive.org/web/20210904181053/https://www.getrevue.co/privacy/platform).
 
 <br />
 </div>

@@ -9,9 +9,9 @@ is_private: true
   import { Tweet } from 'sveltekit-embed'
 </script>
 
-I've written about this [in the past](https://scottspence.com/posts/job-hunting/) and more recently how I've
+I've written about this [in the past](https://scottspence.com/posts/job-hunting) and more recently how I've
 turned what can seem like a massive drain on your resources it [into a
-dev project](https://scottspence.com/posts/job-hunt-dev-project/).
+dev project](https://scottspence.com/posts/job-hunt-dev-project).
 
 These are my opinions but ones that I know are shared by the rest of
 the tech community as a whole.
@@ -76,13 +76,13 @@ Slight exaggeration I'm sure but I see this a lot from employers
 
 ## Good links from LinkedIn
 
-- [https://www.linkedin.com/posts/javascriptjamie\_javascript-technicaltests-ugcPost-6689487936972492800-UXx6](https://www.linkedin.com/posts/javascriptjamie_javascript-technicaltests-ugcPost-6689487936972492800-UXx6)
-- [https://www.linkedin.com/pulse/youre-fired-how-go-recruiting-tech-roles-salim-badakhchani/?trackingId=9HPuf433QMid%2B8v1Et47PA%3D%3D](https://www.linkedin.com/pulse/youre-fired-how-go-recruiting-tech-roles-salim-badakhchani/?trackingId=9HPuf433QMid%2B8v1Et47PA%3D%3D)
-- [https://news.ncsu.edu/2020/07/tech-job-interviews-anxiety](https://news.ncsu.edu/2020/07/tech-job-interviews-anxiety)
+- <https://www.linkedin.com/posts/javascriptjamie_javascript-technicaltests-ugcPost-6689487936972492800-UXx6>
+- <https://www.linkedin.com/pulse/youre-fired-how-go-recruiting-tech-roles-salim-badakhchani/?trackingId=9HPuf433QMid%2B8v1Et47PA%3D%3D>
+- <https://news.ncsu.edu/2020/07/tech-job-interviews-anxiety>
 
 ## Resources
 
-- [https://uxdesign.cc/assessing-your-product-design-skills-e5fa269de050](https://uxdesign.cc/assessing-your-product-design-skills-e5fa269de050)
+- <https://uxdesign.cc/assessing-your-product-design-skills-e5fa269de050>
 
 Opinions on take home tests, I have them, so do other people!
 

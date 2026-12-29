@@ -1,7 +1,10 @@
 import {
 	queue_page_view,
 	start_flush_timer,
+	stop_flush_timer,
 } from '#lib/analytics/queue.js';
+import { set_cache_version_reader } from '#lib/cache/server-cache.js';
+import { close_task_logs } from '#lib/server/task-logs.js';
 import { building } from '$app/env';
 import { redirect } from '@sveltejs/kit';
 
@@ -39,8 +42,22 @@ if (!building) {
 		console.warn('[startup] WAL checkpoint failed:', error);
 	}
 
+	// Invalidate process-local caches after scheduled database updates.
+	set_cache_version_reader(
+		() =>
+			sqlite_client.prepare('PRAGMA data_version').get()
+				?.data_version,
+	);
+
 	// Start analytics flush timer (5s interval)
 	start_flush_timer();
+
+	// adapter-node emits this after HTTP requests have drained.
+	process.once('sveltekit:shutdown', () => {
+		stop_flush_timer();
+		sqlite_client.close();
+		close_task_logs();
+	});
 }
 
 const sync_on_startup: Handle = async ({ event, resolve }) => {
@@ -61,9 +78,7 @@ const reject_suspicious_requests: Handle = async ({
 
 	// Get the real client IP address from headers
 	const client_ip =
-		event.request.headers.get('x-forwarded-for')?.split(',')[0] ||
-		event.request.headers.get('x-real-ip') ||
-		event.getClientAddress();
+		get_client_ip(event.request) || event.getClientAddress();
 
 	if (rejected_extensions.some((ext) => pathname.endsWith(ext))) {
 		console.log(
