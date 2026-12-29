@@ -13,7 +13,7 @@ interface PageInfo {
 // Update dates live in frontmatter, not in the posts database.
 const post_metadata = import.meta.glob<{ updated?: string | Date }>(
 	'/posts/*.md',
-	{ eager: true, import: 'metadata' },
+	{ eager: true, query: '?metadata', import: 'metadata' },
 );
 
 const excluded_pages = new Set([
