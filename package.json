@@ -69,7 +69,6 @@
 		"layerchart": "2.17.2",
 		"marked": "18.4.4",
 		"mdsvex": "1.2.0",
-		"mermaid": "^13.0.0",
 		"playwright": "^1.66.1",
 		"prettier": "^3.10.3",
 		"svead": "^0.2.0",

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="diagram-unlock-swarm-mode-in-claude-code" role="img" aria-labelledby="diagram-unlock-swarm-mode-in-claude-code-title" aria-describedby="diagram-unlock-swarm-mode-in-claude-code-desc" width="921" height="1542" viewBox="0 0 921 1542" font-family="'Victor Mono', Consolas, Monaco, monospace" font-size="16">
+<title id="diagram-unlock-swarm-mode-in-claude-code-title">Claude Code swarm orchestration flow</title>
+<desc id="diagram-unlock-swarm-mode-in-claude-code-desc">Flowchart of the orchestration loop: a user request goes through a vibe check, clarification, task decomposition, dependency setting and finding ready work, then spawns workers A to D. Workers mark tasks complete, which loops back to finding ready work, and completion also feeds synthesis and delivery.</desc>
+<metadata><![CDATA[
+flowchart TD
+    UR["User Request"]
+    VC["Vibe Check<br/>Read their energy, adapt tone"]
+    CL["Clarify<br/>AskUserQuestion if scope fuzzy"]
+    DT["Decompose Into Tasks<br/>TaskCreate → TaskCreate → ..."]
+    SD["Set Dependencies<br/>TaskUpdate(addBlockedBy)"]
+    FW["Find Ready Work<br/>TaskList → find unblocked tasks"]
+    SW["Spawn Workers"]
+    A1["Agent A"]
+    A2["Agent B"]
+    A3["Agent C"]
+    A4["Agent D"]
+    MC["Mark Complete<br/>TaskUpdate(status=resolved)"]
+    SY["Synthesize & Deliver<br/>Weave results into something beautiful"]
+
+    UR --> VC --> CL --> DT --> SD --> FW --> SW
+    SW --> A1
+    SW --> A2
+    SW --> A3
+    SW --> A4
+    A1 --> MC
+    A2 --> MC
+    A3 --> MC
+    A4 --> MC
+    MC --> FW
+    MC --> SY
+]]></metadata>
+<rect width="100%" height="100%" fill="#19212e"/>
+<g fill="none" stroke="#7fdbca" stroke-width="1" stroke-linecap="round">
+<g><path d="M632,60L632,103" fill="none"/><path d="M632,110L628,102L636,102Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M632,228L632,271" fill="none"/><path d="M632,278L628,270L636,270Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M632,396L632,439" fill="none"/><path d="M632,446L628,438L636,438Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M632,586L632,629" fill="none"/><path d="M632,636L628,628L636,628Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M632,732L632,775" fill="none"/><path d="M632,782L628,774L636,774Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M594,944L594,964A5,5 0 0,1 589,969L455.5,969A5,5 0 0,0 450.5,974L450.5,987" fill="none"/><path d="M450.5,994L446.5,986L454.5,986Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M404.5,1068L404.5,1081A5,5 0 0,1 399.5,1086L103,1086A5,5 0 0,0 98,1091L98,1114" fill="none"/><path d="M98,1121L94,1113L102,1113Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M420.5,1068L420.5,1091A5,5 0 0,1 415.5,1096L333,1096A5,5 0 0,0 328,1101L328,1114" fill="none"/><path d="M328,1121L324,1113L332,1113Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M480.5,1068L480.5,1091A5,5 0 0,0 485.5,1096L553,1096A5,5 0 0,1 558,1101L558,1114" fill="none"/><path d="M558,1121L554,1113L562,1113Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M496.5,1068L496.5,1081A5,5 0 0,0 501.5,1086L783,1086A5,5 0 0,1 788,1091L788,1114" fill="none"/><path d="M788,1121L784,1113L792,1113Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M98,1173L98,1196A5,5 0 0,0 103,1201L432,1201A5,5 0 0,1 437,1206L437,1219" fill="none"/><path d="M437,1226L433,1218L441,1218Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M328,1173L328,1186A5,5 0 0,0 333,1191L448,1191A5,5 0 0,1 453,1196L453,1219" fill="none"/><path d="M453,1226L449,1218L457,1218Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M558,1173L558,1219" fill="none"/><path d="M558,1226L554,1218L562,1218Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M788,1173L788,1186A5,5 0 0,1 783,1191L668,1191A5,5 0 0,0 663,1196L663,1219" fill="none"/><path d="M663,1226L659,1218L667,1218Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M679,1226L679,1206A5,5 0 0,1 684,1201L908,1201A5,5 0 0,0 913,1196L913,974A5,5 0 0,0 908,969L675,969A5,5 0 0,1 670,964L670,951" fill="none"/><path d="M670,944L674,952L666,952Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M558,1322L558,1365" fill="none"/><path d="M558,1372L554,1364L562,1364Z" fill="#7fdbca" stroke="none"/></g></g>
+<g></g>
+<g fill="#d6deeb">
+<g transform="translate(632,34)"><rect x="-90" y="-26" width="180" height="52" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text x="0" y="7" text-anchor="middle">User Request</text></g>
+<g transform="translate(632,169)"><rect x="-90" y="-59" width="180" height="118" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-26">Vibe Check</tspan><tspan x="0" y="-4">Read their</tspan><tspan x="0" y="18">energy,</tspan><tspan x="0" y="40">adapt tone</tspan></text></g>
+<g transform="translate(632,337)"><rect x="-105" y="-59" width="210" height="118" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-26">Clarify</tspan><tspan x="0" y="-4">AskUserQuestion</tspan><tspan x="0" y="18">if scope</tspan><tspan x="0" y="40">fuzzy</tspan></text></g>
+<g transform="translate(632,516)"><rect x="-90" y="-70" width="180" height="140" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-37">Decompose</tspan><tspan x="0" y="-15">Into Tasks</tspan><tspan x="0" y="7">TaskCreate →</tspan><tspan x="0" y="29">TaskCreate →</tspan><tspan x="0" y="51">...</tspan></text></g>
+<g transform="translate(632,684)"><rect x="-150" y="-48" width="300" height="96" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15">Set</tspan><tspan x="0" y="7">Dependencies</tspan><tspan x="0" y="29">TaskUpdate(addBlockedBy)</tspan></text></g>
+<g transform="translate(632,863)"><rect x="-90" y="-81" width="180" height="162" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-48">Find Ready</tspan><tspan x="0" y="-26">Work</tspan><tspan x="0" y="-4">TaskList →</tspan><tspan x="0" y="18">find</tspan><tspan x="0" y="40">unblocked</tspan><tspan x="0" y="62">tasks</tspan></text></g>
+<g transform="translate(450.5,1031)"><rect x="-90" y="-37" width="180" height="74" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">Spawn</tspan><tspan x="0" y="18">Workers</tspan></text></g>
+<g transform="translate(98,1147)"><rect x="-90" y="-26" width="180" height="52" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text x="0" y="7" text-anchor="middle">Agent A</text></g>
+<g transform="translate(328,1147)"><rect x="-90" y="-26" width="180" height="52" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text x="0" y="7" text-anchor="middle">Agent B</text></g>
+<g transform="translate(558,1147)"><rect x="-90" y="-26" width="180" height="52" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text x="0" y="7" text-anchor="middle">Agent C</text></g>
+<g transform="translate(788,1147)"><rect x="-90" y="-26" width="180" height="52" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text x="0" y="7" text-anchor="middle">Agent D</text></g>
+<g transform="translate(558,1274)"><rect x="-165" y="-48" width="330" height="96" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15">Mark</tspan><tspan x="0" y="7">Complete</tspan><tspan x="0" y="29">TaskUpdate(status=resolved)</tspan></text></g>
+<g transform="translate(558,1453)"><rect x="-90" y="-81" width="180" height="162" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-48">Synthesize &amp;</tspan><tspan x="0" y="-26">Deliver</tspan><tspan x="0" y="-4">Weave</tspan><tspan x="0" y="18">results into</tspan><tspan x="0" y="40">something</tspan><tspan x="0" y="62">beautiful</tspan></text></g></g>
+</svg>

@@ -7,26 +7,6 @@ is_private: false
 
 <!-- cspell:ignore daytonaio -->
 
-<script>
-  import { Mermaid } from '#lib/components/index.js'
-
-  const swarm_diagram = `
-flowchart TD
-    Lead["Team Lead (Local)<br/>Orchestrates tasks"]
-    S1["Sandbox 1<br/>cli-fixer<br/>branch: A"]
-    S2["Sandbox 2<br/>mcp-fixer<br/>branch: B"]
-    S3["Sandbox 3<br/>cleanup<br/>branch: C"]
-    GH["GitHub<br/>(3 PRs open)"]
-
-    Lead --> S1
-    Lead --> S2
-    Lead --> S3
-    S1 --> GH
-    S2 --> GH
-    S3 --> GH
-`
-</script>
-
 Ok, so, I've been using the Claude Code swarm feature now for several
 days and I'm super impressed! Like, three days in and I already can't
 see myself _not_ using it in my daily workflow! Is it a token gobbling
@@ -62,7 +42,17 @@ independently.
 
 The core idea is:
 
-<Mermaid diagram={swarm_diagram} />
+<a href="/images/diagrams/claude-code-swarm-daytona-sandboxes.svg" class="block cursor-zoom-in" data-sveltekit-reload>
+	<img
+		src="/images/diagrams/claude-code-swarm-daytona-sandboxes.svg"
+		alt="A team lead running locally orchestrates three Daytona sandboxes: sandbox 1 runs cli-fixer on branch A, sandbox 2 runs mcp-fixer on branch B, sandbox 3 runs cleanup on branch C. Each sandbox opens a pull request on GitHub, leaving three PRs open."
+		width="656"
+		height="404"
+		loading="lazy"
+		decoding="async"
+		class="mx-auto h-auto max-w-full"
+	/>
+</a>
 
 This is essentially Claude Code swarm mode, but each agent is
 instructed to use the Daytona sandbox via SSH.

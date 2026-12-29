@@ -6,39 +6,6 @@ tags: ['claude', 'claude-code', 'guide']
 is_private: false
 ---
 
-<script>
-  import { Mermaid } from '#lib/components/index.js'
-
-  const orchestration_flow = `
-flowchart TD
-    UR["User Request"]
-    VC["Vibe Check<br/>Read their energy, adapt tone"]
-    CL["Clarify<br/>AskUserQuestion if scope fuzzy"]
-    DT["Decompose Into Tasks<br/>TaskCreate → TaskCreate → ..."]
-    SD["Set Dependencies<br/>TaskUpdate(addBlockedBy)"]
-    FW["Find Ready Work<br/>TaskList → find unblocked tasks"]
-    SW["Spawn Workers"]
-    A1["Agent A"]
-    A2["Agent B"]
-    A3["Agent C"]
-    A4["Agent D"]
-    MC["Mark Complete<br/>TaskUpdate(status=resolved)"]
-    SY["Synthesize & Deliver<br/>Weave results into something beautiful"]
-
-    UR --> VC --> CL --> DT --> SD --> FW --> SW
-    SW --> A1
-    SW --> A2
-    SW --> A3
-    SW --> A4
-    A1 --> MC
-    A2 --> MC
-    A3 --> MC
-    A4 --> MC
-    MC --> FW
-    MC --> SY
-`
-</script>
-
 <!--
 cspell:ignore Kimi Witteveen claudesp numman sneakpeek realmikekelly
 -->
@@ -247,7 +214,17 @@ in the claude-sneakpeek repo, didn't even know 'vibe check' was a
 thing, thought I'd add this for illustration purposes, again thanks to
 Mike for putting this together for us:
 
-<Mermaid diagram={orchestration_flow} />
+<a href="/images/diagrams/unlock-swarm-mode-in-claude-code.svg" class="block cursor-zoom-in" data-sveltekit-reload>
+	<img
+		src="/images/diagrams/unlock-swarm-mode-in-claude-code.svg"
+		alt="Orchestration loop: a user request goes through a vibe check, clarification, task decomposition, setting dependencies and finding ready work, then spawns workers A to D. Workers mark tasks complete, which loops back to finding ready work, and completion also feeds synthesis and delivery."
+		width="921"
+		height="1542"
+		loading="lazy"
+		decoding="async"
+		class="mx-auto h-auto max-w-full"
+	/>
+</a>
 
 ## Should you use this?
 

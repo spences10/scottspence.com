@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="diagram-claude-code-swarm-daytona-sandboxes" role="img" aria-labelledby="diagram-claude-code-swarm-daytona-sandboxes-title" aria-describedby="diagram-claude-code-swarm-daytona-sandboxes-desc" width="656" height="404" viewBox="0 0 656 404" font-family="'Victor Mono', Consolas, Monaco, monospace" font-size="16">
+<title id="diagram-claude-code-swarm-daytona-sandboxes-title">Daytona sandbox swarm architecture</title>
+<desc id="diagram-claude-code-swarm-daytona-sandboxes-desc">Flowchart: a local team lead orchestrates three Daytona sandboxes, one each for the cli-fixer, mcp-fixer and cleanup work on branches A, B and C. Each sandbox opens its own pull request on GitHub, which ends up with three open PRs.</desc>
+<metadata><![CDATA[
+flowchart TD
+    Lead["Team Lead (Local)<br/>Orchestrates tasks"]
+    S1["Sandbox 1<br/>cli-fixer<br/>branch: A"]
+    S2["Sandbox 2<br/>mcp-fixer<br/>branch: B"]
+    S3["Sandbox 3<br/>cleanup<br/>branch: C"]
+    GH["GitHub<br/>(3 PRs open)"]
+
+    Lead --> S1
+    Lead --> S2
+    Lead --> S3
+    S1 --> GH
+    S2 --> GH
+    S3 --> GH
+]]></metadata>
+<rect width="100%" height="100%" fill="#19212e"/>
+<g fill="none" stroke="#7fdbca" stroke-width="1" stroke-linecap="round">
+<g><path d="M290,126L290,146A5,5 0 0,1 285,151L103,151A5,5 0 0,0 98,156L98,169" fill="none"/><path d="M98,176L94,168L102,168Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M328,126L328,169" fill="none"/><path d="M328,176L324,168L332,168Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M366,126L366,146A5,5 0 0,0 371,151L553,151A5,5 0 0,1 558,156L558,169" fill="none"/><path d="M558,176L554,168L562,168Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M98,272L98,292A5,5 0 0,0 103,297L285,297A5,5 0 0,1 290,302L290,315" fill="none"/><path d="M290,322L286,314L294,314Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M328,272L328,315" fill="none"/><path d="M328,322L324,314L332,314Z" fill="#7fdbca" stroke="none"/></g>
+<g><path d="M558,272L558,292A5,5 0 0,1 553,297L371,297A5,5 0 0,0 366,302L366,315" fill="none"/><path d="M366,322L362,314L370,314Z" fill="#7fdbca" stroke="none"/></g></g>
+<g></g>
+<g fill="#d6deeb">
+<g transform="translate(328,67)"><rect x="-90" y="-59" width="180" height="118" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-26">Team Lead</tspan><tspan x="0" y="-4">(Local)</tspan><tspan x="0" y="18">Orchestrates</tspan><tspan x="0" y="40">tasks</tspan></text></g>
+<g transform="translate(98,224)"><rect x="-90" y="-48" width="180" height="96" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15">Sandbox 1</tspan><tspan x="0" y="7">cli-fixer</tspan><tspan x="0" y="29">branch: A</tspan></text></g>
+<g transform="translate(328,224)"><rect x="-90" y="-48" width="180" height="96" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15">Sandbox 2</tspan><tspan x="0" y="7">mcp-fixer</tspan><tspan x="0" y="29">branch: B</tspan></text></g>
+<g transform="translate(558,224)"><rect x="-90" y="-48" width="180" height="96" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-15">Sandbox 3</tspan><tspan x="0" y="7">cleanup</tspan><tspan x="0" y="29">branch: C</tspan></text></g>
+<g transform="translate(328,359)"><rect x="-90" y="-37" width="180" height="74" fill="#1d3b53" stroke="#7fdbca" stroke-width="1"/><text text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4">GitHub</tspan><tspan x="0" y="18">(3 PRs open)</tspan></text></g></g>
+</svg>
