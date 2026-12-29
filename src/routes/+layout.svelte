@@ -31,15 +31,15 @@
 	onMount(() => {
 		Fathom.load(PUBLIC_FATHOM_ID, {
 			url: PUBLIC_FATHOM_URL,
+			auto: false,
 		});
 		init_live_analytics();
 	});
 
-	// Track pageview on route change
-	afterNavigate(({ shallow }) => {
-		if (shallow) return;
-
-		Fathom.trackPageview();
+	// Capture the path now: Fathom may queue this visit until its script loads.
+	afterNavigate(({ shallow, to }) => {
+		if (shallow || !to) return;
+		Fathom.trackPageview({ url: to.url.pathname });
 	});
 </script>
 
