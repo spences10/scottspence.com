@@ -12,42 +12,12 @@ import { code_block_warning_filter } from './src/lib/markdown/highlighter.ts';
 
 const node_adapter = adapter();
 
-const mdsvex_plugins = mdsvex(mdsvexConfig);
-// next.1 also matches asset queries. Keep raw Markdown for publishing feeds
-// until mdsvex excludes ?raw and ?url itself.
-for (const plugin of mdsvex_plugins) {
-	if (
-		plugin.name === 'mdsvex' &&
-		typeof plugin.transform === 'function'
-	) {
-		const transform = plugin.transform;
-		plugin.transform = function (source, id, options) {
-			if (/[?&](?:raw|url)(?:[=&]|$)/.test(id)) return;
-			return transform.call(this, source, id, options);
-		};
-	}
-}
-
-let warned_mdsvex_sourcemap = false;
-
 export default defineConfig(({ command }) => ({
 	// Keep warnings and errors, without printing every generated asset.
 	logLevel: command === 'build' ? 'warn' : 'info',
 	build: {
 		rolldownOptions: {
 			checks: { bundlerTimings: false },
-			onLog(level, log, default_handler) {
-				// mdsvex next.1 generates its maps in a later plugin. Report the
-				// missing transform map once, rather than once per document.
-				if (
-					log.code === 'SOURCEMAP_BROKEN' &&
-					log.plugin === 'mdsvex'
-				) {
-					if (warned_mdsvex_sourcemap) return;
-					warned_mdsvex_sourcemap = true;
-				}
-				default_handler(level, log);
-			},
 		},
 	},
 	environments: {
@@ -64,7 +34,7 @@ export default defineConfig(({ command }) => ({
 	plugins: [
 		tailwindcss(),
 		site_metadata,
-		mdsvex_plugins,
+		mdsvex(mdsvexConfig),
 		sveltekit({
 			dynamicCompileOptions({ filename, code }) {
 				if (/\.(?:md|svx)$/.test(filename)) {
@@ -165,11 +135,11 @@ export default defineConfig(({ command }) => ({
 		trailingComma: 'all',
 		proseWrap: 'always',
 		ignorePatterns: [
-			// These .md files are native PFM. A CommonMark formatter changes
-			// *bold* to _italic_. Their syntax and types use check:posts.
+			// PFM uses *strong*, which CommonMark formatters turn into emphasis.
 			'posts/*.md',
 			'copy/*.md',
 			'newsletter/*.md',
+			'!newsletter/README.md',
 			'.svelte-kit/**',
 			'build/**',
 			'test-results/**',

@@ -20,15 +20,7 @@ const site_languages = new Set(
 );
 const unknown_language = /^no highlighter for the language (\S+),/;
 
-// Use the published language server bundle. Its next.1 bin uses require in
-// an ESM .js file, so start its CommonJS bundle directly until upstream fixes it.
-const bundle = fileURLToPath(
-	new URL(
-		'../dist/server.cjs',
-		import.meta.resolve('@mdsvex/language-server'),
-	),
-);
-const server = spawn(process.execPath, [bundle, '--stdio'], {
+const server = spawn('pfm-language-server', ['--stdio'], {
 	stdio: ['pipe', 'pipe', 'inherit'],
 });
 const connection = createMessageConnection(

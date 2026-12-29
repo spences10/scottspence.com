@@ -12,6 +12,19 @@ Massive thanks to [Matt Jennings] for the [initial template] which has
 some really useful features, like images in markdown, html preview and
 more.
 
+## Editing posts
+
+The `.md` files in `posts/`, `copy/` and `newsletter/` use mdsvex v1
+(Penguin-Flavoured Markdown), except `newsletter/README.md`. Use
+`*bold*`, `_italic_` and inline links. Run `pnpm check:posts` to check
+the documents and their Svelte expressions.
+
+Zed uses the project's Prettier plugin on save, even in Markdown mode.
+For highlighting and diagnostics, install the
+[mdsvex Zed extension](https://github.com/pngwn/MDsveX/tree/main/language-tools/zed)
+with `zed: install dev extension` and run `pnpm dev` once to generate
+the language server manifest.
+
 <!-- Links -->
 
 [matt jennings]: https://github.com/mattjennings

@@ -1,0 +1,17 @@
+{
+	"overrides": [
+		{
+			"files": ["posts/*.md", "newsletter/*.md", "copy/*.md"],
+			"excludeFiles": "newsletter/README.md",
+			"options": {
+				"plugins": ["@mdsvex/prettier-plugin"],
+				"parser": "mdsvex",
+				"mdsvexFrontmatter": "keep",
+				"printWidth": 70,
+				"proseWrap": "always",
+				"singleQuote": true,
+				"useTabs": true
+			}
+		}
+	]
+}

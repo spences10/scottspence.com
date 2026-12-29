@@ -104,15 +104,15 @@ const config = {
 export const site_metadata: Plugin = {
 	name: 'mdsvex-site-metadata',
 	enforce: 'pre',
-	transform(source, id) {
-		if (/[?&](?:raw|url)(?:[=&]|$)/.test(id)) return;
-		const filename = id.split('?', 1)[0];
-		if (
-			!extensions.some((extension) => filename.endsWith(extension))
-		) {
-			return;
-		}
-		return { code: enrich_metadata(source, filename), map: null };
+	transform: {
+		// Match mdsvex's hook order so it sees the enriched frontmatter.
+		order: 'pre',
+		handler(source, id) {
+			if (!extensions.some((extension) => id.endsWith(extension))) {
+				return;
+			}
+			return { code: enrich_metadata(source, id), map: null };
+		},
 	},
 };
 

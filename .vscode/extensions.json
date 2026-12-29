@@ -1,0 +1,7 @@
+{
+	"recommendations": [
+		"mdsvex.vscode-pfm",
+		"esbenp.prettier-vscode",
+		"oxc.oxc-vscode"
+	]
+}

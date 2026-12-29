@@ -186,7 +186,7 @@ overrides:
   vitest@*: 5.1.2
 
 patchedDependencies:
-  '@mdsvex/language-server@0.1.0-next.1': 23d115691a894fafa2ae822fcfa2c7cff1e3c990b7d16434a194b17574169ebd
+  '@mdsvex/language-server@0.1.3': 5a9cfe9e3ae5f073da6434e977dbd580477c5801803055e7c9318bbce2a4950a
 
 importers:
 
@@ -218,14 +218,17 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@mdsvex/language-server':
-        specifier: 0.1.0-next.1
-        version: 0.1.0-next.1(patch_hash=23d115691a894fafa2ae822fcfa2c7cff1e3c990b7d16434a194b17574169ebd)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(@volar/language-service@2.4.36(typescript@6.0.3))(svelte@5.60.0)(typescript@6.0.3)
+        specifier: 0.1.3
+        version: 0.1.3(patch_hash=5a9cfe9e3ae5f073da6434e977dbd580477c5801803055e7c9318bbce2a4950a)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(@volar/language-service@2.4.36(typescript@6.0.3))(katex@0.18.10)(svelte@5.60.0)(typescript@6.0.3)
       '@mdsvex/parse':
-        specifier: 1.0.0-next.1
-        version: 1.0.0-next.1
+        specifier: 1.2.0
+        version: 1.2.0
+      '@mdsvex/prettier-plugin':
+        specifier: 0.1.3
+        version: 0.1.3(prettier@3.10.3)
       '@mdsvex/render':
-        specifier: 1.0.0-next.1
-        version: 1.0.0-next.1(svelte@5.60.0)
+        specifier: 1.2.0
+        version: 1.2.0(svelte@5.60.0)
       '@playwright/test':
         specifier: ^1.65.2
         version: 1.65.2
@@ -299,14 +302,17 @@ importers:
         specifier: 18.4.0
         version: 18.4.0
       mdsvex:
-        specifier: 1.0.0-next.1
-        version: 1.0.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)
+        specifier: 1.2.0
+        version: 1.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)
       mermaid:
         specifier: ^12.4.1
         version: 12.4.1
       playwright:
         specifier: ^1.65.2
         version: 1.65.2
+      prettier:
+        specifier: ^3.10.3
+        version: 3.10.3
       resend:
         specifier: ^6.41.0
         version: 6.41.0
@@ -689,26 +695,35 @@ packages:
   '@layerstack/utils@2.0.0-next.19':
     resolution: {integrity: sha512-HyXCEz9pge4rFWklrSgFr3YIwdE1gP8WM6GPetmnKPDfYLF1/oetRFKI9FqiE+dw4brnULGPKJsVhjM3vQfD4A==}
 
-  '@mdsvex/language-core@0.1.0-next.1':
-    resolution: {integrity: sha512-UAb3eAAtjrgQ8+DbHUVAoG9fvDdahMksdPtBHKZp/uaHAi5v6Kxbvbv8qIwktCi4MXoxzdUIauwDCBsgSkWUlw==}
-
-  '@mdsvex/language-server@0.1.0-next.1':
-    resolution: {integrity: sha512-giB5uiHzIOExNOOxTvQkATqQETcpRYMcVzU5bcA2MKJM1+p+0M9yYe+SmW3KZYKnVhoX6bsf+TflWK49HVHxPw==}
-    hasBin: true
-
-  '@mdsvex/parse@1.0.0-next.1':
-    resolution: {integrity: sha512-/dbndz9W81xCtq1sNYeoCFetQNVIQJEat4ydROdBP4JQAfYjuvlYE4UuhLhwNpt6ni4Wx9aRZCZoSLzUdPkXKw==}
-
-  '@mdsvex/render@1.0.0-next.1':
-    resolution: {integrity: sha512-aeFw6EWwwTRLsgs3PZqhJIHguFYE20t+KbHhPVxueXNyd4nkidjqBA/ne2vGgmiYU0E0zL7OqcZkQarA/tPgTA==}
+  '@mdsvex/language-core@0.1.3':
+    resolution: {integrity: sha512-nZuLAXC9mqqww/xWTNfHFSitlDAKpBPdefmiqonZ8p71DJ40cRWh/kA/R5cm7jtx/w3G1AEnFBtg/a0gGKTcOw==}
     peerDependencies:
-      svelte: ^5.0.0
+      typescript: ^5.0.0 || ^6.0.0
+
+  '@mdsvex/language-server@0.1.3':
+    resolution: {integrity: sha512-eGtfi2WoCuikTpmD7546hDkCu6fW/7kbTM93jajiGj2WmpWD8kV0tt0IwbE0YICQmfEx5QDCHpZoHmE7iPdoNA==}
+    hasBin: true
+    peerDependencies:
+      typescript: ^5.0.0 || ^6.0.0
+
+  '@mdsvex/parse@1.2.0':
+    resolution: {integrity: sha512-I9OrivpH9aGrLVC+Psnb+YURockep6E47LmgHZ+OtPOfujHkt+gmCw25ceuDsn2dfZgZDDOI1NyoZaqJR2bCGA==}
+
+  '@mdsvex/prettier-plugin@0.1.3':
+    resolution: {integrity: sha512-/OWEWPkkpcsJciCTvEQl2GT9CiL/ePd4S2qlIelniv3SXoPXXi903xWzyMpf1jqOKNFZrAeCs2lt2Rb/ATA7UQ==}
+    peerDependencies:
+      prettier: ^3.0.0
+
+  '@mdsvex/render@1.2.0':
+    resolution: {integrity: sha512-tU2ye1bfQETBWuoUayhvslEp+NwLtCwHvIYmZpHAEcR7Vx/XHQ5MOnJ5hBKx4TPqBcLqeOAtZ1Gvx1AWM7w+eQ==}
+    peerDependencies:
+      svelte: ^5.7.0
     peerDependenciesMeta:
       svelte:
         optional: true
 
-  '@mdsvex/source-map@0.1.0-next.1':
-    resolution: {integrity: sha512-/+d1kNBsXwEtCcEJyLiF5TO9nq+iVo9PbfkVLUbELUiirIg51Y+SEhELxNIdy0LSnMJQEyN7NXVDtaMgQOuNuw==}
+  '@mdsvex/source-map@0.1.3':
+    resolution: {integrity: sha512-c+8yG2tGFV17WhVlXNd5CXDvURQ6RwlAE0Ceu3YkWbuBNnmX/x6BYwsUcPc/lZzf6nEH4ZcoWts+jGtwV/UxKg==}
 
   '@mermaid-js/parser@2.0.1':
     resolution: {integrity: sha512-j37dj/h6p6pots1L7pLPPNuABEEu9WP4OYg9pW1g+nYG331j0+3canE9OagtYdytYvdSAMG+2fKU5cxep6LgjA==}
@@ -1263,9 +1278,6 @@ packages:
   '@twinkleplop/c@0.2.4':
     resolution: {integrity: sha512-51vh5DzfaUnYuTNxvmPIq5NvDmFkY/BVcDyF33VsPNiwVegMs84Se/8gkhbt/olgbzz58SpJwH2k4deRNr4eDQ==}
 
-  '@twinkleplop/core@0.3.2':
-    resolution: {integrity: sha512-K4sKQFqTSpEjFz4eCmJGQA6ivtZgpBKdZzu3AzKIP5jwstJWHPI5eWtJgfv6vTsxDVHr3WY02gXnwL3+Rzndhg==}
-
   '@twinkleplop/core@0.4.1':
     resolution: {integrity: sha512-NOErtBHmvj2HHQZut5auMTiPRNQO5/FO6IUtVunoRiaPV6bSmO+DYUPwo2AJck6NnaH9/iteD9uk8Pt1Liso8w==}
 
@@ -1308,8 +1320,8 @@ packages:
   '@twinkleplop/jsonc@0.1.7':
     resolution: {integrity: sha512-zZZ5Emvzm+JRNPbj2BVRzEaDc+AHv/0ksRme+GY6bSjEKU6rogjybYuSBJXUmW9mblMF6EgVsHJxms8HqSR1NA==}
 
-  '@twinkleplop/markdown-core@0.2.2':
-    resolution: {integrity: sha512-PCQQFHGA4wRg3X4XGfiIv5z4ZePza8FHJEPWCiL19qkWnWHqR0JiDUnVmBIyc/YbxpCjhJjFe4r1JohWkJBZTQ==}
+  '@twinkleplop/markdown-core@0.3.1':
+    resolution: {integrity: sha512-xuMZCmx+HC5/yKKORt15YHNZChYhrgi1vSlui8x8JCUj86mq6p9amVGERP43ezDdhBUm9be2MzorD5i3GyyEMg==}
 
   '@twinkleplop/markdown@0.2.4':
     resolution: {integrity: sha512-INVYyFG6p0rT0MwqixJl/tKzAs1DdDaU2cJER9y4kUCCw8ucdleUBoS0dSjffn5cweoOBZkqEqKQ0yD+gYnpsA==}
@@ -2508,8 +2520,8 @@ packages:
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
-  markdown-it@14.4.1:
-    resolution: {integrity: sha512-KFqjOFGluW/tQMBPHE5zlbnroHGUZ0Rfy/tClt+V6o9/j/vxGfFs3pSaNb7RlLeinYRtSeFYBqjSN43G7fsclQ==}
+  markdown-it@14.4.0:
+    resolution: {integrity: sha512-OXJxMvzdiUryreoW6HTXFQ2olQTn9lVt5QiPsBOa6OC/VTzvD6DWZDOHliyLBcWodVFLLt1b59mfkSkJaPD/nQ==}
     hasBin: true
 
   marked@16.4.2:
@@ -2525,16 +2537,22 @@ packages:
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
 
-  mdsvex@1.0.0-next.1:
-    resolution: {integrity: sha512-rcVFA8KqFX+boozFtkmbouUUaG53UOR+WCDq43FtdDp9Y6kQ957gHN7p7As+APG6OiTdrUxaxM8WNeG3BlVVtw==}
+  mdsvex@1.2.0:
+    resolution: {integrity: sha512-zlwLAi5hrc5P623n0R4DLF1L++LXCEye32vmMbjO8NmgfIC2Txm5rpB8gLBNL61u+Ysz9IytRs9zxf+vDl5dDA==}
     peerDependencies:
       '@twinkleplop/twoslash': ^0.3.1
       '@twinkleplop/twoslash-svelte': ^0.3.1
-      vite: '>=5.0.0'
+      katex: '>=0.16.0'
+      svelte: ^5.7.0
+      vite: '>=6.0.0'
     peerDependenciesMeta:
       '@twinkleplop/twoslash':
         optional: true
       '@twinkleplop/twoslash-svelte':
+        optional: true
+      katex:
+        optional: true
+      svelte:
         optional: true
       vite:
         optional: true
@@ -2693,6 +2711,11 @@ packages:
   postcss@8.5.34:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
+
+  prettier@3.10.3:
+    resolution: {integrity: sha512-BTnIlluKDaNehpeqxmLdnGWzqQymkp9A7bk0oPcKBeXaTGreVa0Kc/Wmu/T1baKNCbxvDPBVCaRP4ZGCfL16QA==}
+    engines: {node: '>=14'}
+    hasBin: true
 
   pretty-format@27.5.1:
     resolution: {integrity: sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ==}
@@ -2865,6 +2888,10 @@ packages:
   tapable@2.3.3:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
     engines: {node: '>=6'}
+
+  temml@0.14.1:
+    resolution: {integrity: sha512-g4mi74qfAvLPLxI6QRnIIxOVhy3q7cZPMrXFWyh0JOVM47yYWpz5zd7n+Sk+aPDEue/t9rvSnxSW7KKvYPJHRg==}
+    engines: {node: '>=18.13.0'}
 
   tinybench@6.2.5:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
@@ -3484,28 +3511,31 @@ snapshots:
       d3-time: 3.1.0
       d3-time-format: 4.1.0
 
-  '@mdsvex/language-core@0.1.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)(typescript@6.0.3)':
+  '@mdsvex/language-core@0.1.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)(typescript@6.0.3)':
     dependencies:
-      '@mdsvex/render': 1.0.0-next.1(svelte@5.60.0)
-      '@mdsvex/source-map': 0.1.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)
+      '@mdsvex/render': 1.2.0(svelte@5.60.0)
+      '@mdsvex/source-map': 0.1.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)
       '@volar/language-core': 2.4.36
       '@volar/typescript': 2.4.36(typescript@6.0.3)
-      mdsvex: 1.0.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)
+      mdsvex: 1.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)
       svelte2tsx: 0.7.68(svelte@5.60.0)(typescript@6.0.3)
+      temml: 0.14.1
+      typescript: 6.0.3
     transitivePeerDependencies:
       - '@twinkleplop/twoslash'
       - '@twinkleplop/twoslash-svelte'
+      - katex
       - svelte
-      - typescript
       - vite
 
-  '@mdsvex/language-server@0.1.0-next.1(patch_hash=23d115691a894fafa2ae822fcfa2c7cff1e3c990b7d16434a194b17574169ebd)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(@volar/language-service@2.4.36(typescript@6.0.3))(svelte@5.60.0)(typescript@6.0.3)':
+  '@mdsvex/language-server@0.1.3(patch_hash=5a9cfe9e3ae5f073da6434e977dbd580477c5801803055e7c9318bbce2a4950a)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(@volar/language-service@2.4.36(typescript@6.0.3))(katex@0.18.10)(svelte@5.60.0)(typescript@6.0.3)':
     dependencies:
-      '@mdsvex/language-core': 0.1.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)(typescript@6.0.3)
+      '@mdsvex/language-core': 0.1.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)(typescript@6.0.3)
       '@volar/language-core': 2.4.36
       '@volar/language-server': 2.4.36(typescript@6.0.3)
       '@volar/typescript': 2.4.36(typescript@6.0.3)
       svelte2tsx: 0.7.68(svelte@5.60.0)(typescript@6.0.3)
+      typescript: 6.0.3
       volar-service-css: 0.0.70(@volar/language-service@2.4.36(typescript@6.0.3))
       volar-service-markdown: 0.0.70(@volar/language-service@2.4.36(typescript@6.0.3))
       volar-service-typescript: 0.0.70(@volar/language-service@2.4.36(typescript@6.0.3))(typescript@6.0.3)
@@ -3515,27 +3545,33 @@ snapshots:
       - '@twinkleplop/twoslash'
       - '@twinkleplop/twoslash-svelte'
       - '@volar/language-service'
+      - katex
       - svelte
-      - typescript
       - vite
 
-  '@mdsvex/parse@1.0.0-next.1': {}
+  '@mdsvex/parse@1.2.0': {}
 
-  '@mdsvex/render@1.0.0-next.1(svelte@5.60.0)':
+  '@mdsvex/prettier-plugin@0.1.3(prettier@3.10.3)':
     dependencies:
-      '@mdsvex/parse': 1.0.0-next.1
+      '@mdsvex/parse': 1.2.0
+      prettier: 3.10.3
+
+  '@mdsvex/render@1.2.0(svelte@5.60.0)':
+    dependencies:
+      '@mdsvex/parse': 1.2.0
     optionalDependencies:
       svelte: 5.60.0
 
-  '@mdsvex/source-map@0.1.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)':
+  '@mdsvex/source-map@0.1.3(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      '@mdsvex/parse': 1.0.0-next.1
-      '@mdsvex/render': 1.0.0-next.1(svelte@5.60.0)
-      mdsvex: 1.0.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)
+      '@mdsvex/parse': 1.2.0
+      '@mdsvex/render': 1.2.0(svelte@5.60.0)
+      mdsvex: 1.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0)
     transitivePeerDependencies:
       - '@twinkleplop/twoslash'
       - '@twinkleplop/twoslash-svelte'
+      - katex
       - svelte
       - vite
 
@@ -3911,8 +3947,6 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/core@0.3.2': {}
-
   '@twinkleplop/core@0.4.1': {}
 
   '@twinkleplop/cpp@0.2.4':
@@ -3976,9 +4010,9 @@ snapshots:
     dependencies:
       '@twinkleplop/core': 0.4.1
 
-  '@twinkleplop/markdown-core@0.2.2':
+  '@twinkleplop/markdown-core@0.3.1':
     dependencies:
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
 
   '@twinkleplop/markdown@0.2.4':
     dependencies:
@@ -5163,7 +5197,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  markdown-it@14.4.1:
+  markdown-it@14.4.0:
     dependencies:
       argparse: 2.0.1
       entities: 4.5.0
@@ -5188,15 +5222,15 @@ snapshots:
       unist-util-visit: 5.2.0
       vfile: 6.0.3
 
-  mdsvex@1.0.0-next.1(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0):
+  mdsvex@1.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(katex@0.18.10)(svelte@5.60.0):
     dependencies:
       '@ampproject/remapping': 2.3.0
-      '@mdsvex/parse': 1.0.0-next.1
-      '@mdsvex/render': 1.0.0-next.1(svelte@5.60.0)
+      '@mdsvex/parse': 1.2.0
+      '@mdsvex/render': 1.2.0(svelte@5.60.0)
       '@twinkleplop/annotation': 0.1.10
       '@twinkleplop/bash': 0.1.10
       '@twinkleplop/c': 0.2.4
-      '@twinkleplop/core': 0.3.2
+      '@twinkleplop/core': 0.4.1
       '@twinkleplop/cpp': 0.2.4
       '@twinkleplop/css': 0.1.10
       '@twinkleplop/diff': 0.1.10
@@ -5211,7 +5245,7 @@ snapshots:
       '@twinkleplop/json': 0.1.10
       '@twinkleplop/jsonc': 0.1.7
       '@twinkleplop/markdown': 0.2.4
-      '@twinkleplop/markdown-core': 0.2.2
+      '@twinkleplop/markdown-core': 0.3.1
       '@twinkleplop/powershell': 0.2.4
       '@twinkleplop/python': 0.1.10
       '@twinkleplop/rust': 0.1.10
@@ -5223,10 +5257,11 @@ snapshots:
       '@twinkleplop/typescript': 0.1.10
       '@twinkleplop/yaml': 0.1.10
       es-module-lexer: 1.7.0
+      temml: 0.14.1
     optionalDependencies:
+      katex: 0.18.10
+      svelte: 5.60.0
       vite: '@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1)'
-    transitivePeerDependencies:
-      - svelte
 
   mdurl@2.1.0: {}
 
@@ -5404,6 +5439,8 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
+  prettier@3.10.3: {}
+
   pretty-format@27.5.1:
     dependencies:
       ansi-regex: 5.0.1
@@ -5570,6 +5607,8 @@ snapshots:
   tailwindcss@4.3.5: {}
 
   tapable@2.3.3: {}
+
+  temml@0.14.1: {}
 
   tinybench@6.2.5: {}
 
@@ -5794,7 +5833,7 @@ snapshots:
 
   volar-service-markdown@0.0.70(@volar/language-service@2.4.36(typescript@6.0.3)):
     dependencies:
-      markdown-it: 14.4.1
+      markdown-it: 14.4.0
       vscode-jsonrpc: 8.2.1
       vscode-markdown-languageservice: 0.5.0
       vscode-uri: 3.2.0

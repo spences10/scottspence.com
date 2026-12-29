@@ -13,7 +13,7 @@
 		line-height: 1.5;
 	}
 
-	/* mdsvex next renders paragraphs inside component snippets. Keep
+	/* mdsvex renders paragraphs inside component snippets. Keep
 	   their spacing and type within the note, without a negative offset. */
 	.small-note :global(p) {
 		margin-block: 0;

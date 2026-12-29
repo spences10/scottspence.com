@@ -268,6 +268,7 @@ used.
 
 <figure>
 <SeriesBars title="Share of follow-ups by harness" note="Period labels show the Claude Code share." description="Share of replies by harness. Claude Code only in winter, March missing, Pi only in April to July. Claude Code shares in August to December: 1%, 26%, 74%, 60%, 73%." rows={harnessMix} series={[...harnesses, {key:'other',label:'Codex/OpenCode',color:'var(--color-neutral)'}]} layout="stack" legend={false} tooltipDecimals={2} max={100} ticks={[0,50,100]} suffix="%" height={255} left={160} />
+<!-- prettier-ignore -->
 <figcaption>Bar segments, left to right when present: <span class="inline-block size-3 rounded-sm bg-primary"></span> Claude Code, <span class="inline-block size-3 rounded-sm bg-secondary"></span> Pi (including my-pi), and <span class="inline-block size-3 rounded-sm bg-neutral"></span> Codex/OpenCode. These are harnesses; the provider comparison uses the model recorded in the exchange.</figcaption>
 </figure>
 

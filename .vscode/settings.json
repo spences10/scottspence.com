@@ -7,12 +7,14 @@
 		"editor.formatOnSave": true
 	},
 	"[pfm]": {
-		"editor.formatOnSave": false
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.formatOnSave": true
 	},
 	"files.associations": {
-		"posts/*.md": "pfm",
-		"copy/*.md": "pfm",
-		"newsletter/*.md": "pfm",
-		"*.css": "tailwindcss"
+		"*.css": "tailwindcss",
+		"**/posts/*.md": "pfm",
+		"**/newsletter/*.md": "pfm",
+		"**/newsletter/README.md": "markdown",
+		"**/copy/*.md": "pfm"
 	}
 }
