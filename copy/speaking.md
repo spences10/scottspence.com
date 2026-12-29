@@ -199,8 +199,8 @@ recorded! 😂
 
 At least this time there were some pictures!
 
-\[![scott-at-modern-frontends-1](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962975/scottspence.com/scott-at-modern-frontends-1.jpg)\] [scott-at-modern-frontends-1](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962975/scottspence.com/scott-at-modern-frontends-1.jpg)
-\[![scott-at-modern-frontends-2](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962976/scottspence.com/scott-at-modern-frontends-2.jpg)\] [scott-at-modern-frontends-2](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962976/scottspence.com/scott-at-modern-frontends-2.jpg)
+[![scott-at-modern-frontends-1](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962975/scottspence.com/scott-at-modern-frontends-1.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962975/scottspence.com/scott-at-modern-frontends-1.jpg)
+[![scott-at-modern-frontends-2](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962976/scottspence.com/scott-at-modern-frontends-2.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1668962976/scottspence.com/scott-at-modern-frontends-2.jpg)
 
 ### Connect.Tech Atlanta
 
@@ -228,7 +228,7 @@ Three hour workshop for [Building with SvelteKit and GraphQL](https://jsnation.c
 
 <!-- cSpell:ignore jsnation -->
 
-\[![jsnation workshop 2022](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1656077172/scottspence.com/building-with-svelte-and-graphql-jsnation-2022.png)\] [jsnation workshop 2022](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1656077172/scottspence.com/building-with-svelte-and-graphql-jsnation-2022.png)
+[![jsnation workshop 2022](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1656077172/scottspence.com/building-with-svelte-and-graphql-jsnation-2022.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1656077172/scottspence.com/building-with-svelte-and-graphql-jsnation-2022.png)
 
 ### Dev Journey with Tim Bourguignon
 
@@ -253,7 +253,7 @@ members from around the world.
 
 [Building with SvelteKit and GraphCMS](https://graphqlgalaxy.com/workshops-3h#ckwajl0u87vcm0c56xivankq9)
 
-\[![GraphQL Galaxy 2021](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1639133326/scottspence.com/building-with-svelte-and-graphql-graphql-galaxy-2021.png)\] [GraphQL Galaxy 2021](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1639133326/scottspence.com/building-with-svelte-and-graphql-graphql-galaxy-2021.png)
+[![GraphQL Galaxy 2021](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1639133326/scottspence.com/building-with-svelte-and-graphql-graphql-galaxy-2021.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1639133326/scottspence.com/building-with-svelte-and-graphql-graphql-galaxy-2021.png)
 
 ### MMT Tech Meetup
 
@@ -274,7 +274,7 @@ Jamstack Conference workshop Building with Svelte and GraphQL
 [Jamstack explorers mission on building a production ready Svelte
 project with Svelte](https://explorers.netlify.com/learn/building-with-sveltekit-and-graphcms)
 
-\[![jamstack explorers](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1634933520/scottspence.com/jamstack-explorers-mission.png)\] [jamstack explorers](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1634933520/scottspence.com/jamstack-explorers-mission.png)
+[![jamstack explorers](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1634933520/scottspence.com/jamstack-explorers-mission.png)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1634933520/scottspence.com/jamstack-explorers-mission.png)
 
 ### Eddie Jaoude
 
@@ -287,7 +287,7 @@ Svelte.
 
 Chatting with James Perkins about Dev Rel
 
-[https://zencastr.com/z/TARGseQu](https://zencastr.com/z/TARGseQu)
+<https://zencastr.com/z/TARGseQu>
 
 ### Purrfect.dev
 
@@ -315,7 +315,7 @@ and Theme UI
 I Have a Hammer, I was invited to talk about MDX at the MMT Gatsby
 meetup.
 
-Slides here: [https://i-have-a-hammer.vercel.app/](https://i-have-a-hammer.vercel.app/)
+Slides here: <https://i-have-a-hammer.vercel.app/>
 
 <YouTube youtube_id="km2KsVnlM4I"
 skip_to={{ h: 0, m: 0, s: 553 }} />
@@ -327,7 +327,7 @@ skip_to={{ h: 0, m: 0, s: 553 }} />
 Spreading the Jamstack, I was invited to talk about the jamstack at
 Scale by the Bay.
 
-Slides here: [https://ss10.dev/jam-talk](https://ss10.dev/jam-talk)
+Slides here: <https://ss10.dev/jam-talk>
 
 <YouTube youtube_id="L7_z8rcbFPg" />
 
@@ -554,7 +554,7 @@ talk at API Days London so I jumped at the chance!
 
 - [Gatsby Eats APIs (Slides)](https://github.com/spences10/gatsby-eats-apis)
 
-\[![api days london 2019](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1616774309/scottspence.com/api-days-london-2019.jpg)\] [api days london 2019](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1616774309/scottspence.com/api-days-london-2019.jpg)
+[![api days london 2019](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1616774309/scottspence.com/api-days-london-2019.jpg)](https://res.cloudinary.com/defkmsrpw/image/upload/q_auto,f_auto/v1616774309/scottspence.com/api-days-london-2019.jpg)
 
 ### Internal Engineering talk
 
