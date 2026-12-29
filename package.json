@@ -72,7 +72,7 @@
 		"hast-util-to-html": "^9.0.5",
 		"hast-util-to-text": "^4.0.2",
 		"layerchart": "2.15.0",
-		"marked": "18.4.0",
+		"marked": "18.4.4",
 		"mdsvex": "1.2.0",
 		"mermaid": "^13.0.0",
 		"playwright": "^1.66.1",

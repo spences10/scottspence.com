@@ -299,8 +299,8 @@ importers:
         specifier: 2.15.0
         version: 2.15.0(svelte@5.60.0)
       marked:
-        specifier: 18.4.0
-        version: 18.4.0
+        specifier: 18.4.4
+        version: 18.4.4
       mdsvex:
         specifier: 1.2.0
         version: 1.2.0(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(@volar/typescript@2.4.36(typescript@6.0.3))(jiti@2.7.0)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3)(yaml@2.9.1))(svelte@5.60.0)
@@ -2537,8 +2537,8 @@ packages:
     resolution: {integrity: sha512-OXJxMvzdiUryreoW6HTXFQ2olQTn9lVt5QiPsBOa6OC/VTzvD6DWZDOHliyLBcWodVFLLt1b59mfkSkJaPD/nQ==}
     hasBin: true
 
-  marked@18.4.0:
-    resolution: {integrity: sha512-evbvoaiBPFO2lk2kSkIbrwjPMuX/HjKyefPdZbtwccsJWY91xlLF/SzB5hRsAOwStztmKC09i+IGsUcTYMt//A==}
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
     engines: {node: '>= 20'}
     hasBin: true
 
@@ -5058,7 +5058,7 @@ snapshots:
       punycode.js: 2.3.1
       uc.micro: 2.1.0
 
-  marked@18.4.0: {}
+  marked@18.4.4: {}
 
   mdast-util-to-hast@13.2.2:
     dependencies:
