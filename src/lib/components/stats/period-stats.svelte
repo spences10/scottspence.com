@@ -330,8 +330,10 @@
 	{#if period_stats}
 		<!-- Summary strip -->
 		<div
-			class="relative rounded-box bg-base-200 p-4 transition-opacity sm:p-6"
-			class:opacity-60={period_loading}
+			class={[
+				'relative rounded-box bg-base-200 p-4 transition-opacity sm:p-6',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div
 				class="tooltip absolute tooltip-left top-2 right-2"
@@ -443,9 +445,10 @@
 			{/if}
 			{#if period_stats.breakdowns_since}
 				<p
-					class="text-xs opacity-70"
-					class:mt-4={!previous}
-					class:mt-1={previous}
+					class={[
+						'text-xs opacity-70',
+						{ 'mt-4': !previous, 'mt-1': previous },
+					]}
 				>
 					{period_stats.filter_mode === 'bots'
 						? 'Bot totals are counted from'
@@ -481,8 +484,10 @@
 			<!-- Keep each chart tied to its own points. Updating the old axes
 			     during the period switch can reconcile the wrong date ticks. -->
 			{#each [chart_data_parsed] as points (points)}
-				{@const max_value = Math.max(
-					...points.map((d) => Math.max(d.views, d.visitors)),
+				{const max_value = $derived(
+					Math.max(
+						...points.map((d) => Math.max(d.views, d.visitors)),
+					),
 				)}
 				<div class="rounded-box bg-base-200 p-4 sm:p-6">
 					<div class="mb-2 flex items-center gap-4 text-xs">
@@ -665,8 +670,10 @@
 												timestamp: string;
 											};
 										})}
-											{@const point = points.find(
-												(p) => p.timestamp === data.timestamp,
+											{const point = $derived(
+												points.find(
+													(p) => p.timestamp === data.timestamp,
+												),
 											)}
 											<Tooltip.Header>
 												<span
@@ -745,8 +752,10 @@
 
 		<!-- Pages + Referrers -->
 		<div
-			class="grid gap-1.5 transition-opacity lg:grid-cols-2"
-			class:opacity-60={period_loading}
+			class={[
+				'grid gap-1.5 transition-opacity lg:grid-cols-2',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				{#if visits}
@@ -781,8 +790,8 @@
 					{@render panel_header('Pages')}
 				{/if}
 				{#if page_rows.length > 0}
-					{@const max_visitors = Math.max(
-						...page_rows.map((p) => p.visitors),
+					{const max_visitors = $derived(
+						Math.max(...page_rows.map((p) => p.visitors)),
 					)}
 					<!-- These lists are unkeyed on purpose: keyed rows reordered
 					     by a period switch looped forever in Svelte's async
@@ -812,8 +821,10 @@
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				{@render panel_header('Referrers')}
 				{#if period_stats.referrers.length > 0}
-					{@const max_visitors = Math.max(
-						...period_stats.referrers.map((r) => r.visitors),
+					{const max_visitors = $derived(
+						Math.max(
+							...period_stats.referrers.map((r) => r.visitors),
+						),
 					)}
 					<ul>
 						{#each period_stats.referrers as ref}
@@ -839,8 +850,10 @@
 
 		<!-- Countries + Browsers + Devices -->
 		<div
-			class="grid gap-1.5 transition-opacity lg:grid-cols-3"
-			class:opacity-60={period_loading}
+			class={[
+				'grid gap-1.5 transition-opacity lg:grid-cols-3',
+				{ 'opacity-60': period_loading },
+			]}
 		>
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				{#if
@@ -859,9 +872,11 @@
 				{:else}
 					{@render panel_header('Countries')}
 					{#if period_stats.countries.length > 0}
-						{@const countries = period_stats.countries.slice(0, 10)}
-						{@const max_visitors = Math.max(
-							...countries.map((c) => c.visitors),
+						{const countries = $derived(
+							period_stats.countries.slice(0, 10),
+						)}
+						{const max_visitors = $derived(
+							Math.max(...countries.map((c) => c.visitors)),
 						)}
 						<ul>
 							{#each countries as c}
@@ -901,8 +916,10 @@
 				{:else}
 					{@render panel_header('Browsers')}
 					{#if period_stats.browsers.length > 0}
-						{@const max_visitors = Math.max(
-							...period_stats.browsers.map((b) => b.visitors),
+						{const max_visitors = $derived(
+							Math.max(
+								...period_stats.browsers.map((b) => b.visitors),
+							),
 						)}
 						<ul>
 							{#each period_stats.browsers as b}
@@ -941,8 +958,10 @@
 				{:else}
 					{@render panel_header('Devices')}
 					{#if period_stats.devices.length > 0}
-						{@const max_visitors = Math.max(
-							...period_stats.devices.map((d) => d.visitors),
+						{const max_visitors = $derived(
+							Math.max(
+								...period_stats.devices.map((d) => d.visitors),
+							),
 						)}
 						<ul>
 							{#each period_stats.devices as d}
@@ -970,11 +989,13 @@
 
 		<!-- Engagement Stats -->
 		{#if engagement_stats && sorted_engagement_pages.length > 0}
-			{@const max_clicks = Math.max(
-				...sorted_engagement_pages.map((p) => p.clicks),
+			{const max_clicks = $derived(
+				Math.max(...sorted_engagement_pages.map((p) => p.clicks)),
 			)}
-			{@const max_rate = Math.max(
-				...sorted_engagement_pages.map((p) => p.engagement_rate),
+			{const max_rate = $derived(
+				Math.max(
+					...sorted_engagement_pages.map((p) => p.engagement_rate),
+				),
 			)}
 			<div class="min-w-0 rounded-box bg-base-200 p-4 sm:p-6">
 				<div
@@ -1009,10 +1030,11 @@
 				</div>
 				<ul>
 					{#each sorted_engagement_pages as page}
-						{@const bar_value =
+						{const bar_value = $derived(
 							engagement_sort_mode === 'clicks'
 								? page.clicks / max_clicks
-								: page.engagement_rate / max_rate}
+								: page.engagement_rate / max_rate,
+						)}
 						<li
 							class="relative flex h-9 items-center gap-3 px-2 text-sm"
 						>

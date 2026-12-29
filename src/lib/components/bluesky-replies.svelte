@@ -21,7 +21,9 @@
 </script>
 
 {#snippet reply_item(reply: BlueskyReply, nested = false)}
-	<li class:border-t={!nested} class="relative border-base-300 py-5">
+	<li
+		class={['relative border-base-300 py-5', { 'border-t': !nested }]}
+	>
 		<article class="flex min-w-0 gap-3">
 			<div class="relative z-10 shrink-0">
 				{#if reply.author.avatar}
@@ -71,8 +73,10 @@
 					>
 						{#each reply.embed.images as image (image.fullsize)}
 							<a
-								class:col-span-2={reply.embed.images.length === 1}
-								class="block overflow-hidden bg-base-300"
+								class={[
+									'block overflow-hidden bg-base-300',
+									{ 'col-span-2': reply.embed.images.length === 1 },
+								]}
 								href={image.fullsize}
 								target="_blank"
 								rel="noreferrer"

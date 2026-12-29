@@ -381,7 +381,7 @@
 		<legend class="sr-only">Where the loop runs</legend>
 		<div class="modes" role="presentation">
 			{#each modes as m (m.id)}
-				<label class="mode" class:selected={mode === m.id}>
+				<label class={['mode', { selected: mode === m.id }]}>
 					<input
 						class="sr-only"
 						type="radio"
@@ -408,9 +408,13 @@
 	>
 		{#each nodes as node, i (node.id)}
 			<div
-				class="node"
-				class:runs={current_mode.runs_at === i}
-				class:busy={busy_nodes.has(i)}
+				class={[
+					'node',
+					{
+						runs: current_mode.runs_at === i,
+						busy: busy_nodes.has(i),
+					},
+				]}
 			>
 				{#if current_mode.runs_at === i}
 					<div class="runs-badge">
@@ -428,7 +432,7 @@
 						p.kind +
 						p.dir)
 					}
-						{@const prog = Math.min(1, now - p.start)}
+						{const prog = $derived(Math.min(1, now - p.start))}
 						<span
 							class="packet"
 							data-kind={p.kind}
@@ -578,7 +582,7 @@
 			</thead>
 			<tbody>
 				{#each comparison as row (row.id)}
-					<tr class:bg-base-200={row.id === mode}>
+					<tr class={{ 'bg-base-200': row.id === mode }}>
 						<th scope="row" class="font-medium whitespace-nowrap">
 							{row.name}
 						</th>

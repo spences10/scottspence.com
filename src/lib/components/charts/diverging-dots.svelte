@@ -64,7 +64,7 @@
 		padding={{ left: 78, right: 22 }}
 	>
 		{#snippet marks({ context })}
-			{@const x = context.xScale}
+			{const x = $derived(context.xScale)}
 			<g fill="currentColor" font-size="12">
 				<text x={x((-limit * 2) / 3)} y="15" text-anchor="middle">
 					{headings[0]}
@@ -76,7 +76,7 @@
 					{headings[2]}
 				</text>
 				{#each rows as row (JSON.stringify([row.group, row.label]))}
-					{@const y = row.y}
+					{const y = $derived(row.y)}
 					{#if row.first}
 						<text x="-74" y={y - 16} font-weight="bold">
 							{row.group}

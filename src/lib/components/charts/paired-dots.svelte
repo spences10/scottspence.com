@@ -63,10 +63,10 @@
 		padding={{ left: 18, right: 18 }}
 	>
 		{#snippet marks({ context })}
-			{@const x = context.xScale}
+			{const x = $derived(context.xScale)}
 			<g fill="currentColor" font-size="12">
 				{#each rows as row, i (row.label)}
-					{@const y = 33 + i * 62}
+					{const y = $derived(33 + i * 62)}
 					<text x="0" y={y - 14}>{row.label}</text>
 					<line
 						x1={x(0)}

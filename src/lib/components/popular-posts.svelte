@@ -12,8 +12,10 @@
 	const popular_posts_query = get_popular_posts();
 </script>
 
-{#await popular_posts_query then popular_posts}
-	{@const posts = popular_posts[selected_period].slice(0, 4)}
+<svelte:boundary>
+	{#snippet pending()}{/snippet}
+	{const popular_posts = $derived(await popular_posts_query)}
+	{const posts = $derived(popular_posts[selected_period].slice(0, 4))}
 	{#if posts.length}
 		<div class="xs:-mx-30 m-0 mb-20 lg:-mx-40">
 			<p class="mb-8 text-xl">
@@ -77,4 +79,4 @@
 			</div>
 		</div>
 	{/if}
-{/await}
+</svelte:boundary>

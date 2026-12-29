@@ -16,11 +16,11 @@
 		IsPrivateBanner,
 		LiveVisitors,
 		NewsletterSignup,
+		PageTableOfContents,
 		PopularPosts,
 		PostOnBlueSky,
 		Reactions,
 		RelatedPosts,
-		TableOfContents,
 		TextSelectionPopup,
 		UpdatedBanner,
 	} from '#lib/components/index.js';
@@ -29,10 +29,6 @@
 		create_schema_org_config,
 		create_seo_config,
 	} from '#lib/seo/index.js';
-	import {
-		get_headings,
-		update_toc_visibility,
-	} from '#lib/utils/index.js';
 	import Modal from './modal.svelte';
 
 	import { website } from '#lib/info.js';
@@ -110,20 +106,6 @@
 	let path = page.route.id;
 
 	let end_of_copy = $state<HTMLElement | null>(null);
-	let show_table_of_contents = $state(true);
-	let headings_promise = $state<
-		Promise<{ label: string; href: string }[]> | undefined
-	>(undefined);
-
-	$effect(() => {
-		headings_promise = get_headings().then((headings) => {
-			return headings;
-		});
-	});
-
-	const handle_scroll = () => {
-		show_table_of_contents = update_toc_visibility(end_of_copy, -200);
-	};
 
 	let selection_popup = $state({
 		visible: false,
@@ -204,22 +186,12 @@
 	{/if}
 </svelte:head>
 
-<svelte:window onscroll={handle_scroll} />
-
 <Head {seo_config} />
 <SchemaOrg schema={schema_org_config} />
 
-{#if headings_promise}
-	{#await headings_promise}
-		<p>Loading table of contents...</p>
-	{:then headings}
-		{#if show_table_of_contents && headings.length > 0}
-			<TableOfContents {headings} />
-		{/if}
-	{:catch error}
-		<p>Error loading table of contents: {error.message}</p>
-	{/await}
-{/if}
+{#key data.meta.slug}
+	<PageTableOfContents {end_of_copy} offset={-200} />
+{/key}
 
 <article>
 	<h1 class="mb-1 text-5xl font-black text-balance">
@@ -314,11 +286,15 @@
 	{/if}
 
 	{#if !data.meta.is_private}
-		{#await get_bluesky_replies(url) then bluesky_replies}
+		<svelte:boundary>
+			{#snippet pending()}{/snippet}
+			{const bluesky_replies = $derived(
+				await get_bluesky_replies(url),
+			)}
 			{#if bluesky_replies}
 				<BlueskyReplies {...bluesky_replies} />
 			{/if}
-		{/await}
+		</svelte:boundary>
 	{/if}
 
 	<Modal

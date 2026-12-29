@@ -15,9 +15,14 @@
 >
 	<nav>
 		<h6 class="footer-title">Popular Posts</h6>
-		{#await popular_posts_query then popular_posts}
-			{@const posts = popular_posts.popular_posts_yearly.slice(0, 6)}
-			{#each posts as post}
+		<svelte:boundary>
+			{#snippet pending()}{/snippet}
+			{#each
+				(await popular_posts_query).popular_posts_yearly.slice(
+					0,
+					6,
+				) as post
+			}
 				<p>
 					<a
 						data-sveltekit-reload
@@ -38,7 +43,7 @@
 					</span>
 				</p>
 			{/each}
-		{/await}
+		</svelte:boundary>
 
 		<LiveVisitors />
 	</nav>

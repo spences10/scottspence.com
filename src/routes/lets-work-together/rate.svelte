@@ -37,8 +37,10 @@
 						</label>
 						<div class="flex items-center gap-3">
 							<span
-								class="text-sm font-medium"
-								class:text-primary={!pricing_state.ir35_inside}
+								class={[
+									'text-sm font-medium',
+									{ 'text-primary': !pricing_state.ir35_inside },
+								]}
 							>
 								Outside
 							</span>
@@ -49,8 +51,10 @@
 								class="toggle toggle-primary"
 							/>
 							<span
-								class="text-sm font-medium"
-								class:text-primary={pricing_state.ir35_inside}
+								class={[
+									'text-sm font-medium',
+									{ 'text-primary': pricing_state.ir35_inside },
+								]}
 							>
 								Inside
 							</span>

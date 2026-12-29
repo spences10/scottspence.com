@@ -38,10 +38,12 @@
 					<span>People</span>
 				</div>
 				{#if live_stats.top_paths.length > 0}
-					{@const max_visitors = Math.max(
-						...live_stats.top_paths
-							.slice(0, 5)
-							.map((p) => p.visitors),
+					{const max_visitors = $derived(
+						Math.max(
+							...live_stats.top_paths
+								.slice(0, 5)
+								.map((p) => p.visitors),
+						),
 					)}
 					<ul>
 						{#each
@@ -75,10 +77,12 @@
 					<span>People</span>
 				</div>
 				{#if live_stats.referrers.length > 0}
-					{@const max_visitors = Math.max(
-						...live_stats.referrers
-							.slice(0, 5)
-							.map((r) => r.visitors),
+					{const max_visitors = $derived(
+						Math.max(
+							...live_stats.referrers
+								.slice(0, 5)
+								.map((r) => r.visitors),
+						),
 					)}
 					<ul>
 						{#each live_stats.referrers.slice(0, 5) as r (r.referrer)}

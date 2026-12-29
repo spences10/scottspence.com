@@ -17,6 +17,7 @@ export { default as MarkdownParser } from './markdown-parser.svelte';
 export { default as Mermaid } from './mermaid.svelte';
 export { default as Nav } from './nav.svelte';
 export { NewsletterSignup } from './newsletter-signup/index';
+export { default as PageTableOfContents } from './page-table-of-contents.svelte';
 export { default as PeopleToMeet } from './people-to-meet.svelte';
 export { default as PopularPosts } from './popular-posts.svelte';
 export { default as PostCard } from './post-card.svelte';

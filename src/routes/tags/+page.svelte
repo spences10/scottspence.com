@@ -226,10 +226,11 @@
 		</div>
 	{:else}
 		{#each sorted_tags as tag, index (tag.name)}
-			{@const percentage =
+			{const percentage = $derived(
 				summary_stats.max_posts > 0
 					? (tag.count / summary_stats.max_posts) * 100
-					: 0}
+					: 0,
+			)}
 			<div
 				class="tag-card card bg-base-100 shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
 				in:scale={{

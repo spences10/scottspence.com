@@ -69,7 +69,7 @@
 		>
 			<div class="flex gap-2">
 				{#each button_configs as config}
-					{@const Component = config.component}
+					{const Component = $derived(config.component)}
 					<a
 						class="btn btn-sm {config.variant} inline-flex items-center gap-2"
 						rel="noreferrer noopener"

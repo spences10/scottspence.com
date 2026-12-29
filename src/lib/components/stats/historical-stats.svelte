@@ -446,7 +446,9 @@
 									<tr>
 										<th scope="row">{year}</th>
 										{#each month_labels as label, index (label)}
-											{@const cell = cell_for(year, index + 1)}
+											{const cell = $derived(
+												cell_for(year, index + 1),
+											)}
 											<td class="text-right tabular-nums">
 												{cell ? number_crunch(cell[metric]) : '–'}
 											</td>
@@ -474,8 +476,8 @@
 						</span>
 					</div>
 					{#if listed_posts.length > 0}
-						{@const max_value = Math.max(
-							...listed_posts.map((post) => post[metric]),
+						{const max_value = $derived(
+							Math.max(...listed_posts.map((post) => post[metric])),
 						)}
 						<ol
 							onpointerover={highlight_row}

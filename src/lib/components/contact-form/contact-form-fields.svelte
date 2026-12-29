@@ -1,9 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import type { ActionResult } from '$app/forms';
-	import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
-	import { Turnstile } from 'svelte-turnstile';
 	import { submit_contact } from '../../../routes/contact/contact.remote';
+	import { turnstile } from '../turnstile.js';
 
 	interface Props {
 		handle_result: Function;
@@ -153,16 +152,10 @@
 				></textarea>
 			</div>
 		</fieldset>
-		<div class="flex justify-center">
-			<Turnstile
-				size="flexible"
-				theme="auto"
-				siteKey={PUBLIC_TURNSTILE_SITE_KEY}
-				on:turnstile-callback={(e) => {
-					turnstile_token = e.detail.token;
-				}}
-			/>
-		</div>
+		<div
+			class="flex justify-center"
+			{@attach turnstile((token) => (turnstile_token = token))}
+		></div>
 		{#if error_message}
 			<div class="alert alert-error">
 				<span>{error_message}</span>

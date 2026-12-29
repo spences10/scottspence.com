@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { scale_and_fade, viewport } from '#lib/utils/index.js';
 
 	let { height = '100px', width = '160px' } = $props();
@@ -48,7 +49,7 @@
 </script>
 
 <div
-	use:viewport
+	{@attach fromAction(viewport)}
 	onenter_viewport={() => (intersecting = true)}
 	onexit_viewport={() => (intersecting = false)}
 >

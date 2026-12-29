@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { fromAction } from 'svelte/attachments';
 	import { viewport } from '#lib/utils/index.js';
 
 	interface Props {
@@ -13,7 +14,7 @@
 </script>
 
 <div
-	use:viewport
+	{@attach fromAction(viewport)}
 	onenter_viewport={() => (intersecting = true)}
 	onexit_viewport={() => (intersecting = false)}
 >

@@ -84,8 +84,10 @@
 {:else}
 	<div
 		bind:this={container}
-		class="my-4 flex justify-center overflow-x-auto"
-		class:hidden={!rendered}
+		class={[
+			'my-4 flex justify-center overflow-x-auto',
+			{ hidden: !rendered },
+		]}
 	></div>
 
 	{#if !rendered}

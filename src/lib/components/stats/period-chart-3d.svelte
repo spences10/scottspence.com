@@ -182,7 +182,7 @@
 			clip
 		>
 			{#snippet children({ context })}
-				{@const matrix = context.isometricMatrix}
+				{const matrix = $derived(context.isometricMatrix)}
 				<Svg>
 					<Frame
 						class="fill-(--color-base-content)/3 stroke-(--color-base-content)/15"
@@ -258,13 +258,14 @@
 					{#snippet children({ data }: { data: Row })}
 						<!-- The pointer may be nearest a point on the smoothed
 						     curve; the tooltip reads the real one beside it -->
-						{@const date =
+						{const date = $derived(
 							nearest_row(
 								rows_by_series.find(
 									(item) => item.key === data.series,
 								)?.rows ?? [],
 								data.date,
-							)?.date ?? data.date}
+							)?.date ?? data.date,
+						)}
 						<Tooltip.Header>
 							<span class="text-xs font-medium text-base-content/70">
 								{format_date(date, true)}
@@ -273,9 +274,11 @@
 						<Tooltip.List>
 							<!-- Front row first, as the legend lists them -->
 							{#each [...rows_by_series].reverse() as item (item.key)}
-								{@const row = item.rows.find(
-									(candidate) =>
-										candidate.date.getTime() === date.getTime(),
+								{const row = $derived(
+									item.rows.find(
+										(candidate) =>
+											candidate.date.getTime() === date.getTime(),
+									),
 								)}
 								<Tooltip.Item
 									label={item.label}

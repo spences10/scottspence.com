@@ -1,6 +1,25 @@
 <script lang="ts">
-	export let buttonText = '';
-	export let open = false;
+	import type { Snippet } from 'svelte';
+	import { fromAction } from 'svelte/attachments';
+	import { on } from 'svelte/events';
+
+	interface Props {
+		buttonText?: string;
+		open?: boolean;
+		children?: Snippet;
+	}
+
+	let {
+		buttonText = '',
+		open = $bindable(false),
+		children,
+	}: Props = $props();
+
+	function log_animation_end() {
+		console.log('=====================');
+		console.log('animation ended event');
+		console.log('=====================');
+	}
 
 	// custom slide animation
 	const slide = (node: HTMLDivElement, open: boolean) => {
@@ -42,30 +61,26 @@
 		aria-expanded={open}
 		tabindex="0"
 		id="accordion__title_2"
-		on:click={() => {
+		onclick={() => {
 			open = !open;
 		}}
 	>
 		<div class="flex items-center text-left">
-			<span style="margin:0 1rem;" class="transition" class:open>
+			<span style="margin:0 1rem;" class={['transition', { open }]}>
 				▶
 			</span>
 			<p style="margin:1rem 0;">{buttonText}</p>
 		</div>
 	</button>
 	<div
-		use:slide={open}
-		on:animation_end={() => {
-			console.log('=====================');
-			console.log('animation ended event');
-			console.log('=====================');
-		}}
+		{@attach fromAction(slide, () => open)}
+		{@attach (node) => on(node, 'animation_end', log_animation_end)}
 		id="accordion__content_2"
 		role="region"
 		aria-hidden={!open}
 		aria-labelledby="accordion__title_2"
 	>
-		<slot />
+		{@render children?.()}
 	</div>
 </section>
 

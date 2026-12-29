@@ -207,11 +207,12 @@
 		clip
 	>
 		{#snippet children({ context })}
-			{@const matrix = context.isometricMatrix}
+			{const matrix = $derived(context.isometricMatrix)}
 			<!-- The ridge under the pointer, else the one picked in the list -->
-			{@const active =
+			{const active = $derived(
 				(context.tooltip.data as { slug: string } | null)?.slug ??
-				highlighted}
+					highlighted,
+			)}
 			<Svg>
 				<Frame
 					class="fill-(--color-base-content)/3 stroke-(--color-base-content)/15"
@@ -254,7 +255,9 @@
 							: 0,
 					) as ridge (ridge.slug)
 				}
-					{@const faded = active !== null && active !== ridge.slug}
+					{const faded = $derived(
+						active !== null && active !== ridge.slug,
+					)}
 					<LinearGradient stops={fill_stops} vertical>
 						{#snippet children({ gradient })}
 							<Area
@@ -287,9 +290,10 @@
 				})}
 					<!-- The pointer may be nearest a point on the smoothed
 					     curve; the tooltip reads the real month beside it -->
-					{@const rank = slugs.indexOf(data.slug)}
-					{@const point =
-						ridges[rank]?.points[Math.round(data.index)]}
+					{const rank = $derived(slugs.indexOf(data.slug))}
+					{const point = $derived(
+						ridges[rank]?.points[Math.round(data.index)],
+					)}
 					{#if point}
 						<Tooltip.Header>
 							<span class="text-xs font-medium text-base-content/70">
