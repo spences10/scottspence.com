@@ -202,8 +202,8 @@ importers:
         specifier: ^3.2.1
         version: 3.2.1
       node-cron:
-        specifier: 4.6.0
-        version: 4.6.0
+        specifier: 4.6.2
+        version: 4.6.2
       sqlite-vec:
         specifier: 0.1.9
         version: 0.1.9
@@ -2615,8 +2615,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  node-cron@4.6.0:
-    resolution: {integrity: sha512-Si/bzYiKRHOB8/a99T2+SDGN582ONDMSTlJr5oCkT6GtnqPjZ2s10eoQRYkW9ZHwjVxONL+W8Fb+qR0AHMQsdg==}
+  node-cron@4.6.2:
+    resolution: {integrity: sha512-PWXJcZTIhLWupuQshh7rquSVzgMzadr5TJ/wzFL1AjX9xwrD3GuxjULoISReh36ie++LCkQg7EtTJBAdpwoNrg==}
     engines: {node: '>=20'}
 
   node-html-parser@6.1.13:
@@ -5186,7 +5186,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  node-cron@4.6.0: {}
+  node-cron@4.6.2: {}
 
   node-html-parser@6.1.13:
     dependencies:
