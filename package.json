@@ -57,7 +57,7 @@
 		"@tailwindcss/vite": "^4.3.5",
 		"@twinkleplop/theme-night-owl": "^0.1.7",
 		"@types/d3-scale": "^4.0.9",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@typescript/native": "npm:typescript@^7.1.2",
 		"@vitest/browser": "5.1.2",
 		"@vitest/browser-playwright": "5.1.2",
