@@ -2,12 +2,14 @@
 	"lsp": {
 		"mdsvex-language-server": {
 			"initialization_options": {
-				"typescript": { "tsdk": "./node_modules/typescript/lib" }
+				"typescript": {
+					"tsdk": "./tools/node_modules/typescript/lib"
+				}
 			},
 			"binary": {
 				"path": "node",
 				"arguments": [
-					"node_modules/@mdsvex/language-server/dist/server.cjs",
+					"tools/node_modules/@mdsvex/language-server/dist/server.cjs",
 					"--stdio"
 				]
 			}

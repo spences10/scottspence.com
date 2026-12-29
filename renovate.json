@@ -7,7 +7,8 @@
 			"groupName": "SvelteKit and Node adapter"
 		},
 		{
-			"description": "Keep the JavaScript compiler API on TypeScript 6 until SvelteKit supports TypeScript 7. The native compiler alias is separate.",
+			"description": "The mdsvex language server needs the TypeScript 6 JavaScript compiler API.",
+			"matchFileNames": ["tools/package.json"],
 			"matchDepNames": ["typescript"],
 			"allowedVersions": "<7"
 		},

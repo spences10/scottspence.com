@@ -12,6 +12,16 @@ Massive thanks to [Matt Jennings] for the [initial template] which has
 some really useful features, like images in markdown, html preview and
 more.
 
+## Type checking
+
+Run `pnpm check` for lint, Svelte and post diagnostics. The site uses
+TypeScript 7.1 with the Svelte content mapper. To run `tsc` directly,
+use `pnpm exec tsc --noEmit --runExternalCode` to enable the mapper.
+
+The `tools/` workspace keeps TypeScript 6 for the mdsvex language
+server used by Zed and `pnpm check:posts`. Running `pnpm install` at
+the project root installs both versions.
+
 ## Editing posts
 
 The `.md` files in `posts/`, `copy/` and `newsletter/` use mdsvex v1

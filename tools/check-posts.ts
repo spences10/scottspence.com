@@ -20,9 +20,14 @@ const site_languages = new Set(
 );
 const unknown_language = /^no highlighter for the language (\S+),/;
 
-const server = spawn('pfm-language-server', ['--stdio'], {
-	stdio: ['pipe', 'pipe', 'inherit'],
-});
+const server = spawn(
+	process.execPath,
+	[
+		'tools/node_modules/@mdsvex/language-server/dist/server.cjs',
+		'--stdio',
+	],
+	{ stdio: ['pipe', 'pipe', 'inherit'] },
+);
 const connection = createMessageConnection(
 	new StreamMessageReader(server.stdout),
 	new StreamMessageWriter(server.stdin),
