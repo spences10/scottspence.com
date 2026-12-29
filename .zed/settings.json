@@ -1,6 +1,9 @@
 {
 	"lsp": {
 		"mdsvex-language-server": {
+			"initialization_options": {
+				"typescript": { "tsdk": "./node_modules/typescript/lib" }
+			},
 			"binary": {
 				"path": "node",
 				"arguments": [
