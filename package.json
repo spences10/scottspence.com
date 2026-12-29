@@ -52,7 +52,7 @@
 		"@playwright/test": "^1.66.1",
 		"@sveltejs/adapter-node": "6.0.6",
 		"@sveltejs/kit": "3.4.1",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@tailwindcss/typography": "0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
 		"@twinkleplop/theme-night-owl": "^0.1.7",
