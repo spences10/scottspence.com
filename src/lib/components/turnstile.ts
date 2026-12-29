@@ -1,7 +1,7 @@
 import { PUBLIC_TURNSTILE_SITE_KEY } from '$app/env/public';
 import { mount, unmount } from 'svelte';
-import type { Attachment } from 'svelte/attachments';
 import { Turnstile, type Events } from 'svelte-turnstile';
+import type { Attachment } from 'svelte/attachments';
 
 // svelte-turnstile 0.11 dispatches component events, not callback props.
 export function turnstile(
@@ -18,6 +18,9 @@ export function turnstile(
 			events: {
 				callback: (event: CustomEvent<Events['callback']>) =>
 					on_token(event.detail.token),
+				expired: () => on_token(''),
+				timeout: () => on_token(''),
+				error: () => on_token(''),
 			},
 		});
 

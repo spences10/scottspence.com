@@ -12,7 +12,7 @@ afterEach(() => {
 });
 
 it.each(['contact', 'newsletter'])(
-	'enables the %s form when Turnstile delivers a token',
+	'only enables the %s form while the Turnstile token is valid',
 	async (form) => {
 		// Keep the real Svelte component and replace only Cloudflare's API.
 		const render_widget = vi.fn().mockReturnValue('widget');
@@ -27,8 +27,20 @@ it.each(['contact', 'newsletter'])(
 		const submit = view.getByRole('button');
 		await expect.element(submit).toBeDisabled();
 
-		render_widget.mock.calls[0][1].callback('verified-token', false);
+		const widget = render_widget.mock.calls[0][1];
+		widget.callback('verified-token', false);
 		await expect.element(submit).toBeEnabled();
+
+		for (const event of [
+			'expired-callback',
+			'timeout-callback',
+			'error-callback',
+		]) {
+			widget[event]('test-error');
+			await expect.element(submit).toBeDisabled();
+			widget.callback('refreshed-token', false);
+			await expect.element(submit).toBeEnabled();
+		}
 
 		await view.unmount();
 		expect(remove).toHaveBeenCalledWith('widget');
