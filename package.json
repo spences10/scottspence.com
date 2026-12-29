@@ -43,7 +43,7 @@
 	},
 	"devDependencies": {
 		"@fontsource-variable/manrope": "^6.0.0",
-		"@fontsource-variable/victor-mono": "^5.3.0",
+		"@fontsource-variable/victor-mono": "^6.0.1",
 		"@fontsource/comic-neue": "^5.3.0",
 		"@mdsvex/language-server": "0.1.3",
 		"@mdsvex/parse": "1.2.0",

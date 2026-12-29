@@ -212,8 +212,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       '@fontsource-variable/victor-mono':
-        specifier: ^5.3.0
-        version: 5.3.0
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource/comic-neue':
         specifier: ^5.3.0
         version: 5.3.0
@@ -658,8 +658,8 @@ packages:
   '@fontsource-variable/manrope@6.0.0':
     resolution: {integrity: sha512-O4giCPekPifcPoOHtKctNVySRelMBhV90JWQr5hWvU/nwRndJ2vl18owMAxeGh4mn2FY2L4+nEyBKLt2wxm9nQ==}
 
-  '@fontsource-variable/victor-mono@5.3.0':
-    resolution: {integrity: sha512-xwUwrQ17BEofW/X5jRAXKxtQ0AFaSwH2/CKq6+ZuGUTiA9pmaYchM/7RvlyNcnGjIYT67DoJZuIRp4xpMjyFEw==}
+  '@fontsource-variable/victor-mono@6.0.1':
+    resolution: {integrity: sha512-/uYgt3MbjiPidyQcoboQALzR1j+gvaTzh2sq5c203KXdl9WYoJCuW55ZzqZeXUOoDVYelRKxulDhcku6vRxAzQ==}
 
   '@fontsource/comic-neue@5.3.0':
     resolution: {integrity: sha512-uZsyUTExw8tCySNhL65dN6rEUhASMPGintSS5Kw/ZkrQTK1vcAgramzOLT/mZKtZ+EXr03MHj0s5osVVJITCow==}
@@ -3464,7 +3464,7 @@ snapshots:
 
   '@fontsource-variable/manrope@6.0.0': {}
 
-  '@fontsource-variable/victor-mono@5.3.0': {}
+  '@fontsource-variable/victor-mono@6.0.1': {}
 
   '@fontsource/comic-neue@5.3.0': {}
 
