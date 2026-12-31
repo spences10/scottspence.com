@@ -37,7 +37,7 @@
 	"dependencies": {
 		"@octokit/request": "^10.0.19",
 		"d3-shape": "^3.2.1",
-		"node-cron": "4.6.2",
+		"node-cron": "4.7.0",
 		"sqlite-vec": "0.1.9"
 	},
 	"devDependencies": {
